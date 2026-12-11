@@ -285,7 +285,7 @@ body.locked>.instbar{display:none}
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 07:55 반영</div>
+    <div class="chip-stamp">12/12 08:10 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -869,6 +869,7 @@ body.locked>.instbar{display:none}
           if ((s.title || '') !== t.title) o.t = s.title || '';
           if (items.join('\u0001') !== t.items.join('\u0001')) o.it = items;
           if (s.rel && s.rel !== t.rel) o.r = s.rel;
+          if ((s.note || '') !== (t.note || '')) o.no = s.note || '';
         }
         return o;
       })
@@ -1644,9 +1645,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"PLD671yLhCS4sfzlIWEffg==","iv":"qnXufQVXcTQTV3zB","ct":"YQGXzZquzzd8FZymDwO/qHEb1SZcfnYFQ2sptAQ2a8OIWSKUqOyvJ2XMmTcmGSSY4eq5pbyRCKaJRZXVZjp9Vgp5Rue5ecWHbWnIlC2jueSCOtjj+YCLYNgvwv7uY1Iz5uE46K1HYhH8fKOZt+SrbbYx/ZP8T3oFHlq/SpINzazW3TCqAxcqIxPUVh9lQ+bdvgxxfmXlSs9oWrtcOzYU8YoH8YTiC2SDV+4jWdfwjJCBcuBEGWe1/TO7avW2MHhhAupbACXvNJaePQsepe0="};
+const ENC = {"v":1,"iter":600000,"salt":"mIfqhR0lekdwUv04leryVw==","iv":"6VR44BOe2Jg6UQN0","ct":"+Ej83XI3Gi+8TgT/MNqePf0pWVbK13pZUAaKWmAOANpCcC/b/X28aHrkorb2oYOPE43VmHNfKdcwxQmImJHm1+vwENp4FTYVOw+384uG+pxco1aq6OmTvfP58fnHa/Y/W8bVOKdEenR9hehPRpGS0cyG2sWWs6NuceqP1RCb2HRDc20q02+/ILbfu/im0VyiCAKDmA5MpJawuO3vkWQPb2Wpu2U7vRM8ti0rg9b/zRu26BaXTUKL++NO5FXqxEE4LMKZ0k6QTxuN8S/As1Y="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 07:55";
+const BUILD_LABEL = "12/12 08:10";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
