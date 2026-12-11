@@ -264,7 +264,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/11 23:58 반영</div>
+    <div class="chip-stamp">12/12 00:02 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -604,7 +604,11 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     if (c.dong) n += ' ' + c.dong;
     return n;
   }
-  function guestName(c) { return c.name ? c.name + '님' : '손님'; }
+  function guestName(c) {
+    var n = String((c && c.name) || '').trim();
+    if (!n) return '손님';
+    return /님$/.test(n) ? n : n + '님';
+  }
   function typeLabel(t) { return (TYPES[t] || TYPES.maemae).label; }
 
   /* ── 손님 링크 (base64url, 패딩 없음) ───────────────────
@@ -692,7 +696,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
   function summary(pub, link) {
     var L = [];
     L.push('[도담부동산] 잔금 일정표');
-    L.push((pub.n ? pub.n + '님' : '손님') + ' · ' + cxText({ complex: pub.cx, dong: pub.d }) + ' · ' + typeLabel(pub.t));
+    L.push(guestName(pub) + ' · ' + cxText({ complex: pub.cx, dong: pub.d }) + ' · ' + typeLabel(pub.t));
     var head = '계약 ' + (fmtFull(pub.cd) || '-');
     if (pub.bd) head += ' → 잔금 ' + fmtFull(pub.bd);
     L.push(head);
@@ -823,7 +827,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     c.font = font(800, 42); c.fillStyle = '#FFF9EA';
     c.fillText('잔금 일정표', PAD, 130);
     c.font = font(500, 18); c.fillStyle = '#C9D2C4';
-    var sub = (pub.n ? pub.n + '님' : '손님') + '  ·  ' + (pub.cx || '') + (pub.d ? ' ' + pub.d : '') + '  ·  ' + g.DS.typeLabel(pub.t);
+    var sub = g.DS.guestName(pub) + '  ·  ' + (pub.cx || '') + (pub.d ? ' ' + pub.d : '') + '  ·  ' + g.DS.typeLabel(pub.t);
     c.fillText(sub.length > 40 ? sub.slice(0, 40) + '…' : sub, PAD, 168);
     c.font = font(500, 15); c.fillStyle = 'rgba(201,210,196,.8)';
     c.fillText('계약 ' + (g.DS.fmtMDW(pub.cd) || '-') + '   →   잔금 ' + (g.DS.fmtMDW(pub.bd) || '-'), PAD, 198);
@@ -1065,7 +1069,7 @@ function renderJobs(){
     b.type = 'button'; b.className = 'job';
     b.setAttribute('aria-pressed', i === S.cur ? 'true' : 'false');
     b.innerHTML = '<b></b><span></span>';
-    b.querySelector('b').textContent = blank(c.name) ? '이름 없음' : c.name + '님';
+    b.querySelector('b').textContent = blank(c.name) ? '이름 없음' : DS.guestName(c);
     b.querySelector('span').textContent = (c.complex || '단지 미정') + ' · ' + DS.TYPES[c.type].short;
     b.addEventListener('click', function(){ if(S.cur === i) return; S.cur = i; renderAll(); queueSave(); });
     el.appendChild(b);
@@ -1442,9 +1446,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"DrcsDxePjyPk4VzaH2b2Aw==","iv":"K+nQdCbcrvezOGB7","ct":"HbeAVIBiBV43EIDSPWLfAVmvSc27j/rm52DFg8xthsZxx5zJED/G0E5EQGQCYWcav5gsTVIsais9XD9ssMTnuNWzAgUUE0E9yWpyrrdGJ1iopSJvhILk/h5H3/IQR8al8a2+Hcw6aDISTnkw7u5NcR7wYcY/SqzwKQZAXigIAy6TMsQU4cigcYbPUpu1SSHMXEGEvv6r4t3Irv9LRWCNN9A0z1cFQrbQgqwY4Rzyk1Ritm8fAq99m0RkEi5yW3OcTRE69CneGvW09FTMY/0="};
+const ENC = {"v":1,"iter":600000,"salt":"MipZU94WeKkFgwVw6eNRLA==","iv":"npToIDKwa/SuFvIp","ct":"0oaahwpusP+btatkITnyZkH+V92PURnVBJVaBga7fVWMjqXDmx0MFuT5/3Zj0J3v8xElRyuB02u/WUnaGwIC0u5lS9Bs7ZQDybnEusvkkDZQ3OBQKJXM7jv364UyqAdXpTGaNfR9kkyjGtQum0h5RF+UM7ugZo3o+Sh7RFkzayJcdvqtLFXQe7RHxvY+ly+0S6MXZodcGGA+M4qwswh391JqrUvjP3ppgL9wQ4p+8DlNhBPioZ3MrOBN6SlN8rfCG1gKtCdjKzIQTGCq55o="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/11 23:58";
+const BUILD_LABEL = "12/12 00:02";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
