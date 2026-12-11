@@ -264,7 +264,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 00:22 반영</div>
+    <div class="chip-stamp">12/12 00:28 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -686,6 +686,17 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     return L.join('\n');
   }
 
+  /* 앱(WebView) 안에서 열렸는지 — 복사는 클립보드를 믿지 않고 글을 보여 준다 */
+  function inApp() {
+    try {
+      var ua = navigator.userAgent || '';
+      if (/;\s*wv[;)]/i.test(ua)) return true;
+      if (window.ReactNativeWebView) return true;
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.pickle) return true;
+      return false;
+    } catch (e) { return false; }
+  }
+
   /* ── 금액/날짜 표기 helper ─────────────────────────────── */
   function fmtDateInput(v) { return parseISO(v) ? v : ''; }
 
@@ -697,7 +708,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     dday: dday, ddayText: ddayText, relToBalance: relToBalance, relToContract: relToContract, relChip: relChip,
     cxText: cxText, guestName: guestName, typeLabel: typeLabel,
     expand: expand, b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode, decode: decode,
-    summary: summary, fmtDateInput: fmtDateInput
+    summary: summary, fmtDateInput: fmtDateInput, inApp: inApp
   };
 })(window);
 
@@ -1351,7 +1362,7 @@ function legacyCopy(t){
 }
 function openCopySheet(t){ $('copyArea').value = t; $('copySheet').classList.add('on'); }
 function copyText(t, doneMsg){
-  if(navigator.clipboard && window.isSecureContext){
+  if(!DS.inApp() && navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(t).then(function(){ toast(doneMsg); }).catch(function(){ openCopySheet(t); });
     return;
   }
@@ -1471,9 +1482,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"d/e+sjf04OhC82sL6jeajw==","iv":"sNi1MMLzPobSruqS","ct":"7bQbECWo0h+a7aaFXVvSUE+T9+ZtNFoB0xb9okYcqCRxZkr41M3ek0PtfNSFF/wViABHh4+o5gFocatEHoXgp9chC80KTXuAR6rmfoP/zUbKdo32AYCrImZTYWAHOK/NWX908Fd2maqv0ncVse+VUboDF7X6XFrZpxxvSJ9rXKrOo/yMtL/14zzK+zMnBj26lODPeceybQ0XqSP+mFZJq6CWgOy2KS0QwggJZx+KEcSSFT4CrH1/pPq36Hzfl39Z42zbWGs5ty8eD5XxtBc="};
+const ENC = {"v":1,"iter":600000,"salt":"liWAmom/6BvAbPtJdNZESg==","iv":"ekyPtHlwURyy2paA","ct":"FbudeHTK4BnXlCAeW6ZPUqYDZj+h8jvipAow3f4wFqFmpgdf3t8kE/comUnFS1+0wrDnUkjmPLhqNnxP1oGlWYHdulpznjkhQk8412GiQDelWqN8froXJjgGS36s6BfzwBSMckuOzWIYP80ZrWX3JgMqbJkdOChiccfxD2dsMKF/V7oF3C2hAdnOK7tZ+tyc/SeqBzH9UhwBjIPRF5rjZSG4bh1lgWP6YYshrRCPyPft9I6DrWyzF3rDXji0q3djsohrwAM+rlVptrdRckk="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 00:22";
+const BUILD_LABEL = "12/12 00:28";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
