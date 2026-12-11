@@ -1,5 +1,5 @@
 /* 도담 투어 비교표 — 오프라인에서도 열리고, 배포할 때마다 새 판으로 바뀌는 service worker */
-const BUILD = '20261211-2309';
+const BUILD = '20261211-2316';
 const CACHE = 'dodam-tour-' + BUILD;
 const BUST = 'index.html?b=' + BUILD;
 const SHELL = ['./', BUST, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
