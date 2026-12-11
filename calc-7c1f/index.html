@@ -230,7 +230,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
         <h1>분양권 명변 계산기</h1>
       </div>
     </div>
-    <span class="stamp-chip" id="stampChip">12/11 23:34 반영</span>
+    <span class="stamp-chip" id="stampChip">12/11 23:36 반영</span>
   </div>
   <p class="top-note">분양가·옵션·확장·P만 넣으면 <b>명의변경 필요금액</b>과 <b>양도세·취득세·중개보수</b>까지 한 화면에 나옵니다.</p>
 </header>
@@ -422,9 +422,12 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
 <div class="sheet" id="copySheet" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
   <div class="sheet-in">
     <h3 id="copyTitle">복사할 내용</h3>
-    <p class="sh">자동 복사가 막혔습니다. 아래 글을 <b>길게 눌러 전체 선택 → 복사</b>한 뒤 카톡에 붙여 넣어 주세요.</p>
-    <textarea id="copyArea" readonly></textarea>
-    <div class="row"><button class="act solid" type="button" id="copyClose">닫기</button></div>
+    <p class="sh">아래 글을 <b>길게 눌러 전체 선택 → 복사</b>한 뒤 카톡에 붙여 넣어 주세요. '한 번 더 복사'를 먼저 눌러 보셔도 됩니다.</p>
+    <textarea id="copyArea" spellcheck="false" aria-label="계산 요약 글"></textarea>
+    <div class="row">
+      <button class="act solid" type="button" id="copyAgain">한 번 더 복사</button>
+      <button class="act" type="button" id="copyClose">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -912,6 +915,18 @@ function drawImage(){
 }
 
 /* ── 저장·복사 ────────────────────────── */
+function legacyCopy(t){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch(e){ return false; }
+}
+
 function showShot(){
   var cv = drawImage();
   var url = cv.toDataURL('image/png');
@@ -940,14 +955,7 @@ function copySummary(){
     navigator.clipboard.writeText(t).then(function(){ done(true); }).catch(function(){ done(false); });
     return;
   }
-  try {
-    var ta = document.createElement('textarea');
-    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    var ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    done(ok);
-  } catch(e){ done(false); }
+  done(legacyCopy(t));
 }
 
 /* ── 저장·복원 ────────────────────────── */
@@ -1033,6 +1041,14 @@ function init(){
   $('btnShot').addEventListener('click', showShot);
   $('shotClose').addEventListener('click', function(){ $('shotSheet').classList.remove('on'); });
   $('copyClose').addEventListener('click', function(){ $('copySheet').classList.remove('on'); });
+  $('copyAgain').addEventListener('click', function(){
+    var area = $('copyArea');
+    try {
+      area.focus(); area.select(); area.setSelectionRange(0, area.value.length);
+      if(document.execCommand('copy')) toast('복사했어요. 카톡에 붙여 넣으세요.');
+      else toast('길게 눌러 전체 선택 → 복사해 주세요.');
+    } catch(e){ toast('길게 눌러 전체 선택 → 복사해 주세요.'); }
+  });
   ['shotSheet','copySheet'].forEach(function(id){
     $(id).addEventListener('click', function(e){ if(e.target === $(id)) $(id).classList.remove('on'); });
   });
