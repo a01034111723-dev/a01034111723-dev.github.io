@@ -264,7 +264,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 00:15 반영</div>
+    <div class="chip-stamp">12/12 00:22 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -357,9 +357,10 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
 <script>
 /* ══════════════════════════════════════════════════════════════
    도담부동산 · 잔금 알림장 — 공통 엔진
-   유형별 일정표·준비 서류 템플릿, 날짜 계산, 손님 링크 인코딩,
-   카톡 요약 문구. 소장님 앱(page.html)과 손님 페이지(guest.html)가
-   같은 파일을 쓰기 때문에 두 화면의 내용이 어긋나지 않는다.
+   유형별 일정표·준비 서류 템플릿, 날짜 계산, 손님 링크 해석(expand),
+   카톡 요약 문구. 소장님 앱과 손님 페이지가 같은 파일을 쓰기 때문에
+   두 화면의 내용이 어긋나지 않는다. 소장님 쪽에서만 쓰는 생성·링크
+   만들기는 engine-admin.js 에 따로 둔다(손님 페이지에는 넣지 않는다).
    ══════════════════════════════════════════════════════════════ */
 (function (g) {
   'use strict';
@@ -621,33 +622,6 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     (TEMPLATES[type] || TEMPLATES.maemae).forEach(function (t) { m[t.key] = t; });
     return m;
   }
-  function publicOf(c) {
-    var tpl = templateMap(c.type);
-    return {
-      v: 1,
-      n: c.name || '',
-      t: c.type || 'maemae',
-      cx: c.complex || '',
-      d: c.dong || '',
-      cd: c.contractDate || '',
-      md: c.midDate || '',
-      bd: c.balanceDate || '',
-      nt: c.notice || '',
-      st: (c.steps || []).map(function (s) {
-        var t = tpl[s.key], o = { k: s.key, d: s.date || '' };
-        var items = (s.items || []).map(function (i) { return typeof i === 'string' ? i : i.t; });
-        if (!t) {
-          o.x = 1; o.t = s.title || ''; o.no = s.note || ''; o.r = s.rel || ''; o.it = items;
-        } else {
-          if ((s.title || '') !== t.title) o.t = s.title || '';
-          if (items.join('\u0001') !== t.items.join('\u0001')) o.it = items;
-          if (s.rel && s.rel !== t.rel) o.r = s.rel;
-        }
-        return o;
-      })
-    };
-  }
-
   /* 손님 페이지·이미지에서 쓰는 완전한 모양으로 되살린다 */
   function expand(p) {
     if (!p || !p.st) return p;
@@ -680,7 +654,6 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder('utf-8').decode(bytes);
   }
-  function encode(c) { return b64urlEncode(JSON.stringify(publicOf(c))); }
   function decode(s) {
     try {
       var o = JSON.parse(b64urlDecode(s));
@@ -688,9 +661,6 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
       return o;
     } catch (e) { return null; }
   }
-
-  var LINK_BASE = 'https://a01034111723-dev.github.io/dodam-daejeon-apt/schedule/';
-  function linkFor(c) { return LINK_BASE + '?s=' + encode(c); }
 
   /* ── 카톡 요약 ─────────────────────────────────────────── */
   function summary(pub, link) {
@@ -716,16 +686,82 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
     return L.join('\n');
   }
 
+  /* ── 금액/날짜 표기 helper ─────────────────────────────── */
+  function fmtDateInput(v) { return parseISO(v) ? v : ''; }
+
+  g.DS = {
+    WEEK: WEEK, TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, TEMPLATES: TEMPLATES, COMPLEXES: COMPLEXES,
+    parseISO: parseISO, isoOf: isoOf, todayISO: todayISO, addDays: addDays, dayDiff: dayDiff,
+    fmtMD: fmtMD, fmtMDW: fmtMDW, fmtFull: fmtFull,
+    stepDate: stepDate, buildSteps: buildSteps, sortSteps: sortSteps,
+    dday: dday, ddayText: ddayText, relToBalance: relToBalance, relToContract: relToContract, relChip: relChip,
+    cxText: cxText, guestName: guestName, typeLabel: typeLabel,
+    expand: expand, b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode, decode: decode,
+    summary: summary, fmtDateInput: fmtDateInput
+  };
+})(window);
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   도담부동산 · 잔금 알림장 — 소장님 앱 전용 엔진
+   계약 건 만들기, 손님 링크용 자료 추리기, 링크 주소 만들기.
+   손님 페이지에는 이 파일을 넣지 않는다(특이사항 메모·예시 계약이
+   손님 쪽 파일에 남지 않도록).
+   ══════════════════════════════════════════════════════════════ */
+(function (g) {
+  'use strict';
+  var DS = g.DS;
+
+  var LINK_BASE = 'https://a01034111723-dev.github.io/dodam-daejeon-apt/schedule/';
+
+  function templateMap(type) {
+    var m = {};
+    (DS.TEMPLATES[type] || DS.TEMPLATES.maemae).forEach(function (t) { m[t.key] = t; });
+    return m;
+  }
+
+  function publicOf(c) {
+    var tpl = templateMap(c.type);
+    return {
+      v: 1,
+      n: c.name || '',
+      t: c.type || 'maemae',
+      cx: c.complex || '',
+      d: c.dong || '',
+      cd: c.contractDate || '',
+      md: c.midDate || '',
+      bd: c.balanceDate || '',
+      nt: c.notice || '',
+      st: (c.steps || []).map(function (s) {
+        var t = tpl[s.key], o = { k: s.key, d: s.date || '' };
+        var items = (s.items || []).map(function (i) { return typeof i === 'string' ? i : i.t; });
+        if (!t) {
+          o.x = 1; o.t = s.title || ''; o.no = s.note || ''; o.r = s.rel || ''; o.it = items;
+        } else {
+          if ((s.title || '') !== t.title) o.t = s.title || '';
+          if (items.join('\u0001') !== t.items.join('\u0001')) o.it = items;
+          if (s.rel && s.rel !== t.rel) o.r = s.rel;
+        }
+        return o;
+      })
+    };
+  }
+
+  /* 손님 링크: base64url, 패딩 없음. 호수·연락처·특이사항 메모는 넣지 않는다. */
+  function encode(c) { return DS.b64urlEncode(JSON.stringify(publicOf(c))); }
+  function linkFor(c) { return LINK_BASE + '?s=' + encode(c); }
+
   /* ── 새 계약 기본값 ────────────────────────────────────── */
   function newContract(type) {
-    var t = TYPES[type] ? type : 'bunyang';
+    var t = DS.TYPES[type] ? type : 'bunyang';
     var c = {
       id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      type: t, name: '', complex: COMPLEXES[0], dong: '',
-      contractDate: todayISO(), midDate: '', balanceDate: addDays(todayISO(), 90),
+      type: t, name: '', complex: DS.COMPLEXES[0], dong: '',
+      contractDate: DS.todayISO(), midDate: '', balanceDate: DS.addDays(DS.todayISO(), 90),
       memo: '', notice: '', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
     };
-    c.steps = buildSteps(c.type, c, null);
+    c.steps = DS.buildSteps(c.type, c, null);
     return c;
   }
 
@@ -738,24 +774,16 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
       notice: '잔금일 전날 준비 서류를 다시 한 번 안내드리겠습니다. 궁금한 점은 언제든 연락 주세요.',
       createdAt: '2026-12-05T10:00:00.000Z', updatedAt: '2026-12-05T10:00:00.000Z'
     };
-    c.steps = buildSteps(c.type, c, null);
+    c.steps = DS.buildSteps(c.type, c, null);
     return c;
   }
 
-  /* ── 금액/날짜 표기 helper ─────────────────────────────── */
-  function fmtDateInput(v) { return parseISO(v) ? v : ''; }
-
-  g.DS = {
-    WEEK: WEEK, TYPES: TYPES, TYPE_ORDER: TYPE_ORDER, TEMPLATES: TEMPLATES, COMPLEXES: COMPLEXES,
-    LINK_BASE: LINK_BASE,
-    parseISO: parseISO, isoOf: isoOf, todayISO: todayISO, addDays: addDays, dayDiff: dayDiff,
-    fmtMD: fmtMD, fmtMDW: fmtMDW, fmtFull: fmtFull,
-    stepDate: stepDate, buildSteps: buildSteps, sortSteps: sortSteps,
-    dday: dday, ddayText: ddayText, relToBalance: relToBalance, relToContract: relToContract, relChip: relChip,
-    cxText: cxText, guestName: guestName, typeLabel: typeLabel,
-    publicOf: publicOf, expand: expand, encode: encode, decode: decode, linkFor: linkFor, summary: summary,
-    newContract: newContract, exampleContract: exampleContract, fmtDateInput: fmtDateInput
-  };
+  DS.LINK_BASE = LINK_BASE;
+  DS.publicOf = publicOf;
+  DS.encode = encode;
+  DS.linkFor = linkFor;
+  DS.newContract = newContract;
+  DS.exampleContract = exampleContract;
 })(window);
 
 </script>
@@ -1443,9 +1471,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"9LBFV1xrQZrUaxoNKz2+Fg==","iv":"ODbSHB+H/xb35kiS","ct":"4ogfXmYl08htoxoDb1CGQgQSKJyK34zlNSXsE/Dy0EkPCBFBet2ia9GCTdhlx3cnvfU9YDkGZRCOzN6iVKPSvt2XlaJNc5dT12TUXW6uzLC29Hyt9zGcI8PqEFIi9stFqszZVJMBwHWX6FIgMu7TvNOfP7Dh4XT7KgxYEURhZBmY/s8jkEwV70BCPVgZOtMpSfsFKf3KixDs4fm1ePtjIYTJJooIm3WwUop3N/z+ZuD+iu3azIaF+T2+4I9+XOkWXkvLb0U90nAmNYctYrI="};
+const ENC = {"v":1,"iter":600000,"salt":"d/e+sjf04OhC82sL6jeajw==","iv":"sNi1MMLzPobSruqS","ct":"7bQbECWo0h+a7aaFXVvSUE+T9+ZtNFoB0xb9okYcqCRxZkr41M3ek0PtfNSFF/wViABHh4+o5gFocatEHoXgp9chC80KTXuAR6rmfoP/zUbKdo32AYCrImZTYWAHOK/NWX908Fd2maqv0ncVse+VUboDF7X6XFrZpxxvSJ9rXKrOo/yMtL/14zzK+zMnBj26lODPeceybQ0XqSP+mFZJq6CWgOy2KS0QwggJZx+KEcSSFT4CrH1/pPq36Hzfl39Z42zbWGs5ty8eD5XxtBc="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 00:15";
+const BUILD_LABEL = "12/12 00:22";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
