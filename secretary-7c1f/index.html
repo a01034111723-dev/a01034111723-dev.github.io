@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#132033">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="도담비서">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="도담공인중개사사무소 내부용 비서 앱">
+<title>도담 비서</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-2: #F2EFE9;
+    --text: #1E2421;
+    --text-muted: #646E68;
+    --accent: #1B4332;
+    --accent-soft: #E8F0EC;
+    --gold: #9C7248;
+    --danger: #B83B3B;
+    --danger-soft: #FBEAEA;
+    --warn: #B26B18;
+    --warn-soft: #FDF3E4;
+    --border: #E5E0D8;
+    --shadow: 0 2px 10px rgba(27, 67, 50, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121614;
+      --surface: #1B211E;
+      --surface-2: #242C28;
+      --text: #EFF2F0;
+      --text-muted: #9AA69F;
+      --accent: #52B788;
+      --accent-soft: #1B3328;
+      --gold: #D4A373;
+      --danger: #F28482;
+      --danger-soft: #3B2020;
+      --warn: #F4A261;
+      --warn-soft: #362819;
+      --border: #2C3530;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 18px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .brand .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    max-width: 960px;
+    margin: 12px auto 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--danger);
+    color: #fff;
+  }
+  .tab-btn.active .badge {
+    background: rgba(255,255,255,0.25);
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .stat-box .k { font-size: 11px; color: var(--text-muted); }
+  .stat-box .v { font-size: 20px; font-weight: 800; margin-top: 2px; color: var(--accent); }
+  .stat-box.alert .v { color: var(--danger); }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-danger {
+    background: var(--danger-soft);
+    border-color: transparent;
+    color: var(--danger);
+  }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .card.due-today { border-left: 4px solid var(--danger); }
+  .card.due-soon { border-left: 4px solid var(--warn); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cust-name { font-size: 16px; font-weight: 700; }
+  .cust-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .cust-tag.today { background: var(--danger-soft); color: var(--danger); }
+  .cust-tag.soon { background: var(--warn-soft); color: var(--warn); }
+  .cust-tag.done { background: var(--accent-soft); color: var(--accent); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .meta-item .label { font-size: 11px; color: var(--text-muted); display: block; }
+  .memo-box {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+  }
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .confirm-row {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: var(--danger-soft);
+    border-radius: 10px;
+    font-size: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .confirm-row.show { display: flex; }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 16px 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .check-item.checked { opacity: 0.62; }
+  .check-item.checked .ci-title { text-decoration: line-through; }
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .check-item.checked .check-box {
+    background: var(--accent);
+  }
+  .ci-title { font-size: 14px; font-weight: 600; }
+  .ci-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .prio {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    margin-right: 5px;
+  }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .form-card.open { display: block; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .form-grid.two { grid-template-columns: 1fr 1fr; }
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    font-size: 14px;
+  }
+  .content-draft {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13.5px;
+    white-space: pre-wrap;
+    margin: 10px 0;
+  }
+
+/* ══════════════════════════════════════════════════════════════
+   도담 비서 단독 웹앱(PWA) — 잠금 화면 · 설정 · 공통 부품
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --navy:#132033; --navy-2:#1C2C44; --gold-2:#C9A227; --gold-3:#E7CB6A;
+  --paper:#F3EFE6;
+}
+body.locked{overflow:hidden}
+body.locked>header,body.locked>main{display:none}
+
+/* ── 잠금 화면 ─────────────────────────────────────────────── */
+.gate{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 24px calc(24px + env(safe-area-inset-bottom));
+  background:var(--navy);color:#F3EFE6;-webkit-user-select:none;user-select:none;
+  background-image:radial-gradient(110% 60% at 50% 0%,rgba(201,162,39,.16),transparent 60%),
+                   radial-gradient(90% 50% at 50% 100%,rgba(255,255,255,.05),transparent 65%);}
+.gate-card{position:relative;width:100%;max-width:352px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(201,162,39,.42);border-radius:22px;padding:26px 22px 20px;text-align:center;
+  box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.gate-card.shake{animation:gateShake .32s}
+@keyframes gateShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gate-mark{width:60px;height:60px;margin:0 auto 14px;border-radius:18px;
+  background:linear-gradient(160deg,#C9A227,#8C6E14);color:#132033;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Do Hyeon",Pretendard,sans-serif;font-size:19px;letter-spacing:-.5px;
+  box-shadow:0 10px 22px rgba(201,162,39,.32)}
+.gate-brand{font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--gold-3);opacity:.85}
+.gate-title{font-size:20px;font-weight:800;margin:7px 0 0;letter-spacing:-.3px;color:#fff}
+.gate-sub{font-size:11.5px;color:rgba(243,239,230,.62);margin:6px 0 18px;line-height:1.6}
+.gate-input{width:100%;padding:12px 13px;border:1.5px solid rgba(201,162,39,.35);border-radius:12px;
+  background:rgba(0,0,0,.28);color:#fff;font-size:17px;font-family:inherit;outline:none;text-align:center;letter-spacing:.14em}
+.gate-input::placeholder{color:rgba(243,239,230,.35);letter-spacing:.02em;font-size:14px}
+.gate-input:focus{border-color:var(--gold-3);background:rgba(0,0,0,.42)}
+.gate-btn{width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;
+  background:linear-gradient(180deg,#D9B849,#BB9520);color:#1A1206;font-size:15px;font-weight:800;font-family:inherit}
+.gate-btn:disabled{opacity:.55}
+.gate-remember{margin-top:14px;font-size:11px;color:rgba(243,239,230,.5);line-height:1.6}
+.gate-msg{min-height:16px;margin-top:9px;font-size:11.5px;font-weight:700;color:rgba(243,239,230,.6)}
+.gate-msg.err{color:#F0A0A0}
+.gate-foot{position:relative;margin-top:18px;font-size:10.5px;color:rgba(243,239,230,.38);letter-spacing:.02em}
+
+/* ── 헤더 · 빌드 표시 ─────────────────────────────────────── */
+.brand-mark{font-size:15px;letter-spacing:-.6px}
+.tabs{gap:5px}
+.tab-btn{padding:7px 10px;font-size:12.5px}
+.build-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:700;letter-spacing:0;
+  vertical-align:1px}
+header .brand .sub{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+
+/* ── 설정 서랍 ─────────────────────────────────────────────── */
+.gear-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  width:36px;height:36px;flex:0 0 auto;border-radius:12px;font-size:16px;line-height:1;
+  display:grid;place-items:center;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:300;display:none;background:rgba(8,14,22,.5);backdrop-filter:blur(2px)}
+.ov.on{display:block}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(360px,92vw);overflow-y:auto;
+  background:var(--surface);color:var(--text);border-left:1px solid var(--border);
+  padding:18px 16px calc(24px + env(safe-area-inset-bottom));box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
+.dtitle{font-size:16px;font-weight:800}
+.dsub{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+.drawer .x{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg);
+  color:var(--text-muted);font-size:14px;line-height:1;cursor:pointer}
+.fg{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.fg:last-of-type{border-bottom:none}
+.fl{display:block;font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:8px;letter-spacing:.01em}
+.wbtn{display:block;width:100%;margin-bottom:7px;padding:11px 13px;border:1px solid var(--border);border-radius:11px;
+  background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.wbtn:active{background:var(--surface-2)}
+.wbtn.danger{color:var(--danger)}
+.hint{font-size:11px;color:var(--text-muted);line-height:1.65;margin:7px 0 0}
+.hint b{color:var(--text)}
+.hint code{font-family:"JetBrains Mono",monospace;font-size:10.5px;background:var(--surface-2);padding:1px 4px;border-radius:4px}
+
+/* ── 토스트 ───────────────────────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  z-index:500;max-width:88vw;padding:10px 16px;border-radius:999px;background:#132033;color:#F3EFE6;
+  font-size:12.5px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="locked">
+<div id="gate" class="gate">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-mark">도담</div>
+    <div class="gate-brand">DODAM SECRETARY</div>
+    <h2 class="gate-title">도담 비서</h2>
+    <p class="gate-sub">도담공인중개사사무소 내부용<br>비밀번호를 입력해 주세요</p>
+    <form id="gateForm" autocomplete="off" novalidate>
+      <input class="gate-input" id="pw" type="password" inputmode="numeric" pattern="[0-9]*"
+             enterkeyhint="go" placeholder="비밀번호" aria-label="비밀번호">
+      <button class="gate-btn" id="gateBtn" type="submit">열기</button>
+    </form>
+    <p class="gate-remember">이 기기에서는 다음부터 비밀번호 없이 바로 열립니다</p>
+    <p class="gate-msg" id="gateMsg"></p>
+  </div>
+  <div class="gate-foot">도담공인중개사사무소</div>
+</div>
+
+<div class="ov" id="setov" onclick="if(event.target===this)closeSettings()">
+  <div class="drawer">
+    <div class="dhead">
+      <div><div class="dtitle">설정</div><div class="dsub">이 기기 저장 · 잠금 · 백업</div></div>
+      <button class="x" onclick="closeSettings()" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="fg">
+      <label class="fl">📲 홈 화면에 앱으로 추가</label>
+      <button class="wbtn" id="installBtn" onclick="installApp()">홈 화면에 추가하기</button>
+      <p class="hint" id="installHint">크롬이면 위 버튼, 아이폰·갤럭시 기본 브라우저면 <b>공유 → 홈 화면에 추가</b>를 눌러 주세요.</p>
+    </div>
+
+    <div class="fg">
+      <label class="fl">🔒 비밀번호 잠금</label>
+      <button class="wbtn" onclick="lockNow()">지금 잠그기 (비밀번호 다시 묻기)</button>
+      <button class="wbtn" onclick="forgetKey()">이 기기에서 비밀번호 기억 해제</button>
+      <p class="hint" id="keyHint"></p>
+    </div>
+
+    <div class="fg">
+      <label class="fl">⬇ 이 기기 자료 백업 · 폰 옮기기 (<span id="localCount">0</span>명)</label>
+      <button class="wbtn" onclick="exportJSON()">JSON 내보내기 (백업)</button>
+      <button class="wbtn" onclick="document.getElementById('impFile').click()">JSON 가져오기 (복원)</button>
+      <input type="file" id="impFile" accept=".json,application/json" hidden onchange="importJSON(this)">
+      <p class="hint">여기서 추가·수정한 고객이나 체크는 <b>이 기기 브라우저에만</b> 저장됩니다. 새 배포본을 열면 <b>이 기기에서 손대지 않은 항목</b>은 최신 내용으로 맞춰지고, 손댄 항목은 그대로 남습니다. 폰을 바꾸실 때는 내보내기 → 새 폰에서 가져오기로 옮기면 됩니다.</p>
+    </div>
+
+    <p class="hint" id="buildInfo"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<header>
+  <div class="head-row">
+    <div class="brand">
+      <div class="brand-mark">도담</div>
+      <div>
+        <h1>도담 비서</h1>
+        <div class="sub"><span id="todayLabel">오늘</span><span class="build-chip" id="buildLabel">12/11 15:28 반영</span></div>
+      </div>
+    </div>
+    <button class="gear-btn" onclick="openSettings()" aria-label="설정" title="설정">⚙</button>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="customers">👥 고객 연락 <span class="badge" id="dueBadge" style="display:none">0</span></button>
+    <button class="tab-btn" data-tab="today">✅ 오늘 업무·루틴</button>
+    <button class="tab-btn" data-tab="listings">🏠 매물·미확인</button>
+    <button class="tab-btn" data-tab="content">✍️ 오늘 콘텐츠</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: 고객 연락 -->
+  <section class="panel active" id="panel-customers">
+    <div class="summary-strip">
+      <div class="stat-box alert">
+        <div class="k">오늘·지난 연락</div>
+        <div class="v" id="statDue">0명</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">예정된 고객</div>
+        <div class="v" id="statUpcoming">0명</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">전체 고객</div>
+        <div class="v" id="statTotal">0명</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="search-input" id="custSearch" placeholder="이름, 단지, 조건, 메모 검색...">
+      <button class="btn btn-primary" id="btnShowAddCust">+ 고객 추가</button>
+    </div>
+
+    <div class="filter-pills">
+      <button class="pill active" data-filter="all">전체</button>
+      <button class="pill" data-filter="due">오늘 연락할 고객</button>
+      <button class="pill" data-filter="upcoming">예정</button>
+      <button class="pill" data-filter="done">연락 완료</button>
+    </div>
+
+    <div class="form-card" id="custFormCard">
+      <h3 style="margin:0 0 12px;font-size:15px;" id="custFormTitle">새 고객 등록</h3>
+      <input type="hidden" id="fId">
+      <div class="form-grid two">
+        <div class="field"><label>고객 이름 *</label><input id="fName" placeholder="예: 김도안 님"></div>
+        <div class="field"><label>연락처</label><input id="fPhone" type="tel" placeholder="010-0000-0000"></div>
+        <div class="field"><label>관심 단지</label><input id="fComplex" placeholder="예: 리버파크 3단지 84A"></div>
+        <div class="field"><label>예산 / 필요 자금</label><input id="fBudget" placeholder="예: 7억대 / 실투자 1.5억"></div>
+        <div class="field"><label>다음 연락일</label><input id="fNextDate" type="date"></div>
+        <div class="field"><label>진행 상태</label>
+          <select id="fStatus">
+            <option value="active">상담·후속 진행중</option>
+            <option value="done">이번 연락 완료</option>
+            <option value="hold">보류</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-top:10px;">
+        <div class="field"><label>원하는 조건</label><input id="fCond" placeholder="예: 중층 이상, 남향, 학군 인접"></div>
+        <div class="field"><label>상담 내용 메모</label><textarea id="fMemo" rows="3" placeholder="통화/방문 상담 내용과 다음 안내할 사항"></textarea></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end;">
+        <button class="btn" id="btnCancelCust">취소</button>
+        <button class="btn btn-primary" id="btnSaveCust">저장하기</button>
+      </div>
+    </div>
+
+    <div id="custList"></div>
+  </section>
+
+  <!-- TAB 2: 오늘 업무 & 개인 루틴 -->
+  <section class="panel" id="panel-today">
+    <div class="section-title">
+      <span>📌 오늘의 부동산 업무 (우선순위)</span>
+      <button class="btn btn-sm" id="btnAddTask">+ 할 일</button>
+    </div>
+    <div class="form-card" id="taskFormCard">
+      <div class="form-grid two">
+        <div class="field"><label>할 일</label><input id="tTitle" placeholder="예: 3단지 급매 소유주 확인 전화"></div>
+        <div class="field"><label>분류</label>
+          <select id="tCat">
+            <option value="고객 연락">고객 연락</option>
+            <option value="약속">약속</option>
+            <option value="매물 확인">매물 확인</option>
+            <option value="매물 접수">매물 접수</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;">
+        <button class="btn btn-sm" id="btnCancelTask">취소</button>
+        <button class="btn btn-sm btn-primary" id="btnSaveTask">추가</button>
+      </div>
+    </div>
+    <div id="taskList"></div>
+
+    <div class="section-title" style="margin-top:20px;">
+      <span>🌿 개인 루틴 (하루 실천 분량)</span>
+      <span id="routineProgress" style="font-size:12px;color:var(--accent);">0/6 완료</span>
+    </div>
+    <div id="routineList"></div>
+  </section>
+
+  <!-- TAB 3: 매물 & 미확인 -->
+  <section class="panel" id="panel-listings">
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="cust-name">구글 시트 · 매물장 &amp; 소장님 비교 앱</div>
+          <div class="ci-sub" style="margin-top:4px;">단지·유형·가격·프리미엄·필요 자금·특징·광고 여부·마지막 확인일이 매물장에 정리되어 있고, 매일 08:20에 자동 점검됩니다.</div>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:12px;">
+        <a class="btn btn-primary btn-sm" href="https://docs.google.com/spreadsheets/d/1HRxZnA-RzGdVjPflwR13CTRD8D_M33Uj0nauvPNymlw/edit" target="_blank" rel="noopener">📊 매물장 시트 열기</a>
+        <button class="btn btn-sm" onclick="gotoListings()">⏳ 미확인 매물 보기</button>
+      </div>
+    </div>
+    <div class="section-title">
+      <span>⏳ 오래 확인하지 않은 매물 (7일 이상)</span>
+    </div>
+    <div id="staleList"></div>
+  </section>
+
+  <!-- TAB 4: 오늘 콘텐츠 아이디어 -->
+  <section class="panel" id="panel-content">
+    <div id="contentArea"></div>
+    <div class="card" style="padding:12px 16px;">
+      <div class="card-actions" style="margin-top:0;">
+        <button class="btn btn-primary btn-sm" onclick="copyDraft()">📋 초안 복사</button>
+        <button class="btn btn-sm" onclick="copyDraft()">블로그·스레드에 붙여넣기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* 이 파일에는 비밀번호로 암호화한 자료(ENC)만 들어 있다. 잠금을 풀기 전에는 DATA 가 null 이다. */
+const ENC = {"v":1,"iter":600000,"salt":"RJyz+rpPYwq3PxkeFZW2tA==","iv":"WRzaKmriS/MwJN2d","ct":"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"};
+const BUILD_LABEL = "12/11 15:28";
+const BUILD_STAMP = "20261211-1528";
+let DATA = null;
+const pad = n => String(n).padStart(2, '0');
+const todayDate = new Date();
+const todayStr = `${todayDate.getFullYear()}-${pad(todayDate.getMonth()+1)}-${pad(todayDate.getDate())}`;
+document.getElementById('todayLabel').textContent = `${todayDate.getFullYear()}년 ${todayDate.getMonth()+1}월 ${todayDate.getDate()}일`;
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// --- 1. 고객 관리 (개별 키 저장) ---
+let custFilter = 'all';
+function getCustIds() {
+  try { return JSON.parse(localStorage.getItem('dodam_cust_ids') || '[]'); } catch { return []; }
+}
+function setCustIds(ids) {
+  localStorage.setItem('dodam_cust_ids', JSON.stringify(ids));
+}
+function getCust(id) {
+  try {
+    const raw = localStorage.getItem('dodam_cust_' + id);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function saveCust(obj) {
+  localStorage.setItem('dodam_cust_' + obj.id, JSON.stringify(obj));
+  const ids = getCustIds();
+  if (!ids.includes(obj.id)) { ids.unshift(obj.id); setCustIds(ids); }
+}
+function deleteCust(id) {
+  localStorage.removeItem('dodam_cust_' + id);
+  setCustIds(getCustIds().filter(x => x !== id));
+}
+function diffDays(target) {
+  if (!target) return 999;
+  const a = new Date(todayStr + 'T00:00:00');
+  const b = new Date(target + 'T00:00:00');
+  return Math.round((b - a) / 86400000);
+}
+
+function renderCustomers() {
+  const q = (document.getElementById('custSearch').value || '').trim().toLowerCase();
+  const list = getCustIds().map(getCust).filter(Boolean);
+  let dueCount = 0, upcomingCount = 0;
+
+  list.forEach(c => {
+    const d = diffDays(c.nextDate);
+    if (c.status !== 'done' && c.status !== 'hold' && d <= 0) dueCount++;
+    else if (c.status !== 'done' && c.status !== 'hold' && c.nextDate && d > 0) upcomingCount++;
+  });
+
+  document.getElementById('statDue').textContent = `${dueCount}명`;
+  document.getElementById('statUpcoming').textContent = `${upcomingCount}명`;
+  document.getElementById('statTotal').textContent = `${list.length}명`;
+  const badge = document.getElementById('dueBadge');
+  badge.textContent = dueCount;
+  badge.style.display = dueCount > 0 ? 'inline-flex' : 'none';
+
+  const filtered = list.filter(c => {
+    const d = diffDays(c.nextDate);
+    if (custFilter === 'due' && (c.status === 'done' || c.status === 'hold' || d > 0)) return false;
+    if (custFilter === 'upcoming' && (c.status === 'done' || c.status === 'hold' || !c.nextDate || d <= 0)) return false;
+    if (custFilter === 'done' && c.status !== 'done') return false;
+    if (q) {
+      const hay = [c.name, c.phone, c.complex, c.budget, c.cond, c.memo].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    const da = a.status === 'done' ? 9999 : diffDays(a.nextDate);
+    const db = b.status === 'done' ? 9999 : diffDays(b.nextDate);
+    return da - db;
+  });
+
+  const el = document.getElementById('custList');
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty-state">등록된 고객이 아직 없어요.<br>위 <b>+ 고객 추가</b>를 누르거나 채팅에서<br>"김OO 님 리버파크 3단지 찾는대, 내일 연락 잡아줘"라고 말씀해 주세요.</div>`;
+    return;
+  }
+
+  el.innerHTML = filtered.map(c => {
+    const d = diffDays(c.nextDate);
+    let tagClass = '', tagText = '일정 미정', cardClass = '';
+    if (c.status === 'done') { tagClass = 'done'; tagText = '연락 완료'; }
+    else if (c.status === 'hold') { tagText = '보류'; }
+    else if (c.nextDate) {
+      if (d < 0) { tagClass = 'today'; tagText = `${Math.abs(d)}일 지남 (${c.nextDate})`; cardClass = 'due-today'; }
+      else if (d === 0) { tagClass = 'today'; tagText = `오늘 연락 (${c.nextDate})`; cardClass = 'due-today'; }
+      else if (d <= 2) { tagClass = 'soon'; tagText = `D-${d} (${c.nextDate})`; cardClass = 'due-soon'; }
+      else { tagText = `${c.nextDate} (D-${d})`; }
+    }
+    const telHref = c.phone ? `tel:${c.phone.replace(/[^0-9+]/g, '')}` : '';
+    return `
+      <div class="card ${cardClass}" data-cid="${c.id}">
+        <div class="card-top">
+          <div class="cust-name">${esc(c.name)}</div>
+          <span class="cust-tag ${tagClass}">${esc(tagText)}</span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item"><span class="label">관심 단지</span>${esc(c.complex || '-')}</div>
+          <div class="meta-item"><span class="label">예산/자금</span>${esc(c.budget || '-')}</div>
+          <div class="meta-item"><span class="label">원하는 조건</span>${esc(c.cond || '-')}</div>
+          <div class="meta-item"><span class="label">연락처</span>${esc(c.phone || '-')}</div>
+        </div>
+        ${c.memo ? `<div class="memo-box">${esc(c.memo)}</div>` : ''}
+        <div class="card-actions">
+          ${telHref ? `<a class="btn btn-primary btn-sm" href="${telHref}">📞 전화하기</a>` : ''}
+          ${c.status !== 'done' ? `<button class="btn btn-sm" onclick="markCustDone('${c.id}')">✓ 연락 완료</button>` : `<button class="btn btn-sm" onclick="reopenCust('${c.id}')">다시 진행중</button>`}
+          <button class="btn btn-sm" onclick="editCust('${c.id}')">수정</button>
+          <button class="btn btn-sm" onclick="toggleSmsDraft('${c.id}')">문자 초안</button>
+          <button class="btn btn-danger btn-sm" onclick="toggleConfirm('${c.id}')">삭제</button>
+        </div>
+        <div class="memo-box" id="sms-${c.id}" style="display:none;margin-top:10px;user-select:text;-webkit-user-select:text;">
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">후속 연락 문자 초안 (길게 눌러 복사하세요)</div>
+          <div id="sms-text-${c.id}" style="white-space:pre-line;font-size:13px;line-height:1.55;user-select:text;-webkit-user-select:text;"></div>
+        </div>
+        <div class="confirm-row" id="cfm-${c.id}">
+          <span>정말 삭제할까요?</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="toggleConfirm('${c.id}')">취소</button>
+            <button class="btn btn-danger btn-sm" onclick="removeCust('${c.id}')">삭제 확인</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+window.markCustDone = id => {
+  const c = getCust(id); if (!c) return;
+  c.status = 'done';
+  c.lastContact = todayStr;
+  saveCust(c);
+  renderCustomers();
+};
+window.reopenCust = id => {
+  const c = getCust(id); if (!c) return;
+  c.status = 'active';
+  saveCust(c);
+  renderCustomers();
+};
+window.toggleSmsDraft = id => {
+  const box = document.getElementById('sms-' + id);
+  if (!box) return;
+  if (box.style.display === 'block') { box.style.display = 'none'; return; }
+  const c = getCust(id); if (!c) return;
+  const cx = c.complex ? `${c.complex} ` : '';
+  const bd = c.budget ? `(${c.budget}) ` : '';
+  const draft = `안녕하세요, 도담부동산 남미애 소장입니다.\n\n지난번 문의 주신 ${cx}${bd}관련해 진행 상황 여쭤보려고 연락드렸어요.\n편하신 시간 알려 주시면 조건 맞는 매물 정리해서 안내드리겠습니다 :)`;
+  document.getElementById('sms-text-' + id).textContent = draft;
+  box.style.display = 'block';
+};
+window.toggleConfirm = id => {
+  document.getElementById('cfm-' + id)?.classList.toggle('show');
+};
+window.removeCust = id => {
+  deleteCust(id);
+  renderCustomers();
+};
+window.editCust = id => {
+  const c = getCust(id); if (!c) return;
+  document.getElementById('custFormTitle').textContent = '고객 정보 수정';
+  document.getElementById('fId').value = c.id;
+  document.getElementById('fName').value = c.name || '';
+  document.getElementById('fPhone').value = c.phone || '';
+  document.getElementById('fComplex').value = c.complex || '';
+  document.getElementById('fBudget').value = c.budget || '';
+  document.getElementById('fNextDate').value = c.nextDate || '';
+  document.getElementById('fStatus').value = c.status || 'active';
+  document.getElementById('fCond').value = c.cond || '';
+  document.getElementById('fMemo').value = c.memo || '';
+  document.getElementById('custFormCard').classList.add('open');
+};
+
+document.getElementById('btnShowAddCust').addEventListener('click', () => {
+  document.getElementById('custFormTitle').textContent = '새 고객 등록';
+  document.getElementById('fId').value = '';
+  ['fName','fPhone','fComplex','fBudget','fCond','fMemo'].forEach(i => document.getElementById(i).value = '');
+  document.getElementById('fNextDate').value = todayStr;
+  document.getElementById('fStatus').value = 'active';
+  document.getElementById('custFormCard').classList.add('open');
+});
+document.getElementById('btnCancelCust').addEventListener('click', () => {
+  document.getElementById('custFormCard').classList.remove('open');
+});
+document.getElementById('btnSaveCust').addEventListener('click', () => {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) return;
+  const id = document.getElementById('fId').value || ('c_' + Date.now());
+  saveCust({
+    id,
+    name,
+    phone: document.getElementById('fPhone').value.trim(),
+    complex: document.getElementById('fComplex').value.trim(),
+    budget: document.getElementById('fBudget').value.trim(),
+    nextDate: document.getElementById('fNextDate').value,
+    status: document.getElementById('fStatus').value,
+    cond: document.getElementById('fCond').value.trim(),
+    memo: document.getElementById('fMemo').value.trim(),
+    updatedAt: todayStr
+  });
+  document.getElementById('custFormCard').classList.remove('open');
+  renderCustomers();
+});
+document.getElementById('custSearch').addEventListener('input', renderCustomers);
+document.querySelectorAll('.pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    custFilter = p.dataset.filter;
+    renderCustomers();
+  });
+});
+
+// --- 2. 오늘 업무 & 개인 루틴 ---
+const DEFAULT_TASKS = [
+  { id: 't1', prio: '1순위', cat: '고객 연락', title: '오늘 연락 예정 고객 1차 연락하기' },
+  { id: 't2', prio: '2순위', cat: '약속', title: '오늘 캘린더 일정·미팅 준비 확인' },
+  { id: 't3', prio: '3순위', cat: '매물 확인', title: '네이버/써브/알터 변동 매물 확인' },
+  { id: 't4', prio: '4순위', cat: '매물 접수', title: '공동중개·소유주 안부 1건 챙기기' }
+];
+const ROUTINES = [
+  { id: 'r_exercise', title: '기상 후 운동', sub: '스트레칭 · 가벼운 유산소 15~20분' },
+  { id: 'r_reading', title: '독서', sub: '부담 없이 10~15분 (10페이지)' },
+  { id: 'r_english', title: '영어 공부', sub: '핵심 표현·단어 10분' },
+  { id: 'r_health', title: '건강 관리', sub: '물 충분히 마시기 · 영양제 챙기기' },
+  { id: 'r_work', title: '부동산 업무 점검', sub: '매물장·실거래·접수 활동 1건' },
+  { id: 'r_finance', title: '재테크 공부', sub: '금리·부동산 기사 1건 읽기' }
+];
+
+function getTasks() {
+  try {
+    const custom = JSON.parse(localStorage.getItem('dodam_tasks_' + todayStr) || 'null');
+    return custom || DEFAULT_TASKS;
+  } catch { return DEFAULT_TASKS; }
+}
+function saveTasks(arr) {
+  localStorage.setItem('dodam_tasks_' + todayStr, JSON.stringify(arr));
+}
+function isChecked(prefix, id) {
+  return localStorage.getItem(`${prefix}_${todayStr}_${id}`) === '1';
+}
+function toggleCheck(prefix, id) {
+  const k = `${prefix}_${todayStr}_${id}`;
+  localStorage.setItem(k, localStorage.getItem(k) === '1' ? '0' : '1');
+}
+
+function renderToday() {
+  const tasks = getTasks();
+  document.getElementById('taskList').innerHTML = tasks.map(t => {
+    const chk = isChecked('dodam_task', t.id);
+    return `<div class="check-item ${chk ? 'checked' : ''}" onclick="onTaskClick('${t.id}')">
+      <div class="check-box">${chk ? '✓' : ''}</div>
+      <div>
+        <div class="ci-title"><span class="prio">${esc(t.prio || t.cat)}</span>${esc(t.title)}</div>
+        <div class="ci-sub">${esc(t.cat)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  let rDone = 0;
+  document.getElementById('routineList').innerHTML = ROUTINES.map(r => {
+    const chk = isChecked('dodam_routine', r.id);
+    if (chk) rDone++;
+    return `<div class="check-item ${chk ? 'checked' : ''}" onclick="onRoutineClick('${r.id}')">
+      <div class="check-box">${chk ? '✓' : ''}</div>
+      <div>
+        <div class="ci-title">${esc(r.title)}</div>
+        <div class="ci-sub">${esc(r.sub)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('routineProgress').textContent = `${rDone}/${ROUTINES.length} 완료`;
+}
+
+window.onTaskClick = id => { toggleCheck('dodam_task', id); renderToday(); };
+window.onRoutineClick = id => { toggleCheck('dodam_routine', id); renderToday(); };
+document.getElementById('btnAddTask').addEventListener('click', () => {
+  document.getElementById('taskFormCard').classList.add('open');
+});
+document.getElementById('btnCancelTask').addEventListener('click', () => {
+  document.getElementById('taskFormCard').classList.remove('open');
+});
+document.getElementById('btnSaveTask').addEventListener('click', () => {
+  const title = document.getElementById('tTitle').value.trim();
+  if (!title) return;
+  const tasks = getTasks();
+  tasks.push({ id: 't_' + Date.now(), prio: '추가', cat: document.getElementById('tCat').value, title });
+  saveTasks(tasks);
+  document.getElementById('tTitle').value = '';
+  document.getElementById('taskFormCard').classList.remove('open');
+  renderToday();
+});
+
+// --- 3. 오래 확인 안 된 매물 ---
+function renderStale() {
+  let stale = [];
+  try { stale = JSON.parse(localStorage.getItem('dodam_stale_listings') || '[]'); } catch {}
+  const el = document.getElementById('staleList');
+  if (!stale.length) {
+    el.innerHTML = `<div class="empty-state">현재 7일 이상 미확인 매물이 없어요.<br>매일 08:20 매물장 점검 시 오래된 매물이 생기면 여기에 자동으로 표시해 드립니다.</div>`;
+    return;
+  }
+  el.innerHTML = stale.map(s => `
+    <div class="card due-soon">
+      <div class="card-top">
+        <div class="cust-name">${esc(s.title)}</div>
+        <span class="cust-tag soon">${esc(s.days)}일 경과</span>
+      </div>
+      <div class="ci-sub" style="margin-top:4px;">마지막 확인: ${esc(s.lastChecked || '기록 없음')} · ${esc(s.note || '')}</div>
+    </div>
+  `).join('');
+}
+
+// --- 4. 오늘 콘텐츠 아이디어 ---
+const DEFAULT_CONTENT = {
+  date: '2026-12-04',
+  format: '네이버 블로그 / 인스타 카드뉴스',
+  topic: '리버파크 1·2·3·5단지 마피(-P) vs 무피, 실투자금별 고르는 기준',
+  reason: '최근 변동 다가구·계약 안심 가이드와 겹치지 않고, 매수 문의와 소유주 매물 접수를 동시에 끌어오는 핵심 주제예요.',
+  draft: `안녕하세요, 도담부동산 남소장입니다.\n\n도안 리버파크 분양권을 보실 때 "마이너스 프리미엄이 무조건 유리할까?" 고민하시는 분들이 많아요.\n실제로는 동·층·향과 중도금 자납 여부, 명의변경 시 필요한 현금에 따라 딱 맞는 호실이 달라집니다.\n\n도담부동산에서는 예산과 입주 시기에 맞춰 1·2·3·5단지 비교표를 바로 정리해 드려요.\n매수 상담은 물론, 보유 분양권 가격 점검·접수도 편하게 연락 주세요.`
+};
+function renderContent() {
+  let c = DEFAULT_CONTENT;
+  try {
+    const saved = JSON.parse(localStorage.getItem('dodam_daily_content') || 'null');
+    if (saved && saved.topic) c = saved;
+  } catch {}
+  document.getElementById('contentArea').innerHTML = `
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cust-tag done">${esc(c.format)}</span>
+          <div class="cust-name" style="margin-top:8px;">${esc(c.topic)}</div>
+        </div>
+      </div>
+      <div class="ci-sub" style="margin-top:6px;">${esc(c.reason)}</div>
+      <div class="content-draft" id="contentDraftText" style="user-select:text;-webkit-user-select:text;">${esc(c.draft)}</div>
+    </div>`;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   단독 웹앱(PWA) 판 — 잠금 해제 · 배포본 병합 · 이 기기 저장
+   ───────────────────────────────────────────────────────────────
+   · 고객 전화번호·메모·일정은 전부 ENC 안의 AES-GCM 암호문으로만 들어 있고,
+     비밀번호를 풀기 전에는 DATA 가 null 이다(화면에도 아무 자료가 없다).
+   · 풀린 자료는 이 브라우저의 localStorage 에만 저장한다.
+   · 새 배포본을 열면: 이 기기에서 손대지 않은 항목은 새 값으로 맞추고,
+     손댄 항목(고객 수정·추가·삭제, 체크)은 그대로 둔다.
+   ══════════════════════════════════════════════════════════════ */
+const KEY_STORE = 'dodam_sec_key_v1';     // 자동 열림 열쇠(빌드마다 새 salt → 무효)
+const SNAP_STORE = 'dodam_seed_snapshot'; // 마지막 배포본이 넣은 값 = "손대지 않음" 판정 기준
+const TOMB_STORE = 'dodam_deleted_ids';   // 이 기기에서 지운 고객 id
+
+function b64ToBytes(s){
+  const bin = atob(s); const a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return a;
+}
+function bytesToB64(bytes){
+  let s = ''; const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+function hasCrypto(){ return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey); }
+function setGateMsg(t, err){
+  const el = document.getElementById('gateMsg');
+  if (!el) return;
+  el.textContent = t || '';
+  el.classList.toggle('err', !!err);
+}
+function shakeGate(){
+  const c = document.getElementById('gateCard');
+  if (!c) return;
+  c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+}
+async function deriveKey(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), {name:'PBKDF2'}, false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt:b64ToBytes(ENC.salt), iterations:ENC.iter, hash:'SHA-256'},
+    base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+}
+async function decryptPayload(key){
+  const buf = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64ToBytes(ENC.iv)}, key, b64ToBytes(ENC.ct));
+  return JSON.parse(new TextDecoder('utf-8').decode(buf));
+}
+
+/* ── 배포본 자료를 이 기기 저장소에 병합 ─────────────────────── */
+function readJSON(k, d){
+  try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
+}
+function applyBase(base){
+  const snap = readJSON(SNAP_STORE, {});   // 지난 배포본까지 넣어 둔 값 (누적)
+  const tombs = new Set(readJSON(TOMB_STORE, []));
+
+  // 1) 고객 목록: 배포본 순서 → 이 기기에만 있는 고객 순 (지운 고객은 빼고)
+  let baseIds = [];
+  try { baseIds = JSON.parse(base['dodam_cust_ids'] || '[]'); } catch (e) { baseIds = []; }
+  const localIds = readJSON('dodam_cust_ids', []);
+  const merged = [];
+  const push = id => {
+    if (!id || tombs.has(id) || merged.indexOf(id) !== -1) return;
+    if (localStorage.getItem('dodam_cust_' + id) !== null || base['dodam_cust_' + id] !== undefined) merged.push(id);
+  };
+  (Array.isArray(baseIds) ? baseIds : []).forEach(push);
+  (Array.isArray(localIds) ? localIds : []).forEach(push);
+
+  // 2) 값 하나하나 — 이 기기에서 손대지 않은 항목만 새 값으로
+  Object.keys(base).forEach(k => {
+    if (k === 'dodam_cust_ids') return;
+    if (k.indexOf('dodam_cust_') === 0) {
+      const id = k.slice('dodam_cust_'.length);
+      if (tombs.has(id)) return;
+    }
+    const cur = localStorage.getItem(k);
+    // 이 기기에서 손댄 값(배포본이 넣은 값과 다르거나, 배포본이 모르는 값)은 그대로 둔다
+    const touched = cur !== null && (snap[k] === undefined || cur !== snap[k]);
+    if (touched) return;
+    localStorage.setItem(k, base[k]);
+    snap[k] = base[k];
+  });
+
+  if (merged.length || localStorage.getItem('dodam_cust_ids') !== null) {
+    localStorage.setItem('dodam_cust_ids', JSON.stringify(merged));
+  } else {
+    localStorage.setItem('dodam_cust_ids', '[]');
+  }
+  localStorage.setItem(SNAP_STORE, JSON.stringify(snap));
+  localStorage.setItem('dodam_seed_stamp', base.__stamp || '');
+}
+
+/* ── 화면 시작 (잠금이 풀린 뒤) ─────────────────────────────── */
+function boot(){
+  try { renderCustomers(); } catch (e) { console.warn('고객 렌더 실패', e); }
+  try { renderToday(); } catch (e) { console.warn('오늘 업무 렌더 실패', e); }
+  try { renderStale(); } catch (e) { console.warn('미확인 매물 렌더 실패', e); }
+  try { renderContent(); } catch (e) { console.warn('콘텐츠 렌더 실패', e); }
+  refreshLocalCount();
+}
+
+function startApp(payload){
+  DATA = payload;                       // 잠금 해제 전에는 null
+  applyBase(payload.base || {});
+  document.body.classList.remove('locked');
+  const g = document.getElementById('gate');
+  if (g) g.remove();
+  const bl = document.getElementById('buildLabel');
+  if (bl) bl.textContent = (payload.build_label || '') + ' 반영';
+  boot();
+}
+
+async function unlockWithPassword(pw){
+  setGateMsg('확인 중…');
+  try {
+    const key = await deriveKey(pw);
+    const payload = await decryptPayload(key);
+    try {
+      const raw = await crypto.subtle.exportKey('raw', key);
+      localStorage.setItem(KEY_STORE, JSON.stringify({salt:ENC.salt, k:bytesToB64(new Uint8Array(raw))}));
+    } catch (e2) {}
+    setGateMsg('');
+    startApp(payload);
+    return true;
+  } catch (e) {
+    setGateMsg('비밀번호가 맞지 않아요. 다시 확인해 주세요.', true);
+    shakeGate();
+    return false;
+  }
+}
+async function autoUnlock(){
+  if (!hasCrypto()){
+    setGateMsg('이 브라우저에서는 잠금을 풀 수 없습니다. 크롬·사파리 최신 버전으로 열어 주세요.', true);
+    return false;
+  }
+  let rec = null;
+  try { rec = JSON.parse(localStorage.getItem(KEY_STORE) || 'null'); } catch (e) { rec = null; }
+  if (!rec || rec.salt !== ENC.salt || !rec.k) return false;
+  try {
+    const key = await crypto.subtle.importKey('raw', b64ToBytes(rec.k), {name:'AES-GCM'}, false, ['decrypt']);
+    const payload = await decryptPayload(key);
+    startApp(payload);
+    return true;
+  } catch (e) {
+    try { localStorage.removeItem(KEY_STORE); } catch (e2) {}
+    return false;
+  }
+}
+
+/* ── 토스트 ────────────────────────────────────────────────── */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1900);
+}
+
+/* ── 설정 ──────────────────────────────────────────────────── */
+function openSettings(){
+  const ov = document.getElementById('setov');
+  if (ov) ov.classList.add('on');
+  refreshLocalCount();
+  const info = document.getElementById('buildInfo');
+  if (info && DATA) {
+    info.innerHTML = '배포본 <b>' + esc(DATA.build_label || '') + '</b> · ' +
+      '빌드 ' + esc(DATA.built || '') + '<br>자료 ' + esc(DATA.source_note || '도담 비서 미니앱') +
+      '<br>이 화면의 값은 비밀번호로 암호화되어 있고, 이 기기 저장 내용과 합쳐서 보여 드립니다.';
+  }
+  const kh = document.getElementById('keyHint');
+  if (kh) {
+    let has = false;
+    try { has = !!localStorage.getItem(KEY_STORE); } catch (e) {}
+    kh.textContent = has ? '이 기기는 비밀번호를 기억하고 있어 바로 열립니다.' : '이 기기는 비밀번호를 기억하지 않습니다. 열 때마다 묻습니다.';
+  }
+}
+function closeSettings(){
+  const ov = document.getElementById('setov');
+  if (ov) ov.classList.remove('on');
+}
+function lockNow(){
+  try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+  location.reload();
+}
+function forgetKey(){
+  try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+  toast('이 기기에서 비밀번호 기억을 해제했어요. 다음에 열 때 다시 물어봅니다.');
+  const kh = document.getElementById('keyHint');
+  if (kh) kh.textContent = '이 기기는 비밀번호를 기억하지 않습니다. 열 때마다 묻습니다.';
+}
+function countCustomers(){
+  try { return JSON.parse(localStorage.getItem('dodam_cust_ids') || '[]').length; } catch (e) { return 0; }
+}
+function refreshLocalCount(){
+  const el = document.getElementById('localCount');
+  if (el) el.textContent = countCustomers() + '명';
+}
+
+/* ── 홈 화면 설치 ──────────────────────────────────────────── */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.textContent = '홈 화면에 추가하기 (지금 바로)';
+});
+async function installApp(){
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (e) {}
+    deferredPrompt = null;
+    return;
+  }
+  const hint = document.getElementById('installHint');
+  const ua = navigator.userAgent || '';
+  if (/iphone|ipad|ipod/i.test(ua)) {
+    toast('사파리 아래 공유 버튼 → 홈 화면에 추가');
+  } else if (/android/i.test(ua)) {
+    toast('크롬 오른쪽 위 ⋮ → 홈 화면에 추가');
+  } else {
+    toast('브라우저 주소창 옆 설치 아이콘을 눌러 주세요');
+  }
+  if (hint) hint.textContent = '이미 앱으로 열려 있거나 설치 버튼이 없는 브라우저입니다. 위 안내대로 추가해 주세요.';
+}
+
+/* ── 백업 · 복원 ───────────────────────────────────────────── */
+function collectKeys(){
+  const o = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf('dodam_') === 0 && k !== KEY_STORE) o[k] = localStorage.getItem(k);
+  }
+  return o;
+}
+function exportJSON(){
+  const pad2 = n => String(n).padStart(2, '0');
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}`;
+  const body = {app:'도담 비서', kind:'dodam-secretary-backup', exportedAt:d.toISOString(), keys:collectKeys()};
+  const blob = new Blob([JSON.stringify(body, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `도담비서_백업_${stamp}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('백업 파일을 내려받았어요');
+}
+function importJSON(input){
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const data = JSON.parse(rd.result);
+      const keys = data.keys || data;
+      let n = 0;
+      Object.keys(keys).forEach(k => {
+        if (k.indexOf('dodam_') !== 0 || k === KEY_STORE) return;
+        if (typeof keys[k] !== 'string') return;
+        localStorage.setItem(k, keys[k]);
+        n++;
+      });
+      if (!n) throw new Error('empty');
+      toast(n + '개 항목을 복원했어요. 새로 고칩니다.');
+      setTimeout(() => location.reload(), 900);
+    } catch (e) {
+      toast('백업 파일을 읽지 못했어요. 내보낸 JSON 파일인지 확인해 주세요.');
+    }
+    input.value = '';
+  };
+  rd.readAsText(f);
+}
+
+/* ── 콘텐츠 초안 복사 · 매물 탭 이동 ───────────────────────── */
+function copyText(text, okMsg){
+  const done = () => toast(okMsg || '복사했어요');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 막혔어요. 글을 길게 눌러 복사해 주세요.'); }
+  ta.remove();
+}
+function copyDraft(){
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem('dodam_daily_content') || 'null'); } catch (e) {}
+  if (!c || !c.draft) { toast('오늘 콘텐츠 초안이 아직 없어요'); return; }
+  copyText(c.topic + '\n\n' + c.draft, '오늘 콘텐츠 초안을 복사했어요');
+}
+function gotoListings(){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'listings'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-listings'));
+  const el = document.getElementById('staleList');
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ── 시작: 홈 화면 앱(PWA) service worker ──────────────────── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(function(){});
+  });
+}
+
+(function initGate(){
+  const form = document.getElementById('gateForm');
+  if (!form) return;
+  form.addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    const inp = document.getElementById('pw');
+    const btn = document.getElementById('gateBtn');
+    const pw = (inp.value || '').trim();
+    if (!pw) { setGateMsg('비밀번호를 입력해 주세요.', true); inp.focus(); return; }
+    if (!hasCrypto()) { setGateMsg('이 브라우저에서는 잠금을 풀 수 없습니다. 크롬·사파리 최신 버전으로 열어 주세요.', true); return; }
+    btn.disabled = true;
+    await unlockWithPassword(pw);
+    btn.disabled = false;
+  });
+  autoUnlock().then(ok => {
+    if (ok) return;
+    setTimeout(() => { const i = document.getElementById('pw'); if (i) i.focus(); }, 350);
+  });
+})();
+</script>
+</body>
+</html>
