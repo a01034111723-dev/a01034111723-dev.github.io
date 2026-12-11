@@ -53,6 +53,19 @@ input{font-family:inherit;color:inherit}
 .top-note{padding:8px 18px 18px;max-width:940px;margin-inline:auto;font-size:12.5px;color:#D7DCCD;line-height:1.55}
 .top-note b{color:#FFF4DC;font-weight:700}
 
+/* ── 모드 전환 ─────────────────────────── */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:12px 18px 0;max-width:940px;margin-inline:auto}
+.mode{border:1px solid rgba(200,167,95,.5);border-radius:999px;padding:9px 8px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:#E4EADF;background:rgba(255,255,255,.05);white-space:nowrap;transition:.15s;min-width:0}
+.mode[aria-selected="true"]{background:linear-gradient(180deg,#E3C98F,var(--gold));border-color:var(--gold-2);color:#22190A;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.mode:active{transform:translateY(1px)}
+
+/* ── 세금·법적 안내 ────────────────────── */
+.disclaim{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;background:var(--gold-wash);font-size:10.5px;line-height:1.65;color:var(--ink-2)}
+.disclaim .lb{display:block;font-weight:700;color:var(--gold);margin-bottom:3px;letter-spacing:.01em}
+@media (prefers-color-scheme: dark){.disclaim .lb{color:var(--gold-2)}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.duo>div{min-width:0}
+
 /* ── layout ───────────────────────────── */
 main{max-width:940px;margin-inline:auto;padding:14px 14px 4px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){
@@ -97,7 +110,8 @@ main{max-width:940px;margin-inline:auto;padding:14px 14px 4px;display:grid;gap:1
 .ex b{font-weight:700;color:var(--forest)}
 @media (prefers-color-scheme: dark){.ex b{color:var(--gold-2)}}
 .exs-cap{font-size:10.5px;color:var(--muted);margin-top:6px}
-.sub{display:grid;gap:9px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-2)}
+.sub{display:grid;gap:9px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-2);grid-template-columns:minmax(0,1fr)}
+.sub>*{min-width:0}
 .mini-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 
 /* ── 영수증 ───────────────────────────── */
@@ -210,7 +224,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0F2E24" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B231B" media="(prefers-color-scheme: dark)">
-<meta name="description" content="도담부동산 분양권 명의변경 필요금액·양도세·취득세·중개보수 계산기">
+<meta name="description" content="도담부동산 분양권 명변·일반 매매 계산기(잔금·취득세·양도세·중개보수)">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -227,15 +241,20 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
       <span class="mark" aria-hidden="true">도</span>
       <div>
         <p class="bname">DODAM · 도담부동산</p>
-        <h1>분양권 명변 계산기</h1>
+        <h1 id="topTitle">분양권 명변 계산기</h1>
       </div>
     </div>
-    <span class="stamp-chip" id="stampChip">12/11 23:37 반영</span>
+    <span class="stamp-chip" id="stampChip">12/12 08:04 반영</span>
   </div>
-  <p class="top-note">분양가·옵션·확장·P만 넣으면 <b>명의변경 필요금액</b>과 <b>양도세·취득세·중개보수</b>까지 한 화면에 나옵니다.</p>
+  <div class="modes" role="tablist" aria-label="계산기 종류">
+    <button class="mode" type="button" role="tab" data-mode="myeong" aria-selected="true">분양권 명변</button>
+    <button class="mode" type="button" role="tab" data-mode="maemae" aria-selected="false">일반 매매</button>
+  </div>
+  <p class="top-note" id="topNoteMyeong">분양가·옵션·확장·P만 넣으면 <b>명의변경 필요금액</b>과 <b>양도세·취득세·중개보수</b>까지 한 화면에 나옵니다.</p>
+  <p class="top-note" id="topNoteMaemae" hidden>매매가만 넣으면 <b>계약금·중도금·잔금</b>과 <b>취득세·중개보수·양도세</b>까지 한 화면에 나옵니다.</p>
 </header>
 
-<main>
+<main id="viewMyeong">
   <div class="col-a">
     <section class="card" aria-labelledby="pickTitle">
       <div class="ch"><h2 id="pickTitle">단지 선택</h2><span class="hint">단지별 계약금·옵션 비율 자동</span></div>
@@ -355,6 +374,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
       </div>
       <dl class="tr" id="gRows"></dl>
       <p class="note">양도차익 = 프리미엄(P) − 필요경비. 분양권은 <b>1년 미만 70% · 1년 이상 60%</b>이고 여기에 지방소득세 10%가 붙어 실효 <b>77% · 66%</b>입니다. 기본공제는 연 250만 원(거주자 1회). 차익이 0 이하면 양도차손으로 세액은 0원입니다.</p>
+      <div class="disclaim"><span class="lb">세금 계산 · 필독</span>본 세금 계산 결과는 단순 참고용 예상치입니다. 실제 세액은 주택 수·보유 및 거주 기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있으며, 계약 및 신고 전 반드시 세무사 또는 관할 지자체·세무서에 최종 확인하시기 바랍니다. (본 계산기는 세무 자문이나 세액 확정에 대한 법적 책임을 지지 않습니다.)</div>
     </section>
 
     <section class="card" aria-labelledby="t2">
@@ -371,6 +391,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
       </div>
       <dl class="tr" id="aRows"></dl>
       <p class="note">취득세는 입주(소유권 이전) 때 냅니다. 1주택 기준 <b>6억 이하 1% · 6~9억 누진 1~3% · 9억 초과 3%</b>, 지방교육세는 취득세의 10%, 전용 <b>85㎡ 초과</b>는 농특세 0.2%가 더 붙습니다. 조정대상지역·다주택은 8%·12%가 적용될 수 있고, 감면·과세표준 해석은 지자체 확인이 필요합니다.</p>
+      <div class="disclaim"><span class="lb">세금 계산 · 필독</span>본 세금 계산 결과는 단순 참고용 예상치입니다. 실제 세액은 주택 수·보유 및 거주 기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있으며, 계약 및 신고 전 반드시 세무사 또는 관할 지자체·세무서에 최종 확인하시기 바랍니다. (본 계산기는 세무 자문이나 세액 확정에 대한 법적 책임을 지지 않습니다.)</div>
     </section>
 
     <section class="card" aria-labelledby="t3">
@@ -389,10 +410,159 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
     <section class="notes">
       <h2>참고용 계산기입니다</h2>
       <p>세율·과세표준은 계약 시점, 보유기간, 주택 수, 지자체 판단에 따라 달라집니다. 계약·신고 전에는 세무사 확인을 권합니다. 이 화면의 값은 상담 자리에서 빠르게 보여 드리기 위한 참고값입니다.</p>
+      <div class="disclaim"><span class="lb">세금 계산 결과 · 법적 안내</span>본 세금 계산 결과는 단순 참고용 예상치입니다. 실제 세액은 주택 수·보유 및 거주 기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있으며, 계약 및 신고 전 반드시 세무사 또는 관할 지자체·세무서에 최종 확인하시기 바랍니다. (본 계산기는 세무 자문이나 세액 확정에 대한 법적 책임을 지지 않습니다.)</div>
       <div class="contact">
         <a class="cbtn primary" href="tel:0425431723">☎ 042-543-1723</a>
         <a class="cbtn" href="https://open.kakao.com/o/sXzVAy0b" target="_blank" rel="noopener">오픈채팅 상담</a>
         <button class="cbtn" type="button" id="installBtn" hidden>홈 화면에 추가</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="viewMaemae" hidden>
+  <div class="col-a">
+    <section class="card" aria-labelledby="mPriceTitle">
+      <div class="ch"><h2 id="mPriceTitle">매매가</h2><span class="hint">만원 단위</span></div>
+      <div class="field">
+        <div class="frow"><label for="mPrice">매매가</label><span class="fo" id="mPriceEok">만원 단위</span></div>
+        <div class="fbox"><input id="mPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+        <div class="chips">
+          <button class="chip" type="button" data-mprice="5000">+5,000</button>
+          <button class="chip" type="button" data-mprice="1000">+1,000</button>
+          <button class="chip" type="button" data-mprice="-1000">−1,000</button>
+          <button class="chip" type="button" data-mprice="-5000">−5,000</button>
+        </div>
+        <div class="exs">
+          <button class="ex" type="button" data-mex="75000">7억 5천 <b>75,000</b></button>
+          <button class="ex" type="button" data-mex="85000">8억 5천 <b>85,000</b></button>
+          <button class="ex" type="button" data-mex="95000">9억 5천 <b>95,000</b></button>
+        </div>
+        <p class="exs-cap">누르면 매매가가 바뀝니다. 실제 계약서와 다르면 직접 고쳐 주세요.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="mRatioTitle">
+      <div class="ch"><h2 id="mRatioTitle">계약금 · 중도금</h2><span class="hint">잔금은 나머지</span></div>
+      <div class="chips" id="mRatioChips">
+        <button class="chip sel" type="button" data-ratio="a">계약 10% · 중도금 없음 (잔금 90%)</button>
+        <button class="chip" type="button" data-ratio="b">계약 10% · 중도금 40% · 잔금 50%</button>
+        <button class="chip" type="button" data-ratio="c">계약 5% · 중도금 45% · 잔금 50%</button>
+        <button class="chip gold" type="button" data-ratio="custom">직접 입력</button>
+      </div>
+      <div class="sub" id="mCustomRatio" hidden>
+        <p class="mini-title">비율 직접 입력 (%)</p>
+        <div class="duo">
+          <div>
+            <div class="frow"><label for="mDep">계약금</label></div>
+            <div class="fbox"><input id="mDep" type="text" inputmode="decimal" autocomplete="off" placeholder="10"><span class="unit">%</span></div>
+          </div>
+          <div>
+            <div class="frow"><label for="mMid">중도금</label></div>
+            <div class="fbox"><input id="mMid" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <p class="exs-cap" id="mBalPct">잔금 90%</p>
+      </div>
+      <dl class="tr" id="mPayRows" style="margin-top:11px"></dl>
+    </section>
+
+    <section class="card" aria-labelledby="mAreaTitle">
+      <div class="ch"><h2 id="mAreaTitle">전용면적</h2><span class="hint">85㎡ 초과 농특세</span></div>
+      <div class="nc" style="margin-top:0">
+        <label for="mArea">전용</label>
+        <div class="fbox"><input id="mArea" type="text" inputmode="decimal" autocomplete="off"><span class="unit">㎡</span></div>
+        <button class="chip" type="button" data-marea="59">59</button>
+        <button class="chip" type="button" data-marea="84">84</button>
+        <button class="chip" type="button" data-marea="101">101</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="mSellerTitle">
+      <div class="ch"><h2 id="mSellerTitle">매도인 양도세 조건</h2><span class="hint">비우면 생략</span></div>
+      <div class="field">
+        <div class="frow"><label for="mAcq">취득가</label><span class="fo" id="mAcqHint">비우면 양도세 계산을 생략합니다</span></div>
+        <div class="fbox"><input id="mAcq" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+      </div>
+      <div class="sub">
+        <div>
+          <div class="frow"><span class="flabel">보유기간</span></div>
+          <div class="seg" id="mHoldSeg">
+            <button class="chip sel" type="button" data-mhold="ge2">2년 이상 · 기본세율</button>
+            <button class="chip" type="button" data-mhold="ge1">1~2년 · 60%</button>
+            <button class="chip" type="button" data-mhold="lt1">1년 미만 · 70%</button>
+          </div>
+        </div>
+        <div class="seg">
+          <button class="sw" type="button" id="mOneHouseSw" aria-pressed="true"><i></i>1세대 1주택 (12억 이하 비과세)</button>
+          <button class="sw" type="button" id="mDedSw" aria-pressed="true"><i></i>기본공제 250만</button>
+        </div>
+        <div class="nc">
+          <label for="mNC">필요경비</label>
+          <div class="fbox"><input id="mNC" type="text" inputmode="decimal" autocomplete="off"><span class="unit">만원</span></div>
+          <button class="chip" type="button" id="mNcAuto">중개보수 자동</button>
+        </div>
+        <p class="exs-cap">1세대 1주택 비과세는 <b>2년 이상 보유</b> 요건이 있습니다. 12억 초과분은 안분해 과세합니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-b">
+    <section class="receipt" id="mReceipt" aria-live="polite">
+      <div class="rc-head">
+        <div style="min-width:0">
+          <p class="rc-kicker">SALE · BALANCE</p>
+          <p class="rc-title" id="mRcTitle">8억 5,000만 원 · 84㎡</p>
+          <p class="rc-rule" id="mRcRule">계약 10% · 중도금 없음 · 잔금 90%</p>
+        </div>
+        <span class="seal" id="mSeal" aria-hidden="true"><b>도담</b><i>CHECK</i></span>
+      </div>
+      <p class="rc-label">매수인 잔금</p>
+      <p class="rc-amount" id="mRcAmount">0<span class="u">만 원</span></p>
+      <p class="rc-won" id="mRcWon">0원</p>
+      <p class="rc-hint" id="mRcHint">잔금일에 매수인이 지급하는 금액입니다(매매가 − 계약금 − 중도금).</p>
+      <div class="tear" aria-hidden="true"></div>
+      <dl class="rl" id="mRcRows"></dl>
+      <div class="rc-total"><span>총 매매가</span><strong id="mRcTotal">0만 원</strong></div>
+      <p class="rc-foot">계약금 + 중도금 + 잔금 = 매매가</p>
+    </section>
+
+    <section class="card" aria-labelledby="mT1">
+      <div class="tx-top">
+        <div class="tt"><h2 id="mT1">매수인 취득세</h2><p>1주택 · 매매가 기준</p></div>
+        <div class="tx-amt" id="mATaxAmt"><b>0원</b><i>취득세+지방교육세</i></div>
+      </div>
+      <dl class="tr" id="mARows"></dl>
+      <p class="note">1주택 기준 <b>6억 이하 1% · 6~9억 누진 1~3% · 9억 초과 3%</b>, 지방교육세는 취득세의 10%, 전용 <b>85㎡ 초과</b>는 농특세 0.2%가 더 붙습니다. 조정대상지역·다주택은 8%·12%가 적용될 수 있습니다.</p>
+      <div class="disclaim"><span class="lb">세금 계산 · 필독</span>본 세금 계산 결과는 단순 참고용 예상치입니다. 실제 세액은 주택 수·보유 및 거주 기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있으며, 계약 및 신고 전 반드시 세무사 또는 관할 지자체·세무서에 최종 확인하시기 바랍니다. (본 계산기는 세무 자문이나 세액 확정에 대한 법적 책임을 지지 않습니다.)</div>
+    </section>
+
+    <section class="card" aria-labelledby="mT2">
+      <div class="tx-top">
+        <div class="tt"><h2 id="mT2">법정 중개보수 상한</h2><p>주택 매매 · 부가세 별도 기준</p></div>
+        <div class="tx-amt" id="mFTaxAmt"><b>0원</b><i>부가세 포함 합계</i></div>
+      </div>
+      <dl class="tr" id="mFRows"></dl>
+      <p class="note">법정 <b>상한요율 최대치</b>입니다(2~9억 0.4% · 9~12억 0.5% · 12~15억 0.6% · 15억 이상 0.7%, 5천만 미만 0.6%·2억 미만 0.5%는 한도액 적용). 실제 보수는 매도·매수 각각 협의로 정하고 부가세 10%는 별도입니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="mT3">
+      <div class="tx-top">
+        <div class="tt"><h2 id="mT3">매도인 양도소득세</h2><p>주택 매매 · 취득가 입력 시</p></div>
+        <div class="tx-amt zero" id="mGTaxAmt"><b>—</b><i>취득가 입력 시 계산</i></div>
+      </div>
+      <dl class="tr" id="mGRows"></dl>
+      <p class="note">양도차익 = 매매가 − 취득가 − 필요경비. <b>2년 이상 기본세율 6~45%</b>, <b>1~2년 60%</b>, <b>1년 미만 70%</b>이고 지방소득세 10%가 따로 붙습니다. 1세대 1주택은 12억 이하 비과세(2년 이상 보유), 12억 초과분은 안분 과세하며 <b>장기보유특별공제·감면은 반영하지 않았습니다</b>.</p>
+      <div class="disclaim"><span class="lb">세금 계산 · 필독</span>본 세금 계산 결과는 단순 참고용 예상치입니다. 실제 세액은 주택 수·보유 및 거주 기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있으며, 계약 및 신고 전 반드시 세무사 또는 관할 지자체·세무서에 최종 확인하시기 바랍니다. (본 계산기는 세무 자문이나 세액 확정에 대한 법적 책임을 지지 않습니다.)</div>
+    </section>
+
+    <section class="notes">
+      <h2>참고용 계산기입니다</h2>
+      <p>세율·과세표준은 계약 시점, 보유기간, 주택 수, 지자체 판단에 따라 달라집니다. 계약·신고 전에는 세무사 확인을 권합니다.</p>
+      <div class="disclaim"><span class="lb">세금 계산 결과 · 법적 안내</span>본 세금 계산 결과는 단순 참고용 예상치입니다. 실제 세액은 주택 수·보유 및 거주 기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있으며, 계약 및 신고 전 반드시 세무사 또는 관할 지자체·세무서에 최종 확인하시기 바랍니다. (본 계산기는 세무 자문이나 세액 확정에 대한 법적 책임을 지지 않습니다.)</div>
+      <div class="contact">
+        <a class="cbtn primary" href="tel:0425431723">☎ 042-543-1723</a>
+        <a class="cbtn" href="https://open.kakao.com/o/sXzVAy0b" target="_blank" rel="noopener">오픈채팅 상담</a>
       </div>
     </section>
   </div>
@@ -721,6 +891,8 @@ function summary(R){
   L.push('· 매수인 취득세(참고) ' + korean(R.aTotal/10000));
   L.push('· 중개보수 상한(참고) ' + korean(R.feeTotal/10000) + (S.feeBase === 'total' ? ' (총 매매가 기준)' : ' (불입액+P 기준)'));
   L.push('- 참고용 · 세무사 확인 권장 · 도담부동산 042-543-1723');
+  L.push('');
+  L.push('※ 세금·보수는 단순 참고용 예상치이며 실제 세액은 세무사·지자체 확인이 필요합니다.');
   return L.join('\n');
 }
 
@@ -895,11 +1067,17 @@ function drawImage(){
      (S.feeBase === 'total' ? '총 매매가' : '불입액+P') + ' ' + num(R.fBase) + '만 기준 · 상한요율 ' + pct(R.fRate));
 
   var fy = sy + 10;
-  text('참고용입니다. 세율·과세표준은 계약 시점과 개인 조건에 따라 달라지며, 신고 전 세무사 확인을 권합니다.',
-       inner, fy, F(500, 17), muted);
+  text('※ 세금·보수는 단순 참고용 예상치이며 실제 세액은 세무사·지자체 확인이 필요합니다.',
+       inner, fy, F(700, 18), '#33423A');
+  text('주택 수·보유 및 거주기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있습니다.',
+       inner, fy + 26, F(500, 16), muted);
+  text('계약·신고 전 세무사 또는 관할 지자체·세무서 최종 확인 필수 · 본 계산기는 세무 자문이나 세액 확정에',
+       inner, fy + 50, F(500, 16), muted);
+  text('대한 법적 책임을 지지 않습니다.',
+       inner, fy + 72, F(500, 16), muted);
 
   /* footer */
-  var fTop = fy + 46;
+  var fTop = fy + 104;
   ctx.fillStyle = forest; ctx.fillRect(0, fTop, W, H - fTop);
   ctx.fillStyle = gold2; ctx.fillRect(0, fTop, W, 3);
   text('도담공인중개사사무소 · 대표 남미애', pad, fTop + 54, F(700, 24), '#FBF6E8');
@@ -912,6 +1090,455 @@ function drawImage(){
   var o = out.getContext('2d');
   o.drawImage(c, 0, 0, W, finalH, 0, 0, W, finalH);
   return out;
+}
+
+/* ── 일반 매매 결과 이미지 ──────────────── */
+function drawMaemae(){
+  var R = computeM(), G = R.g, rt = R.rt;
+  var W = 900, pad = 56, H = 1900;
+  var c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var ctx = c.getContext('2d');
+  var F = function(weight, size){
+    return weight + ' ' + size + 'px Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
+  };
+  var forest = '#0F2E24', gold = '#A9853F', gold2 = '#C8A75F', paper = '#FFFDF7',
+      ivory = '#F7F3EA', ink = '#17211C', muted = '#6F7A71', lineColor = '#E3DACA';
+
+  ctx.fillStyle = ivory; ctx.fillRect(0, 0, W, H);
+
+  function round(x, yy, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, yy); ctx.lineTo(x+w-r, yy); ctx.quadraticCurveTo(x+w, yy, x+w, yy+r);
+    ctx.lineTo(x+w, yy+h-r); ctx.quadraticCurveTo(x+w, yy+h, x+w-r, yy+h);
+    ctx.lineTo(x+r, yy+h); ctx.quadraticCurveTo(x, yy+h, x, yy+h-r);
+    ctx.lineTo(x, yy+r); ctx.quadraticCurveTo(x, yy, x+r, yy);
+    ctx.closePath();
+  }
+  function text(str, x, yy, font, color, align){
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left';
+    ctx.fillText(str, x, yy); ctx.textAlign = 'left';
+  }
+
+  /* header */
+  var hg = ctx.createLinearGradient(0, 0, W, 240);
+  hg.addColorStop(0, '#0F2E24'); hg.addColorStop(1, '#1E4B39');
+  ctx.fillStyle = hg; ctx.fillRect(0, 0, W, 236);
+  ctx.fillStyle = gold2; ctx.fillRect(0, 233, W, 3);
+  text('D O D A M   ·   도담부동산', pad, 62, F(700, 21), gold2);
+  text('일반 매매 계산', pad, 126, F(800, 46), '#FBF6E8');
+  text('총 매매가 · 계약금·중도금·잔금 · 취득세 · 중개보수 · 양도세', pad, 168, F(500, 21), '#CFD8C9');
+  var now = new Date();
+  var ds = now.getFullYear() + '.' + String(now.getMonth()+1).padStart(2,'0') + '.' + String(now.getDate()).padStart(2,'0');
+  text(ds, W - pad, 62, F(600, 19), gold2, 'right');
+
+  var rowList = [['계약금 ' + rt.dep + '%', num(R.depAmt)]];
+  if(rt.mid > 0) rowList.push(['중도금 ' + rt.mid + '%', num(R.midAmt)]);
+  rowList.push(['잔금 ' + rt.bal + '%', num(R.balAmt)]);
+
+  var cardX = pad, cardW = W - pad*2, cardTop = 270, inner = cardX + 34;
+  var cy = cardTop + 34;
+  var cardH = 416 + rowList.length*36;
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(15,46,36,.13)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = paper; round(cardX, cardTop, cardW, cardH, 10); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = lineColor; ctx.lineWidth = 1.5; round(cardX, cardTop, cardW, cardH, 10); ctx.stroke();
+  ctx.fillStyle = gold; ctx.fillRect(cardX + 24, cardTop - 2, 120, 4);
+
+  text('SALE · BALANCE', inner, cy, F(700, 17), gold);
+  text(korean(R.price) + (R.area ? '  ·  ' + num(R.area) + '㎡' : ''), inner, cy + 38, F(700, 27), ink);
+  text('계약 ' + rt.dep + '% · ' + (rt.mid ? '중도금 ' + rt.mid + '%' : '중도금 없음') + ' · 잔금 ' + rt.bal + '%',
+       inner, cy + 70, F(500, 20), muted);
+
+  ctx.save();
+  ctx.translate(cardX + cardW - 82, cardTop + 64);
+  ctx.rotate(9 * Math.PI/180);
+  ctx.strokeStyle = gold; ctx.lineWidth = 3;
+  round(-52, -52, 104, 104, 16); ctx.stroke();
+  text('도담', 0, 10, F(800, 33), gold, 'center');
+  text('CHECK', 0, 32, F(600, 12), gold, 'center');
+  ctx.restore();
+
+  var ly = cy + 132;
+  text('매수인 잔금', inner, ly, F(600, 22), muted);
+  text(num(R.balAmt) + '만 원', inner, ly + 62, F(800, 62), forest);
+  text(wonStr(R.balAmt), inner, ly + 92, F(500, 19), muted);
+
+  var ty = ly + 122;
+  ctx.save();
+  ctx.setLineDash([9, 9]); ctx.strokeStyle = gold2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(inner, ty); ctx.lineTo(cardX + cardW - 34, ty); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = ivory;
+  ctx.beginPath(); ctx.arc(cardX, ty, 15, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cardX + cardW, ty, 15, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = lineColor; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cardX, ty, 15, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cardX + cardW, ty, 15, 0, Math.PI*2); ctx.stroke();
+
+  var ry = ty + 42;
+  function line(label, val, opts){
+    var bold = opts && opts.bold;
+    text(label, inner, ry, F(bold ? 700 : 500, bold ? 24 : 22), bold ? ink : '#33423A');
+    text(val, cardX + cardW - 34, ry, F(bold ? 800 : 700, bold ? 26 : 22),
+         opts && opts.minus ? '#9C3A22' : ink, 'right');
+    ry += bold ? 42 : 36;
+  }
+  line('총 매매가', num(R.price), {bold:true});
+  for(var i=0;i<rowList.length;i++) line(rowList[i][0], rowList[i][1]);
+
+  /* 세금·보수 */
+  var sy = cardTop + cardH + 54;
+  text('세금 · 보수 참고', inner, sy, F(800, 28), ink);
+  ctx.fillStyle = gold; ctx.fillRect(inner, sy + 14, 54, 4);
+  sy += 58;
+
+  function kv(label, val, sub){
+    text(label, inner, sy, F(500, 21), '#33423A');
+    text(val, cardX + cardW - 34, sy, F(700, 23), ink, 'right');
+    if(sub){ text(sub, cardX + cardW - 34, sy + 24, F(500, 16), muted, 'right'); sy += 26; }
+    sy += 42;
+  }
+  kv('매수인 취득세 (' + pct(R.aRate) + ' · ' + num(R.area) + '㎡)',
+     korean(R.aTotal/10000),
+     '취득세 ' + num(r1(R.aWon/10000)) + '만 · 교육세 ' + num(r1(R.eduWon/10000)) + '만'
+       + (R.agriWon ? ' · 농특세 ' + num(r1(R.agriWon/10000)) + '만' : ''));
+  kv('법정 중개보수 상한 (부가세 포함)',
+     korean(R.feeTotal/10000),
+     '매매가 ' + num(R.price) + '만 기준 · 상한요율 ' + pct(R.feeRate) + ' · 매도·매수 각각');
+  kv('매도인 양도소득세',
+     !G.hasAcq ? '취득가 미입력' : G.loss ? '0원 (양도차손)' : G.exempt ? '비과세' : korean(G.total),
+     !G.hasAcq ? '취득가를 넣으면 계산합니다'
+       : '양도차익 ' + signed(G.gain) + '만 · ' + (G.exempt ? '1세대 1주택 12억 이하' : G.rateLabel));
+
+  var fy = sy + 8;
+  text('※ 세금·보수는 단순 참고용 예상치이며 실제 세액은 세무사·지자체 확인이 필요합니다.',
+       inner, fy, F(700, 18), '#33423A');
+  text('주택 수·보유 및 거주기간·조정대상지역·생애최초/감면 요건·과세표준 해석에 따라 크게 달라질 수 있습니다.',
+       inner, fy + 26, F(500, 16), muted);
+  text('계약·신고 전 세무사 또는 관할 지자체·세무서 최종 확인 필수 · 본 계산기는 세무 자문이나 세액 확정에',
+       inner, fy + 50, F(500, 16), muted);
+  text('대한 법적 책임을 지지 않습니다.',
+       inner, fy + 72, F(500, 16), muted);
+
+  var fTop = fy + 104;
+  ctx.fillStyle = forest; ctx.fillRect(0, fTop, W, H - fTop);
+  ctx.fillStyle = gold2; ctx.fillRect(0, fTop, W, 3);
+  text('도담공인중개사사무소 · 대표 남미애', pad, fTop + 54, F(700, 24), '#FBF6E8');
+  text('042-543-1723  ·  카카오톡 오픈채팅 open.kakao.com/o/sXzVAy0b', pad, fTop + 88, F(500, 19), '#C8A75F');
+  text('대전 유성구 도안대로 311 · 더샵 도안트위넌스 2단지 상가 104호', pad, fTop + 118, F(500, 17), '#9FB0A2');
+
+  var finalH = fTop + 150;
+  var out = document.createElement('canvas');
+  out.width = W; out.height = finalH;
+  var o = out.getContext('2d');
+  o.drawImage(c, 0, 0, W, finalH, 0, 0, W, finalH);
+  return out;
+}
+
+/* ══ 일반 매매 모드 ══════════════════════ */
+var KEY2 = 'dodam.calc.maemae.v1';
+var MODEKEY = 'dodam.calc.mode';
+var MODE = 'myeong';
+var RATIO = { a:{dep:10, mid:0}, b:{dep:10, mid:40}, c:{dep:5, mid:45} };
+var M = { price:85000, ratio:'a', dep:10, mid:0, area:84, acq:0, hold:'ge2',
+          oneHouse:true, ded:true, ncAuto:true, ncVal:0 };
+var lastSummaryM = '';
+/* 소득세법 제55조 기본세율 (만원, 세율, 누진공제) */
+var BASIC = [
+  [1400, 0.06, 0], [5000, 0.15, 126], [8800, 0.24, 576], [15000, 0.35, 1544],
+  [30000, 0.38, 1994], [50000, 0.40, 2594], [100000, 0.42, 3594], [Infinity, 0.45, 6594]
+];
+function basicTax(taxable){
+  for(var i=0;i<BASIC.length;i++){
+    if(taxable <= BASIC[i][0]){
+      return { tax: Math.max(0, r1(taxable*BASIC[i][1] - BASIC[i][2])), rate: BASIC[i][1] };
+    }
+  }
+  return { tax:0, rate:0 };
+}
+function ratioOf(){
+  if(M.ratio === 'custom'){
+    var d = Math.max(0, Math.min(100, M.dep || 0));
+    var m = Math.max(0, Math.min(100 - d, M.mid || 0));
+    return { dep:d, mid:m, bal:100 - d - m };
+  }
+  var r = RATIO[M.ratio] || RATIO.a;
+  return { dep:r.dep, mid:r.mid, bal:100 - r.dep - r.mid };
+}
+function computeM(){
+  var price = Math.max(0, M.price || 0);
+  var rt = ratioOf();
+  var depAmt = r1(price*rt.dep/100), midAmt = r1(price*rt.mid/100);
+  var balAmt = r1(price - depAmt - midAmt);
+
+  /* 취득세 (1주택) */
+  var aRate = acquireRate(price);
+  var aWon = Math.round(won(price)*aRate), eduWon = Math.round(aWon*0.1);
+  var agriWon = (M.area || 0) > 85 ? Math.round(won(price)*0.002) : 0;
+  var aTotal = aWon + eduWon + agriWon;
+
+  /* 법정 중개보수 상한 */
+  var fr = feeRate(price), feeWon = Math.round(won(price)*fr.r), fCapped = false;
+  if(fr.cap && feeWon > fr.cap){ feeWon = fr.cap; fCapped = true; }
+  var vatWon = Math.round(feeWon*0.1), feeTotal = feeWon + vatWon;
+
+  /* 매도인 양도세 */
+  var acq = Math.max(0, M.acq || 0);
+  var nc = M.ncAuto ? r1(feeTotal/10000) : Math.max(0, M.ncVal || 0);
+  var g = { hasAcq:acq > 0, acq:acq, nc:nc, gain:0, subject:0, taxable:0, tax:0, local:0,
+            total:0, rateLabel:'', exempt:false, high:false, loss:false };
+  if(acq > 0){
+    g.gain = r1(price - acq - nc);
+    g.high = price > 120000;
+    g.exempt = M.oneHouse && !g.high && M.hold === 'ge2';
+    if(g.gain <= 0){
+      g.loss = true;
+    } else {
+      g.subject = (M.oneHouse && g.high) ? r1(g.gain*(price - 120000)/price) : g.gain;
+      g.taxable = Math.max(0, r1(g.subject - (M.ded ? 250 : 0)));
+      if(M.hold === 'lt1'){ g.tax = r1(g.taxable*0.7); g.rateLabel = '70% (1년 미만)'; }
+      else if(M.hold === 'ge1'){ g.tax = r1(g.taxable*0.6); g.rateLabel = '60% (1~2년)'; }
+      else { var b = basicTax(g.taxable); g.tax = b.tax; g.rateLabel = '기본세율 ' + pct(b.rate); }
+      if(g.exempt) g.tax = 0;
+      g.local = r1(g.tax*0.1);
+      g.total = r1(g.tax + g.local);
+    }
+  }
+  return { price:price, rt:rt, depAmt:depAmt, midAmt:midAmt, balAmt:balAmt,
+           aRate:aRate, aWon:aWon, eduWon:eduWon, agriWon:agriWon, aTotal:aTotal,
+           feeRate:fr.r, fCap:fr.cap, fCapped:fCapped, feeWon:feeWon, vatWon:vatWon, feeTotal:feeTotal,
+           g:g, area:M.area || 0 };
+}
+
+function renderM(){
+  var R = computeM(), rt = R.rt, G = R.g;
+
+  $('mPriceEok').textContent = R.price ? korean(R.price) : '만원 단위';
+
+  Array.prototype.forEach.call(document.querySelectorAll('#mRatioChips [data-ratio]'), function(b){
+    b.classList.toggle('sel', b.getAttribute('data-ratio') === M.ratio);
+  });
+  $('mCustomRatio').hidden = M.ratio !== 'custom';
+  if(M.ratio === 'custom'){
+    $('mDep').value = num(M.dep || 0);
+    $('mMid').value = num(M.mid || 0);
+    $('mBalPct').textContent = '잔금 ' + rt.bal + '% · 계약금 + 중도금 + 잔금 = 100%';
+  }
+  if(document.activeElement !== $('mArea')) $('mArea').value = R.area ? num(R.area) : '';
+
+  /* 계약금·중도금·잔금 금액 */
+  var pr = $('mPayRows'); pr.innerHTML = '';
+  row(pr, '계약금 ' + rt.dep + '%', '', num(R.depAmt));
+  row(pr, '중도금 ' + rt.mid + '%', rt.mid ? '' : '없음', rt.mid ? num(R.midAmt) : '0');
+  row(pr, '잔금 ' + rt.bal + '%', '', num(R.balAmt), 'em');
+
+  /* 영수증 */
+  $('mRcTitle').textContent = korean(R.price) + (R.area ? ' · ' + num(R.area) + '㎡' : '');
+  $('mRcRule').textContent = '계약 ' + rt.dep + '% · '
+    + (rt.mid ? '중도금 ' + rt.mid + '% · ' : '중도금 없음 · ') + '잔금 ' + rt.bal + '%';
+  $('mRcAmount').innerHTML = num(R.balAmt) + '<span class="u">만 원</span>';
+  $('mRcWon').textContent = wonStr(R.balAmt);
+
+  var rw = $('mRcRows'); rw.innerHTML = '';
+  row(rw, '총 매매가', '', num(R.price));
+  row(rw, '계약금 ' + rt.dep + '%', '', num(R.depAmt));
+  if(rt.mid > 0) row(rw, '중도금 ' + rt.mid + '%', '', num(R.midAmt));
+  row(rw, '잔금 ' + rt.bal + '%', '', num(R.balAmt));
+  row(rw, '매수인 취득세 (참고)', '', num(r1(R.aTotal/10000)));
+  $('mRcTotal').textContent = korean(R.price);
+
+  /* 취득세 */
+  var a = $('mARows'); a.innerHTML = '';
+  row(a, '취득가액 (매매가)', '', korean(R.price));
+  row(a, '적용 세율', '1주택', pct(R.aRate));
+  row(a, '취득세', '', num(r1(R.aWon/10000)));
+  row(a, '지방교육세', '취득세의 10%', num(r1(R.eduWon/10000)));
+  row(a, '농어촌특별세', R.area > 85 ? '85㎡ 초과 0.2%' : '85㎡ 이하 없음', R.agriWon ? num(r1(R.agriWon/10000)) : '0');
+  row(a, '합계', '', num(r1(R.aTotal/10000)), 'em');
+  var aa = $('mATaxAmt');
+  aa.className = 'tx-amt';
+  aa.innerHTML = '<b>' + manShort(R.aTotal/10000) + '</b><i>취득세 ' + num(r1(R.aWon/10000)) + '만 + 부대비용</i>';
+
+  /* 중개보수 */
+  var f = $('mFRows'); f.innerHTML = '';
+  row(f, '기준 금액', '매매가', num(R.price));
+  row(f, '상한요율', R.fCapped ? '한도액 적용' : '주택 매매', pct(R.feeRate));
+  row(f, '상한액', '매도·매수 각각', num(r1(R.feeWon/10000)));
+  row(f, '부가세 10%', '', num(r1(R.vatWon/10000)));
+  row(f, '합계', '부가세 포함 한쪽 기준', num(r1(R.feeTotal/10000)), 'em');
+  var fa = $('mFTaxAmt');
+  fa.className = 'tx-amt';
+  fa.innerHTML = '<b>' + manShort(R.feeTotal/10000) + '</b><i>부가세 포함 상한</i>';
+
+  /* 양도세 */
+  var g = $('mGRows'); g.innerHTML = '';
+  var ga = $('mGTaxAmt');
+  if(!G.hasAcq){
+    row(g, '취득가', '매도인 취득가', '미입력');
+    row(g, '양도차익', '', '—');
+    row(g, '산출세액', '', '—', 'em');
+    ga.className = 'tx-amt zero';
+    ga.innerHTML = '<b>—</b><i>취득가 입력 시 계산</i>';
+    $('mAcqHint').textContent = '비우면 양도세 계산을 생략합니다';
+  } else {
+    row(g, '매매가 (양도가액)', '', num(R.price));
+    row(g, '취득가', '', num(G.acq));
+    row(g, '필요경비', M.ncAuto ? '중개보수 자동' : '직접 입력', num(G.nc));
+    row(g, '양도차익', '', signed(G.gain));
+    if(M.oneHouse && G.high) row(g, '과세대상 차익', '12억 초과분 안분', num(G.subject));
+    row(g, '기본공제', M.ded ? '연 250만' : '없음', M.ded ? '250' : '0');
+    row(g, '과세표준', '', num(G.taxable));
+    row(g, '적용세율', '', G.loss ? '—' : (G.exempt ? '비과세' : G.rateLabel));
+    row(g, '산출세액 (국세)', '', num(G.tax));
+    row(g, '지방소득세', '산출세액의 10%', num(G.local));
+    row(g, '합계', '국세 + 지방세', num(G.total), 'em');
+    $('mAcqHint').textContent = '양도차익 ' + signed(G.gain) + '만 · 필요경비 ' + num(G.nc) + '만';
+    if(G.loss){
+      ga.className = 'tx-amt zero';
+      ga.innerHTML = '<b>0원</b><i>양도차손 · 세액 없음</i>';
+    } else if(G.exempt){
+      ga.className = 'tx-amt zero';
+      ga.innerHTML = '<b>0원</b><i>1세대 1주택 12억 이하 비과세</i>';
+    } else {
+      ga.className = 'tx-amt';
+      ga.innerHTML = '<b>' + manShort(G.total) + '</b><i>' + G.rateLabel + ' + 지방세</i>';
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#mHoldSeg [data-mhold]'), function(b){
+    b.classList.toggle('sel', b.getAttribute('data-mhold') === M.hold);
+  });
+  $('mOneHouseSw').setAttribute('aria-pressed', M.oneHouse ? 'true' : 'false');
+  $('mDedSw').setAttribute('aria-pressed', M.ded ? 'true' : 'false');
+  if(M.ncAuto && document.activeElement !== $('mNC')) $('mNC').value = num(G.nc);
+  $('mNcAuto').classList.toggle('sel', M.ncAuto);
+
+  var seal = $('mSeal');
+  seal.classList.remove('pop');
+  void seal.offsetWidth;
+  seal.classList.add('pop');
+
+  lastSummaryM = summaryM(R);
+  saveM();
+  return R;
+}
+
+function summaryM(R){
+  var G = R.g, rt = R.rt, L = [];
+  L.push('[도담부동산 매매 계산]');
+  L.push('· 매매가 ' + korean(R.price) + (R.area ? ' · ' + num(R.area) + '㎡' : ''));
+  L.push('· 계약금 ' + rt.dep + '% ' + num(R.depAmt) + ' / 중도금 ' + rt.mid + '% ' + num(R.midAmt) + ' / 잔금 ' + rt.bal + '% ' + num(R.balAmt));
+  L.push('· 매수인 잔금 ' + korean(R.balAmt));
+  L.push('· 매수인 취득세(참고) ' + korean(R.aTotal/10000));
+  L.push('· 중개보수 상한(참고) ' + korean(R.feeTotal/10000) + ' 부가세 포함 · 매도·매수 각각');
+  L.push('· 매도인 양도세(참고) ' + (!G.hasAcq ? '취득가 미입력' : G.loss ? '0원 (양도차손)' : G.exempt ? '0원 (1세대 1주택 비과세)' : korean(G.total)));
+  L.push('');
+  L.push('※ 세금·보수는 단순 참고용 예상치이며 실제 세액은 세무사·지자체 확인이 필요합니다.');
+  L.push('도담부동산 042-543-1723');
+  return L.join('\n');
+}
+
+function saveM(){
+  try {
+    localStorage.setItem(KEY2, JSON.stringify({
+      price:M.price, ratio:M.ratio, dep:M.dep, mid:M.mid, area:M.area, acq:M.acq,
+      hold:M.hold, oneHouse:M.oneHouse, ded:M.ded, ncAuto:M.ncAuto, ncVal:M.ncVal
+    }));
+  } catch(e){}
+}
+function loadM(){
+  try {
+    var raw = localStorage.getItem(KEY2);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(!o) return;
+    ['price','dep','mid','area','acq','ncVal'].forEach(function(k){
+      if(typeof o[k] === 'number' && isFinite(o[k])) M[k] = o[k];
+    });
+    if(o.ratio === 'a' || o.ratio === 'b' || o.ratio === 'c' || o.ratio === 'custom') M.ratio = o.ratio;
+    if(o.hold === 'ge2' || o.hold === 'ge1' || o.hold === 'lt1') M.hold = o.hold;
+    if(typeof o.oneHouse === 'boolean') M.oneHouse = o.oneHouse;
+    if(typeof o.ded === 'boolean') M.ded = o.ded;
+    if(typeof o.ncAuto === 'boolean') M.ncAuto = o.ncAuto;
+  } catch(e){}
+}
+function syncInputsM(){
+  $('mPrice').value = num(M.price);
+  $('mArea').value = M.area ? num(M.area) : '';
+  $('mAcq').value = M.acq ? num(M.acq) : '';
+  if(!M.ncAuto) $('mNC').value = num(M.ncVal);
+}
+function bindNumM(id, key, opts){
+  var el = $(id);
+  el.addEventListener('input', function(){
+    var v = parseNum(el.value);
+    if(opts && opts.min !== undefined && v < opts.min) v = opts.min;
+    if(opts && opts.max !== undefined && v > opts.max) v = opts.max;
+    M[key] = v;
+    if(key === 'ncVal') M.ncAuto = false;
+    if(key === 'dep' || key === 'mid') M.ratio = 'custom';
+    renderM();
+  });
+  el.addEventListener('blur', function(){
+    if(key === 'dep' || key === 'mid'){ el.value = num(M[key] || 0); return; }
+    el.value = num(M[key] || 0);
+  });
+  el.addEventListener('focus', function(){ try{ el.select(); }catch(e){} });
+}
+
+function setMode(m){
+  MODE = (m === 'maemae') ? 'maemae' : 'myeong';
+  $('viewMyeong').hidden = MODE !== 'myeong';
+  $('viewMaemae').hidden = MODE !== 'maemae';
+  $('topTitle').textContent = MODE === 'maemae' ? '일반 매매 계산기' : '분양권 명변 계산기';
+  $('topNoteMyeong').hidden = MODE !== 'myeong';
+  $('topNoteMaemae').hidden = MODE !== 'maemae';
+  Array.prototype.forEach.call(document.querySelectorAll('.mode'), function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-mode') === MODE ? 'true' : 'false');
+  });
+  try{ localStorage.setItem(MODEKEY, MODE); }catch(e){}
+}
+function initMaemae(){
+  loadM();
+  Array.prototype.forEach.call(document.querySelectorAll('#mRatioChips [data-ratio]'), function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-ratio');
+      M.ratio = v;
+      if(v !== 'custom'){ M.dep = RATIO[v].dep; M.mid = RATIO[v].mid; }
+      renderM();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mprice]'), function(b){
+    b.addEventListener('click', function(){
+      M.price = Math.max(0, r1((M.price || 0) + parseFloat(b.getAttribute('data-mprice'))));
+      $('mPrice').value = num(M.price);
+      renderM();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mex]'), function(b){
+    b.addEventListener('click', function(){
+      M.price = parseFloat(b.getAttribute('data-mex'));
+      $('mPrice').value = num(M.price);
+      renderM();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-marea]'), function(b){
+    b.addEventListener('click', function(){ M.area = parseFloat(b.getAttribute('data-marea')); renderM(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#mHoldSeg [data-mhold]'), function(b){
+    b.addEventListener('click', function(){ M.hold = b.getAttribute('data-mhold'); renderM(); });
+  });
+  $('mOneHouseSw').addEventListener('click', function(){ M.oneHouse = !M.oneHouse; renderM(); });
+  $('mDedSw').addEventListener('click', function(){ M.ded = !M.ded; renderM(); });
+  $('mNcAuto').addEventListener('click', function(){ M.ncAuto = true; renderM(); });
+  bindNumM('mPrice', 'price', {min:0});
+  bindNumM('mArea', 'area', {min:0});
+  bindNumM('mAcq', 'acq', {min:0});
+  bindNumM('mNC', 'ncVal', {min:0});
+  bindNumM('mDep', 'dep', {min:0, max:100});
+  bindNumM('mMid', 'mid', {min:0, max:100});
 }
 
 /* ── 저장·복사 ────────────────────────── */
@@ -928,14 +1555,16 @@ function legacyCopy(t){
 }
 
 function showShot(){
-  var cv = drawImage();
+  var maemae = MODE === 'maemae';
+  var cv = maemae ? drawMaemae() : drawImage();
   var url = cv.toDataURL('image/png');
   var img = $('shotImg');
   img.src = url;
+  img.alt = maemae ? '도담부동산 일반 매매 계산 결과' : '도담부동산 분양권 명변 계산 결과';
   var a = $('shotDl');
   var d = new Date();
   a.href = url;
-  a.download = '도담_명변계산_' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '_' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '.png';
+  a.download = (maemae ? '도담_매매계산_' : '도담_명변계산_') + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '_' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '.png';
   $('shotSheet').classList.add('on');
   try { a.click(); } catch(e){}
   toast('이미지를 만들었어요. 저장이 안 되면 길게 눌러 저장하세요.');
@@ -948,7 +1577,9 @@ function openCopySheet(t){
 }
 
 function copySummary(){
-  var t = lastSummary || summary(compute());
+  var t = (MODE === 'maemae')
+    ? (lastSummaryM || summaryM(computeM()))
+    : (lastSummary || summary(compute()));
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(t).then(function(){
       toast('계산 요약을 복사했어요. 카톡에 붙여 넣으세요.');
@@ -995,6 +1626,8 @@ function load(){
 function init(){
   load();
   syncInputs();
+  initMaemae();
+  syncInputsM();
 
   Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(b){
     b.addEventListener('click', function(){
@@ -1055,7 +1688,21 @@ function init(){
     $(id).addEventListener('click', function(e){ if(e.target === $(id)) $(id).classList.remove('on'); });
   });
 
+  Array.prototype.forEach.call(document.querySelectorAll('.mode'), function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-mode');
+      if(v === MODE) return;
+      setMode(v);
+      (v === 'maemae' ? renderM : render)();
+      try { window.scrollTo(0, 0); } catch(e){}
+    });
+  });
+
   render();
+  renderM();
+  var savedMode = 'myeong';
+  try { savedMode = localStorage.getItem(MODEKEY) || 'myeong'; } catch(e){}
+  setMode(savedMode);
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
