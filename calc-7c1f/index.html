@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>분양권 명변 계산기</title>
+
+<style>
+:root{
+  --forest:#0F2E24; --forest-2:#173E30; --forest-3:#1E4B39;
+  --gold:#A9853F; --gold-2:#C8A75F; --gold-pale:#EFE3C6; --gold-wash:#FBF5E6;
+  --ivory:#F7F3EA; --paper:#FFFDF7; --line:#E3DACA; --line-2:#EFE8D9;
+  --ink:#17211C; --ink-2:#33423A; --muted:#6F7A71;
+  --refund:#9C3A22; --good:#1F6B4A;
+  --r:16px;
+  --shadow:0 2px 10px rgba(15,46,36,.06), 0 12px 34px rgba(15,46,36,.05);
+  --font:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --latin:"Barlow Condensed","Pretendard",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --forest:#0B231B; --forest-2:#12352A; --forest-3:#194334;
+    --gold:#D3B273; --gold-2:#E0C58C; --gold-pale:#3A3320; --gold-wash:#221E13;
+    --ivory:#0F1512; --paper:#1A211D; --line:#2E3A33; --line-2:#263029;
+    --ink:#EDF1ED; --ink-2:#C9D2CB; --muted:#93A097;
+    --refund:#E89A7B; --good:#6FCFA3;
+    --shadow:0 2px 10px rgba(0,0,0,.4), 0 12px 34px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ivory); color:var(--ink);
+  font-family:var(--font); font-size:15px; line-height:1.5; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+p{margin:0} h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
+dl,dd,dt{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font-family:inherit;color:inherit}
+
+/* ── header ───────────────────────────── */
+.top{background:linear-gradient(160deg,var(--forest) 0%,var(--forest-2) 62%,var(--forest-3) 100%);color:#F6F1E4;position:relative}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2) 45%,var(--gold))}
+.top-in{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 0;max-width:940px;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold-2);display:grid;place-items:center;font-family:var(--latin);font-size:23px;font-weight:700;color:var(--gold-pale);background:rgba(255,255,255,.04)}
+.bname{font-size:11px;letter-spacing:.16em;color:var(--gold-2);font-weight:600}
+.brand h1{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:1px}
+.stamp-chip{flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-pale);border:1px solid rgba(200,167,95,.45);border-radius:999px;padding:4px 9px;white-space:nowrap;margin-top:4px}
+.top-note{padding:8px 18px 18px;max-width:940px;margin-inline:auto;font-size:12.5px;color:#D7DCCD;line-height:1.55}
+.top-note b{color:#FFF4DC;font-weight:700}
+
+/* ── layout ───────────────────────────── */
+main{max-width:940px;margin-inline:auto;padding:14px 14px 4px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){
+  main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding:18px 18px 4px}
+  .col-b{position:sticky;top:14px}
+}
+.col-a,.col-b{display:grid;gap:12px;min-width:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;min-width:0}
+
+.ch{min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
+.ch h2{font-size:14.5px;font-weight:700}
+.ch .hint{font-size:11px;color:var(--muted);letter-spacing:0}
+
+/* ── 단지 선택 ─────────────────────────── */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pick{border:1px solid var(--line);border-radius:12px;background:var(--ivory);padding:10px 11px;min-width:0;text-align:left;transition:.15s;min-height:58px;display:flex;flex-direction:column;justify-content:center}
+.pick b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
+.pick span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);letter-spacing:.01em;overflow-wrap:anywhere}
+.pick[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);box-shadow:0 4px 14px rgba(15,46,36,.22)}
+.pick[aria-pressed="true"] b{color:#FBF6E8}
+.pick[aria-pressed="true"] span{color:var(--gold-2)}
+
+/* ── 입력 ─────────────────────────────── */
+.fields{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
+.field{display:block;min-width:0}
+.frow{min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.frow label,.frow .flabel{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.fo{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fbox{min-width:0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:11px;background:var(--ivory);padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.fbox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,133,63,.13)}
+.fbox input{flex:1;min-width:0;border:0;background:none;outline:none;padding:11px 0;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-align:right}
+.fbox input::placeholder{color:var(--muted);font-weight:500}
+.fbox .unit{flex:0 0 auto;font-size:11.5px;color:var(--muted)}
+.neg{color:var(--refund)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chip:active{transform:translateY(1px)}
+.chip.gold{border-color:var(--gold-2);color:var(--gold);background:var(--gold-wash)}
+.chip.sel{background:var(--forest);border-color:var(--forest);color:#FBF6E8}
+.exs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ex{border:1px dashed var(--line);border-radius:10px;padding:6px 9px;font-size:11px;color:var(--ink-2);background:var(--paper);font-variant-numeric:tabular-nums}
+.ex b{font-weight:700;color:var(--forest)}
+@media (prefers-color-scheme: dark){.ex b{color:var(--gold-2)}}
+.exs-cap{font-size:10.5px;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:9px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-2)}
+.mini-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+
+/* ── 영수증 ───────────────────────────── */
+.receipt{position:relative;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:6px 6px var(--r) var(--r);box-shadow:0 10px 30px rgba(15,46,36,.10);padding:16px 16px 14px;overflow:visible}
+.receipt:before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.rc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:66px}
+.rc-kicker{font-family:var(--latin);font-size:10.5px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.rc-title{font-size:13px;font-weight:700;margin-top:3px;line-height:1.4}
+.rc-rule{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.seal{position:absolute;top:14px;right:12px;width:58px;height:58px;border:2px solid var(--gold);border-radius:10px;display:grid;place-items:center;transform:rotate(9deg);opacity:.9;color:var(--gold)}
+.seal b{font-size:17px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.seal i{font-style:normal;font-size:7.5px;letter-spacing:.14em;margin-top:2px}
+.seal.pop{animation:sealpop .45s ease}
+@keyframes sealpop{0%{transform:rotate(9deg) scale(1)}40%{transform:rotate(6deg) scale(1.13)}100%{transform:rotate(9deg) scale(1)}}
+.rc-label{margin-top:16px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.rc-label.refund{color:var(--refund)}
+.rc-amount{margin-top:2px;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.12;font-variant-numeric:tabular-nums}
+.rc-amount.neg{color:var(--refund)}
+.rc-amount .u{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-left:2px;color:var(--ink-2)}
+.rc-won{font-size:11.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.rc-hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+.tear{position:relative;margin:16px 0 12px;border-top:2px dashed var(--gold-2);height:0}
+.tear:before,.tear:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--ivory)}
+.tear:before{left:-29px}.tear:after{right:-29px}
+.rl{display:grid;gap:7px}
+.rl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.rl dt{font-size:12px;color:var(--ink-2);min-width:0}
+.rl dt em{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:4px;font-variant-numeric:tabular-nums}
+.rl dd{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rl dd.minus{color:var(--refund)}
+.rc-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-2)}
+.rc-total span{font-size:12px;font-weight:700;color:var(--ink-2)}
+.rc-total strong{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rc-foot{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:right}
+
+/* ── 세금 카드 ─────────────────────────── */
+.tx-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tx-top .tt h2{font-size:14.5px;font-weight:700}
+.tx-top .tt p{font-size:10.5px;color:var(--muted);margin-top:2px}
+.tx-amt{text-align:right;white-space:nowrap;margin-left:8px;flex:0 0 auto}
+.tx-amt b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.tx-amt i{font-style:normal;font-size:10px;color:var(--muted);letter-spacing:.02em}
+.tx-amt.zero b{color:var(--good)}
+.tx-amt.minus b{color:var(--refund)}
+.tt{min-width:0}
+.seg{display:flex;gap:6px;margin:2px 0 10px;flex-wrap:wrap;min-width:0}
+.seg .chip{padding:5px 10px}
+.tr{display:grid;gap:6px;margin-top:10px}
+.tr>div{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;min-width:0}
+.tr dt{color:var(--muted);min-width:0}
+.tr dt em{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:6px;letter-spacing:0}
+.tr dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr>div.em dt{color:var(--ink-2);font-weight:600}
+.tr>div.em dd{font-weight:700}
+.note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-2)}
+.note b{color:var(--ink-2);font-weight:700}
+.sw{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 7px;font-size:11px;font-weight:600;color:var(--ink-2)}
+.sw i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--ivory);display:inline-block;position:relative}
+.sw[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--gold-wash)}
+.sw[aria-pressed="true"] i{background:var(--gold);border-color:var(--gold)}
+.sw[aria-pressed="true"] i:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.nc{display:flex;align-items:center;gap:6px;margin-top:8px}
+.nc label{font-size:11px;color:var(--muted);white-space:nowrap}
+.nc .fbox{flex:1;min-width:0;padding:0 8px}
+.nc .fbox input{font-size:13px;padding:6px 0;font-weight:600}
+.nc .fbox .unit{font-size:10px}
+.nc .chip{padding:4px 8px;font-size:10.5px}
+
+/* ── 기준 보기 ─────────────────────────── */
+details.base{margin-top:2px}
+details.base summary{list-style:none;font-size:11.5px;color:var(--muted);padding:8px 2px;cursor:pointer;display:flex;align-items:center;gap:5px}
+details.base summary::-webkit-details-marker{display:none}
+details.base summary:before{content:"▸";font-size:9px;color:var(--gold)}
+details.base[open] summary:before{content:"▾"}
+details.base .bb{font-size:11px;color:var(--ink-2);line-height:1.7;padding:2px 2px 6px}
+details.base .bb code{font-family:var(--font);font-size:10.5px;background:var(--ivory);border:1px solid var(--line-2);border-radius:5px;padding:1px 4px;font-variant-numeric:tabular-nums}
+details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
+
+/* ── 안내·푸터 ─────────────────────────── */
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);min-width:0}
+.notes h2{font-size:12.5px;font-weight:700;margin-bottom:7px}
+.notes p{font-size:11px;color:var(--muted);line-height:1.65}
+.notes .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-2)}
+.cbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:600;text-decoration:none;color:var(--ink-2)}
+.cbtn.primary{background:var(--forest);border-color:var(--forest);color:#FBF6E8}
+.foot{max-width:940px;margin:0 auto;padding:10px 18px 20px;font-size:10.5px;color:var(--muted);line-height:1.7;text-align:center}
+
+/* ── 하단 바 ───────────────────────────── */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--ivory) 92%,transparent);backdrop-filter:blur(12px) saturate(140%);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.bar-in{max-width:940px;margin-inline:auto;display:flex;gap:8px}
+.act{flex:1;min-width:0;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;border:1px solid var(--forest);color:var(--forest);background:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+@media (prefers-color-scheme: dark){.act{border-color:var(--gold-2);color:var(--gold-2)}}
+.act.solid{background:var(--forest);border-color:var(--forest);color:#FBF6E8}
+.act:active{transform:translateY(1px)}
+
+/* ── 시트·토스트 ───────────────────────── */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(9,20,15,.55);display:none;padding:24px 14px calc(24px + env(safe-area-inset-bottom));overflow:auto}
+.sheet.on{display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--paper);border-radius:18px;padding:16px;width:min(100%,460px);border:1px solid var(--line);max-height:calc(100vh - 40px);overflow:auto}
+.sheet h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.sheet p.sh{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.sheet img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.sheet textarea{width:100%;height:210px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);color:var(--ink);padding:10px;font-size:12px;line-height:1.6;font-family:var(--font);resize:vertical}
+.sheet .row{display:flex;gap:8px;margin-top:10px}
+.sheet .row .act{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:var(--forest);color:#FBF6E8;font-size:12px;font-weight:600;padding:9px 15px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2E24" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B231B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="도담부동산 분양권 명의변경 필요금액·양도세·취득세·중개보수 계산기">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="분양권 계산기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">도</span>
+      <div>
+        <p class="bname">DODAM · 도담부동산</p>
+        <h1>분양권 명변 계산기</h1>
+      </div>
+    </div>
+    <span class="stamp-chip" id="stampChip">12/11 23:34 반영</span>
+  </div>
+  <p class="top-note">분양가·옵션·확장·P만 넣으면 <b>명의변경 필요금액</b>과 <b>양도세·취득세·중개보수</b>까지 한 화면에 나옵니다.</p>
+</header>
+
+<main>
+  <div class="col-a">
+    <section class="card" aria-labelledby="pickTitle">
+      <div class="ch"><h2 id="pickTitle">단지 선택</h2><span class="hint">단지별 계약금·옵션 비율 자동</span></div>
+      <div class="picks" id="picks">
+        <button class="pick" type="button" data-c="rp12" aria-pressed="true"><b>리버파크 1·2단지</b><span>계약금 5% · 옵션 20% · 확장 20%</span></button>
+        <button class="pick" type="button" data-c="rp35"><b>리버파크 3·5단지</b><span>계약금 10% · 옵션 20% · 확장 20%</span></button>
+        <button class="pick" type="button" data-c="diadel"><b>푸르지오 디아델</b><span>계약금 10% · 옵션 10% · 확장 10%</span></button>
+        <button class="pick" type="button" data-c="custom"><b>직접 설정</b><span>계약금·옵션 비율 직접</span></button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="inTitle">
+      <div class="ch"><h2 id="inTitle">금액 입력</h2><span class="hint">만원 단위</span></div>
+      <div class="fields">
+        <div class="field">
+          <div class="frow"><label for="inPrice">분양가</label><span class="fo" id="outPrice">5% → 0</span></div>
+          <div class="fbox"><input id="inPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+        </div>
+        <div class="field">
+          <div class="frow"><label for="inOpt">옵션비</label><span class="fo" id="outOpt">20% → 0</span></div>
+          <div class="fbox"><input id="inOpt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+        </div>
+        <div class="field">
+          <div class="frow"><label for="inExt">발코니확장비</label><span class="fo" id="outExt">20% → 0</span></div>
+          <div class="fbox"><input id="inExt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+        </div>
+        <div class="field">
+          <div class="frow"><label for="inP">프리미엄 P</label><span class="fo" id="outP">마이너스는 − 로 입력</span></div>
+          <div class="fbox"><input id="inP" type="text" inputmode="decimal" autocomplete="off" placeholder="0" class=""><span class="unit">만원</span></div>
+          <div class="chips">
+            <button class="chip" type="button" data-p="1000">+1,000</button>
+            <button class="chip" type="button" data-p="500">+500</button>
+            <button class="chip" type="button" data-p="-500">−500</button>
+            <button class="chip" type="button" data-p="-1000">−1,000</button>
+            <button class="chip gold" type="button" data-p="zero">무피</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="frow"><label for="inExtra">추가 기납입 (선택)</label><span class="fo">중도금 직접 납부분</span></div>
+          <div class="fbox"><input id="inExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+        </div>
+      </div>
+
+      <div class="sub" id="customBox" hidden>
+        <p class="mini-title">직접 설정 비율</p>
+        <div>
+          <div class="frow"><span class="flabel">계약금 비율</span></div>
+          <div class="chips" id="depChips">
+            <button class="chip" type="button" data-dep="5">5%</button>
+            <button class="chip" type="button" data-dep="10">10%</button>
+            <button class="chip" type="button" data-dep="15">15%</button>
+            <button class="chip" type="button" data-dep="20">20%</button>
+          </div>
+        </div>
+        <div>
+          <div class="frow"><span class="flabel">옵션·확장 비율</span></div>
+          <div class="chips" id="optChips">
+            <button class="chip" type="button" data-opt="10">10%</button>
+            <button class="chip" type="button" data-opt="20">20%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="frow"><span class="flabel">대표 분양가 예시</span><span class="fo">도담 매물장 12/8 값</span></div>
+        <div class="exs" id="exWrap"></div>
+        <p class="exs-cap">누르면 분양가·옵션·확장이 채워집니다. 실제 계약서와 다르면 직접 고쳐 주세요.</p>
+      </div>
+
+      <details class="base">
+        <summary>계산 기준 보기</summary>
+        <div class="bb">
+          <div>리버파크 1·2단지 — <code>분양가×5% + 옵션×20% + 확장×20% + P</code></div>
+          <div>리버파크 3·5단지 — <code>분양가×10% + 옵션×20% + 확장×20% + P</code></div>
+          <div>푸르지오 디아델 — <code>분양가×10% + 옵션×10% + 확장×10% + P</code></div>
+          <div>매매가 = 분양가 + 옵션 + 확장 + P · 추가 기납입은 명변에 더합니다.</div>
+          <div>계약서 납부일정에 따라 실제 납부액과 차이가 날 수 있습니다(관행 공식 기준).</div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div class="col-b">
+    <section class="receipt" id="receipt" aria-live="polite">
+      <div class="rc-head">
+        <div style="min-width:0">
+          <p class="rc-kicker">MYEONGUI CHANGE</p>
+          <p class="rc-title" id="rcTitle">힐스테이트 도안리버파크 1·2단지</p>
+          <p class="rc-rule" id="rcRule">계약금 5% · 옵션 20% · 확장 20% · 84㎡</p>
+        </div>
+        <span class="seal" id="seal" aria-hidden="true"><b>도담</b><i>CHECK</i></span>
+      </div>
+      <p class="rc-label" id="rcLabel">명의변경 필요금액</p>
+      <p class="rc-amount" id="rcAmount">0<span class="u">만 원</span></p>
+      <p class="rc-won" id="rcWon">0원</p>
+      <p class="rc-hint" id="rcHint">매수인이 매도인에게 지급하는 금액입니다.</p>
+      <div class="tear" aria-hidden="true"></div>
+      <dl class="rl" id="rcRows"></dl>
+      <div class="rc-total"><span>총 매매가</span><strong id="rcTotal">0만 원</strong></div>
+      <p class="rc-foot" id="rcFoot">분양가 + 옵션 + 확장 + 프리미엄</p>
+    </section>
+
+    <section class="card" aria-labelledby="t1">
+      <div class="tx-top">
+        <div class="tt"><h2 id="t1">매도인 양도소득세</h2><p>분양권 · 프리미엄(양도차익) 기준</p></div>
+        <div class="tx-amt" id="gTaxAmt"><b>0원</b><i>실효세율 77%</i></div>
+      </div>
+      <div class="seg" id="holdSeg">
+        <button class="chip sel" type="button" data-hold="lt1">보유 1년 미만 · 70%</button>
+        <button class="chip" type="button" data-hold="ge1">1년 이상 · 60%</button>
+        <button class="sw" type="button" id="dedSw" aria-pressed="true"><i></i>기본공제 250만</button>
+      </div>
+      <div class="nc">
+        <label for="inNC">필요경비</label>
+        <div class="fbox"><input id="inNC" type="text" inputmode="decimal" autocomplete="off"><span class="unit">만원</span></div>
+        <button class="chip" type="button" id="ncAuto">자동</button>
+      </div>
+      <dl class="tr" id="gRows"></dl>
+      <p class="note">양도차익 = 프리미엄(P) − 필요경비. 분양권은 <b>1년 미만 70% · 1년 이상 60%</b>이고 여기에 지방소득세 10%가 붙어 실효 <b>77% · 66%</b>입니다. 기본공제는 연 250만 원(거주자 1회). 차익이 0 이하면 양도차손으로 세액은 0원입니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t2">
+      <div class="tx-top">
+        <div class="tt"><h2 id="t2">매수인 입주 시 취득세</h2><p>1주택 · 총 매매가 기준</p></div>
+        <div class="tx-amt" id="aTaxAmt"><b>0원</b><i>취득세+지방교육세</i></div>
+      </div>
+      <div class="nc" style="margin-top:0">
+        <label for="inArea">전용면적</label>
+        <div class="fbox"><input id="inArea" type="text" inputmode="decimal" autocomplete="off"><span class="unit">㎡</span></div>
+        <button class="chip" type="button" data-area="59">59</button>
+        <button class="chip" type="button" data-area="84">84</button>
+        <button class="chip" type="button" data-area="101">101</button>
+      </div>
+      <dl class="tr" id="aRows"></dl>
+      <p class="note">취득세는 입주(소유권 이전) 때 냅니다. 1주택 기준 <b>6억 이하 1% · 6~9억 누진 1~3% · 9억 초과 3%</b>, 지방교육세는 취득세의 10%, 전용 <b>85㎡ 초과</b>는 농특세 0.2%가 더 붙습니다. 조정대상지역·다주택은 8%·12%가 적용될 수 있고, 감면·과세표준 해석은 지자체 확인이 필요합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t3">
+      <div class="tx-top">
+        <div class="tt"><h2 id="t3">법정 중개보수 상한</h2><p>주택 매매 · 부가세 별도 기준</p></div>
+        <div class="tx-amt" id="fTaxAmt"><b>0원</b><i>부가세 포함 합계</i></div>
+      </div>
+      <div class="seg" id="feeSeg">
+        <button class="chip sel" type="button" data-fee="paid">불입액 + P 기준</button>
+        <button class="chip" type="button" data-fee="total">총 매매가 기준</button>
+      </div>
+      <dl class="tr" id="fRows"></dl>
+      <p class="note">법정 <b>상한요율 최대치</b>입니다(2~9억 0.4% · 9~12억 0.5% · 12~15억 0.6% · 15억 이상 0.7%, 5천만 미만 0.6%·2억 미만 0.5%는 한도액 적용). 실제 보수는 매도·매수 각각 협의로 정하고 부가세 10%는 별도입니다.</p>
+    </section>
+
+    <section class="notes">
+      <h2>참고용 계산기입니다</h2>
+      <p>세율·과세표준은 계약 시점, 보유기간, 주택 수, 지자체 판단에 따라 달라집니다. 계약·신고 전에는 세무사 확인을 권합니다. 이 화면의 값은 상담 자리에서 빠르게 보여 드리기 위한 참고값입니다.</p>
+      <div class="contact">
+        <a class="cbtn primary" href="tel:0425431723">☎ 042-543-1723</a>
+        <a class="cbtn" href="https://open.kakao.com/o/sXzVAy0b" target="_blank" rel="noopener">오픈채팅 상담</a>
+        <button class="cbtn" type="button" id="installBtn" hidden>홈 화면에 추가</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<p class="foot">도담공인중개사사무소 · 대표 남미애 · 대전 유성구 도안대로 311 (더샵 도안트위넌스 2단지 상가 104호)</p>
+
+<div class="bar">
+  <div class="bar-in">
+    <button class="act" type="button" id="btnCopy">💬 요약 복사</button>
+    <button class="act solid" type="button" id="btnShot">🖼️ 이미지 저장</button>
+  </div>
+</div>
+
+<div class="sheet" id="shotSheet" role="dialog" aria-modal="true" aria-labelledby="shotTitle">
+  <div class="sheet-in">
+    <h3 id="shotTitle">계산 결과 이미지</h3>
+    <p class="sh">아래 이미지를 <b>길게 눌러</b> '이미지 저장'을 누르면 사진첩에 저장됩니다. 저장 버튼이 보이면 그대로 눌러도 됩니다.</p>
+    <img id="shotImg" alt="도담부동산 분양권 명변 계산 결과">
+    <div class="row">
+      <a class="act solid" id="shotDl" download="도담_명변계산.png">이미지 저장</a>
+      <button class="act" type="button" id="shotClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="copySheet" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="sheet-in">
+    <h3 id="copyTitle">복사할 내용</h3>
+    <p class="sh">자동 복사가 막혔습니다. 아래 글을 <b>길게 눌러 전체 선택 → 복사</b>한 뒤 카톡에 붙여 넣어 주세요.</p>
+    <textarea id="copyArea" readonly></textarea>
+    <div class="row"><button class="act solid" type="button" id="copyClose">닫기</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var KEY = 'dodam.calc.v2';
+
+var COMPLEX = {
+  rp12:   { name:'힐스테이트 도안리버파크 1·2단지', dep:5,  opt:20, ext:20 },
+  rp35:   { name:'힐스테이트 도안리버파크 3·5단지', dep:10, opt:20, ext:20 },
+  diadel: { name:'도안 푸르지오 디아델 (29·31블록)', dep:10, opt:10, ext:10 },
+  custom: { name:'직접 설정', dep:10, opt:10, ext:10 }
+};
+
+/* 대표 분양가 예시 — 도담 매물장 12/8 값 (만원) */
+var EX = {
+  rp12:   [ {t:'84㎡', p:73338, o:956,  e:2800},
+            {t:'101㎡', p:92476.4, o:1150, e:3100} ],
+  rp35:   [ {t:'84㎡', p:73120, o:1420, e:2800},
+            {t:'101㎡', p:83790, o:1486, e:3100} ],
+  diadel: [ {t:'84㎡', p:72600, o:0, e:3372},
+            {t:'106㎡', p:95900, o:0, e:5432},
+            {t:'124㎡', p:108000, o:0, e:4967} ],
+  custom: [ {t:'84㎡', p:73338, o:956,  e:2800},
+            {t:'101㎡', p:92476.4, o:1150, e:3100} ]
+};
+
+var S = {
+  c:'rp12', price:73338, opt:956, ext:2800, p:0, extra:0,
+  dep:null, optR:null, area:84, hold:'lt1', ded:true, feeBase:'paid',
+  ncAuto:true, ncVal:0
+};
+
+/* ── 숫자 도구 ─────────────────────────── */
+function r1(v){ return Math.round(v*10)/10; }
+function won(v){ return Math.round(v*10000); }
+function num(v){
+  var n = r1(v);
+  if(Math.abs(n) < 0.05) n = 0;
+  var s = Math.abs(n).toLocaleString('ko-KR', {maximumFractionDigits:1});
+  return (n < 0 ? '−' : '') + s;
+}
+function wonStr(v){
+  var w = won(v);
+  return (w < 0 ? '−' : '') + Math.abs(w).toLocaleString('ko-KR') + '원';
+}
+function korean(v){
+  var n = r1(v), sign = n < 0 ? '−' : '', a = Math.abs(n);
+  if(a >= 10000){
+    var eok = Math.floor(a/10000), man = r1(a - eok*10000);
+    return sign + eok.toLocaleString('ko-KR') + '억' + (man ? ' ' + num(man) + '만' : '') + ' 원';
+  }
+  return sign + num(a) + '만 원';
+}
+function manShort(v){
+  var n = r1(v);
+  if(Math.abs(n) < 0.05) return '0원';
+  return num(n) + '만';
+}
+function pct(v){
+  var n = Math.round(v*10000)/100;
+  return n.toLocaleString('ko-KR', {maximumFractionDigits:2}) + '%';
+}
+function parseNum(str){
+  if(!str) return 0;
+  var t = String(str).replace(/[,\s원만억]/g,'').replace(/−/g,'-').replace(/[^0-9.\-]/g,'');
+  if(t === '' || t === '-') return 0;
+  var v = parseFloat(t);
+  return isFinite(v) ? v : 0;
+}
+
+/* ── 계산 ─────────────────────────────── */
+function rates(){
+  if(S.c === 'custom') return {dep: S.dep || 10, opt: S.optR || 10, ext: S.optR || 10};
+  var c = COMPLEX[S.c];
+  return {dep: c.dep, opt: c.opt, ext: c.ext};
+}
+function feeRate(base){ /* base: 만원, 주택 매매 상한요율 */
+  if(base < 5000)  return {r:0.006, cap:250000};
+  if(base < 20000) return {r:0.005, cap:800000};
+  if(base < 90000) return {r:0.004, cap:0};
+  if(base < 120000)return {r:0.005, cap:0};
+  if(base < 150000)return {r:0.006, cap:0};
+  return {r:0.007, cap:0};
+}
+function acquireRate(baseMan){ /* 취득가액(만원) → 취득세율 */
+  var eok = baseMan/10000;
+  if(eok <= 6) return 0.01;
+  if(eok <= 9) return (baseMan*2/30000 - 3)/100;
+  return 0.03;
+}
+function compute(){
+  var rt = rates();
+  var price = Math.max(0, S.price||0), opt = Math.max(0, S.opt||0), ext = Math.max(0, S.ext||0);
+  var pm = S.p||0, extra = Math.max(0, S.extra||0);
+  var paid = r1(price*rt.dep/100 + opt*rt.opt/100 + ext*rt.ext/100 + extra);
+  var change = r1(paid + pm);
+  var total = r1(price + opt + ext + pm);
+
+  /* 중개보수 */
+  var fBase = S.feeBase === 'total' ? Math.max(0, total) : Math.max(0, paid + pm);
+  var fr = feeRate(fBase);
+  var feeWon = Math.round(fBase*10000*fr.r);
+  var fCapped = false;
+  if(fr.cap && feeWon > fr.cap){ feeWon = fr.cap; fCapped = true; }
+  var vatWon = Math.round(feeWon*0.1);
+  var feeTotal = feeWon + vatWon;
+
+  /* 양도세 */
+  var nc = S.ncAuto ? r1(feeTotal/10000) : Math.max(0, S.ncVal||0);
+  var gain = r1(pm - nc);
+  var dedAmt = S.ded ? 250 : 0;
+  var taxable = Math.max(0, r1(gain - dedAmt));
+  var eff = S.hold === 'lt1' ? 0.77 : 0.66;
+  var gTax = gain > 0 ? r1(taxable*eff) : 0;
+
+  /* 취득세 */
+  var area = S.area||0;
+  var aBase = Math.max(0, total);
+  var aRate = acquireRate(aBase);
+  var aWon = Math.round(won(aBase)*aRate);
+  var eduWon = Math.round(aWon*0.1);
+  var agriWon = area > 85 ? Math.round(won(aBase)*0.002) : 0;
+  var aTotal = aWon + eduWon + agriWon;
+
+  return {
+    rt:rt, price:price, opt:opt, ext:ext, p:pm, extra:extra, paid:paid,
+    change:change, total:total,
+    fBase:fBase, fRate:fr.r, fCap:fr.cap, fCapped:fCapped, feeWon:feeWon, vatWon:vatWon, feeTotal:feeTotal,
+    nc:nc, gain:gain, dedAmt:dedAmt, taxable:taxable, eff:eff, gTax:gTax,
+    aBase:aBase, aRate:aRate, aWon:aWon, eduWon:eduWon, agriWon:agriWon, aTotal:aTotal, area:area,
+    negative: change < 0
+  };
+}
+
+/* ── 표시 ─────────────────────────────── */
+function row(dl, label, note, value, cls){
+  var d = document.createElement('div');
+  var dt = document.createElement('dt');
+  dt.textContent = label;
+  if(note){ var em = document.createElement('em'); em.textContent = note; dt.appendChild(em); }
+  var dd = document.createElement('dd');
+  dd.textContent = value;
+  if(cls) dd.className = cls;
+  d.appendChild(dt); d.appendChild(dd);
+  dl.appendChild(d);
+}
+function signed(v){ return (v < 0 ? '−' : '') + num(Math.abs(v)); }
+
+var lastSummary = '';
+
+function render(){
+  var R = compute();
+  var c = COMPLEX[S.c];
+  var rtName = (S.c === 'custom') ? '직접 설정' : c.name;
+
+  /* 단지 버튼 */
+  Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-c') === S.c ? 'true' : 'false');
+  });
+  $('customBox').hidden = S.c !== 'custom';
+  Array.prototype.forEach.call(document.querySelectorAll('#depChips .chip'), function(b){
+    b.classList.toggle('sel', parseFloat(b.getAttribute('data-dep')) === (S.dep || 10));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#optChips .chip'), function(b){
+    b.classList.toggle('sel', parseFloat(b.getAttribute('data-opt')) === (S.optR || 10));
+  });
+
+  /* 예시 */
+  var exWrap = $('exWrap');
+  exWrap.innerHTML = '';
+  (EX[S.c] || EX.rp12).forEach(function(ex){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ex';
+    b.innerHTML = ex.t + ' <b>' + num(ex.p) + '</b>';
+    b.addEventListener('click', function(){
+      S.price = ex.p; S.opt = ex.o; S.ext = ex.e;
+      syncInputs(); render();
+    });
+    exWrap.appendChild(b);
+  });
+
+  /* 입력 기여값 */
+  $('outPrice').textContent = R.rt.dep + '% → ' + num(r1(R.price*R.rt.dep/100));
+  $('outOpt').textContent = R.rt.opt + '% → ' + num(r1(R.opt*R.rt.opt/100));
+  $('outExt').textContent = R.rt.ext + '% → ' + num(r1(R.ext*R.rt.ext/100));
+  $('outP').textContent = S.p < 0 ? '마이너스(마피) 반영' : '그대로 더함';
+  $('inP').classList.toggle('neg', S.p < 0);
+
+  /* 영수증 */
+  $('rcTitle').textContent = rtName;
+  $('rcRule').textContent = '계약금 ' + R.rt.dep + '% · 옵션 ' + R.rt.opt + '% · 확장 ' + R.rt.ext + '%'
+    + (R.area ? ' · ' + num(R.area) + '㎡' : '');
+  $('rcLabel').textContent = R.negative ? '매수인 정산(환급) 금액' : '명의변경 필요금액';
+  $('rcLabel').className = 'rc-label' + (R.negative ? ' refund' : '');
+  var amt = $('rcAmount');
+  amt.className = 'rc-amount' + (R.negative ? ' neg' : '');
+  amt.innerHTML = num(Math.abs(R.change)) + '<span class="u">만 원</span>';
+  $('rcWon').textContent = wonStr(R.change);
+  $('rcHint').textContent = R.negative
+    ? '프리미엄(P)이 커서 오히려 매도인이 매수인에게 정산하는 금액입니다.'
+    : '매수인이 매도인에게 지급하는 금액입니다(불입액 + P).';
+
+  var rows = $('rcRows');
+  rows.innerHTML = '';
+  row(rows, '계약금 ' + R.rt.dep + '%', '× ' + num(R.price), num(r1(R.price*R.rt.dep/100)));
+  row(rows, '옵션 ' + R.rt.opt + '%', '× ' + num(R.opt), num(r1(R.opt*R.rt.opt/100)));
+  row(rows, '확장 ' + R.rt.ext + '%', '× ' + num(R.ext), num(r1(R.ext*R.rt.ext/100)));
+  if(R.extra > 0) row(rows, '추가 기납입', '', '+' + num(R.extra));
+  row(rows, '프리미엄 P', '', signed(R.p), R.p < 0 ? 'minus' : '');
+  row(rows, '불입액 계', '', num(R.paid));
+  $('rcTotal').textContent = korean(R.total);
+
+  /* 양도세 */
+  var g = $('gRows'); g.innerHTML = '';
+  row(g, '양도차익 (P − 필요경비)', '', signed(R.gain));
+  row(g, '필요경비 (중개보수 등)', '', num(R.nc));
+  row(g, '기본공제', '', S.ded ? num(R.dedAmt) : '0');
+  row(g, '과세표준', '', num(R.taxable));
+  row(g, '실효세율', '소득세 ' + (S.hold === 'lt1' ? '70' : '60') + '% + 지방세 10%', pct(R.eff));
+  row(g, '산출세액', '', num(R.gTax), 'em');
+
+  var ga = $('gTaxAmt');
+  if(R.gain <= 0){
+    ga.className = 'tx-amt zero';
+    ga.innerHTML = '<b>0원</b><i>양도차손 · 세액 없음</i>';
+  } else {
+    ga.className = 'tx-amt' + (R.gTax <= 0 ? ' zero' : '');
+    ga.innerHTML = '<b>' + manShort(R.gTax) + '</b><i>실효 ' + (S.hold === 'lt1' ? '77' : '66') + '%</i>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#holdSeg [data-hold]'), function(b){
+    b.classList.toggle('sel', b.getAttribute('data-hold') === S.hold);
+  });
+  $('dedSw').setAttribute('aria-pressed', S.ded ? 'true' : 'false');
+  if(S.ncAuto){ $('inNC').value = num(R.nc); $('inNC').dataset.auto = '1'; }
+  $('ncAuto').classList.toggle('sel', S.ncAuto);
+
+  /* 취득세 */
+  var a = $('aRows'); a.innerHTML = '';
+  row(a, '취득가액 (총 매매가)', '', korean(R.aBase));
+  row(a, '적용 세율', '1주택', pct(R.aRate));
+  row(a, '취득세', '', num(r1(R.aWon/10000)));
+  row(a, '지방교육세', '취득세의 10%', num(r1(R.eduWon/10000)));
+  row(a, '농어촌특별세', R.area > 85 ? '85㎡ 초과 0.2%' : '85㎡ 이하 없음', R.agriWon ? num(r1(R.agriWon/10000)) : '0');
+  row(a, '합계', '', num(r1(R.aTotal/10000)), 'em');
+
+  var aa = $('aTaxAmt');
+  aa.className = 'tx-amt';
+  aa.innerHTML = '<b>' + manShort(R.aTotal/10000) + '</b><i>취득세 ' + num(r1(R.aWon/10000)) + '만 + 부대비용</i>';
+  $('inArea').value = R.area ? num(R.area) : '';
+
+  /* 중개보수 */
+  var f = $('fRows'); f.innerHTML = '';
+  row(f, '기준 금액', S.feeBase === 'total' ? '총 매매가' : '불입액 + P', num(R.fBase));
+  row(f, '상한요율', R.fCapped ? '한도액 적용' : '주택 매매', pct(R.fRate));
+  row(f, '상한액', '', num(r1(R.feeWon/10000)));
+  row(f, '부가세 10%', '', num(r1(R.vatWon/10000)));
+  row(f, '합계', '부가세 포함', num(r1(R.feeTotal/10000)), 'em');
+
+  var fa = $('fTaxAmt');
+  fa.className = 'tx-amt';
+  fa.innerHTML = '<b>' + manShort(R.feeTotal/10000) + '</b><i>부가세 포함 상한</i>';
+  Array.prototype.forEach.call(document.querySelectorAll('#feeSeg [data-fee]'), function(b){
+    b.classList.toggle('sel', b.getAttribute('data-fee') === S.feeBase);
+  });
+
+  /* 도장 */
+  var seal = $('seal');
+  seal.classList.remove('pop');
+  void seal.offsetWidth;
+  seal.classList.add('pop');
+
+  lastSummary = summary(R);
+  save();
+  return R;
+}
+
+function summary(R){
+  var c = COMPLEX[S.c];
+  var L = [];
+  L.push('[도담부동산 명변 계산]');
+  L.push('· ' + (S.c === 'custom' ? '직접 설정' : c.name) + ' · ' + num(R.area) + '㎡');
+  L.push('· 분양가 ' + num(R.price) + ' / 옵션 ' + num(R.opt) + ' / 확장 ' + num(R.ext) + ' / P ' + signed(R.p) + (R.extra ? ' / 기납입 ' + num(R.extra) : ''));
+  L.push('· 총 매매가 ' + korean(R.total));
+  L.push('· ' + (R.negative ? '매수인 정산(환급) ' : '명의변경 필요금액 ') + korean(Math.abs(R.change)));
+  L.push('· 매도인 양도세(참고) ' + (R.gain <= 0 ? '0원 (양도차손)' : korean(R.gTax)));
+  L.push('· 매수인 취득세(참고) ' + korean(R.aTotal/10000));
+  L.push('· 중개보수 상한(참고) ' + korean(R.feeTotal/10000) + (S.feeBase === 'total' ? ' (총 매매가 기준)' : ' (불입액+P 기준)'));
+  L.push('- 참고용 · 세무사 확인 권장 · 도담부동산 042-543-1723');
+  return L.join('\n');
+}
+
+/* ── 입력 동기화 ──────────────────────── */
+function fmtInput(el, v){
+  el.value = num(v);
+}
+function syncInputs(){
+  $('inPrice').value = num(S.price);
+  $('inOpt').value = num(S.opt);
+  $('inExt').value = num(S.ext);
+  $('inP').value = (S.p ? signed(S.p) : '0');
+  $('inExtra').value = S.extra ? num(S.extra) : '0';
+  $('inArea').value = S.area ? num(S.area) : '';
+  if(!S.ncAuto) $('inNC').value = num(S.ncVal);
+}
+function bindNum(id, key, opts){
+  var el = $(id);
+  el.addEventListener('input', function(){
+    var raw = el.value;
+    var v = parseNum(raw);
+    if(opts && opts.min !== undefined && v < opts.min) v = opts.min;
+    S[key] = v;
+    if(key === 'ncVal') S.ncAuto = false;
+    render();
+  });
+  el.addEventListener('blur', function(){
+    var v = S[key] || 0;
+    el.value = (key === 'p' && v < 0) ? signed(v) : num(v);
+  });
+  el.addEventListener('focus', function(){ try{ el.select(); }catch(e){} });
+}
+
+var toastTimer;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+/* ── 이미지 ───────────────────────────── */
+function drawImage(){
+  var R = compute();
+  var W = 900, pad = 56, H = 1800;
+  var c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var ctx = c.getContext('2d');
+  var F = function(weight, size){
+    return weight + ' ' + size + 'px Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
+  };
+  var forest = '#0F2E24', gold = '#A9853F', gold2 = '#C8A75F', paper = '#FFFDF7',
+      ivory = '#F7F3EA', ink = '#17211C', muted = '#6F7A71', lineColor = '#E3DACA', refund = '#9C3A22';
+
+  ctx.fillStyle = ivory; ctx.fillRect(0, 0, W, H);
+
+  function round(x, yy, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, yy); ctx.lineTo(x+w-r, yy); ctx.quadraticCurveTo(x+w, yy, x+w, yy+r);
+    ctx.lineTo(x+w, yy+h-r); ctx.quadraticCurveTo(x+w, yy+h, x+w-r, yy+h);
+    ctx.lineTo(x+r, yy+h); ctx.quadraticCurveTo(x, yy+h, x, yy+h-r);
+    ctx.lineTo(x, yy+r); ctx.quadraticCurveTo(x, yy, x+r, yy);
+    ctx.closePath();
+  }
+  function text(str, x, yy, font, color, align){
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left';
+    ctx.fillText(str, x, yy); ctx.textAlign = 'left';
+  }
+
+  /* header */
+  var hg = ctx.createLinearGradient(0, 0, W, 240);
+  hg.addColorStop(0, '#0F2E24'); hg.addColorStop(1, '#1E4B39');
+  ctx.fillStyle = hg; ctx.fillRect(0, 0, W, 236);
+  ctx.fillStyle = gold2; ctx.fillRect(0, 233, W, 3);
+  text('D O D A M   ·   도담부동산', pad, 62, F(700, 21), gold2);
+  text('분양권 명변 계산', pad, 126, F(800, 46), '#FBF6E8');
+  text('명의변경 필요금액 · 양도세 · 취득세 · 중개보수', pad, 168, F(500, 21), '#CFD8C9');
+  var now = new Date();
+  var ds = now.getFullYear() + '.' + String(now.getMonth()+1).padStart(2,'0') + '.' + String(now.getDate()).padStart(2,'0');
+  text(ds, W - pad, 62, F(600, 19), gold2, 'right');
+
+  /* ── 카드: 높이 먼저 계산 ── */
+  var cardX = pad, cardW = W - pad*2, cardTop = 270, inner = cardX + 34;
+  var cy = cardTop + 34;
+  var rowsN = 5 + (R.extra > 0 ? 1 : 0);   /* 계약금·옵션·확장·(기납입)·P·불입액 */
+  var cardH = 288 + 118 + rowsN*36 + 24;   /* 카드 위 여백 + 본문 흐름 + 아래 여백 */
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(15,46,36,.13)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = paper; round(cardX, cardTop, cardW, cardH, 10); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = lineColor; ctx.lineWidth = 1.5; round(cardX, cardTop, cardW, cardH, 10); ctx.stroke();
+  ctx.fillStyle = gold; ctx.fillRect(cardX + 24, cardTop - 2, 120, 4);
+
+  text('MYEONGUI CHANGE', inner, cy, F(700, 17), gold);
+  text(COMPLEX[S.c].name, inner, cy + 38, F(700, 27), ink);
+  text('계약금 ' + R.rt.dep + '% · 옵션 ' + R.rt.opt + '% · 확장 ' + R.rt.ext + '% · ' + num(R.area) + '㎡',
+       inner, cy + 70, F(500, 20), muted);
+
+  /* seal */
+  ctx.save();
+  ctx.translate(cardX + cardW - 82, cardTop + 64);
+  ctx.rotate(9 * Math.PI/180);
+  ctx.strokeStyle = gold; ctx.lineWidth = 3;
+  round(-52, -52, 104, 104, 16); ctx.stroke();
+  text('도담', 0, 10, F(800, 33), gold, 'center');
+  text('CHECK', 0, 32, F(600, 12), gold, 'center');
+  ctx.restore();
+
+  var ly = cy + 132;
+  text(R.negative ? '매수인 정산(환급) 금액' : '명의변경 필요금액', inner, ly, F(600, 22), R.negative ? refund : muted);
+  text(num(Math.abs(R.change)) + '만 원', inner, ly + 62, F(800, 62), R.negative ? refund : forest);
+  text(wonStr(R.change), inner, ly + 92, F(500, 19), muted);
+
+  /* tear */
+  var ty = ly + 122;
+  ctx.save();
+  ctx.setLineDash([9, 9]); ctx.strokeStyle = gold2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(inner, ty); ctx.lineTo(cardX + cardW - 34, ty); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = ivory;
+  ctx.beginPath(); ctx.arc(cardX, ty, 15, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cardX + cardW, ty, 15, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = lineColor; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cardX, ty, 15, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cardX + cardW, ty, 15, 0, Math.PI*2); ctx.stroke();
+
+  var ry = ty + 42;
+  function line(label, val, opts){
+    var bold = opts && opts.bold;
+    text(label, inner, ry, F(bold ? 700 : 500, bold ? 24 : 22), bold ? ink : '#33423A');
+    text(val, cardX + cardW - 34, ry, F(bold ? 800 : 700, bold ? 26 : 22),
+         opts && opts.minus ? refund : ink, 'right');
+    ry += bold ? 42 : 36;
+  }
+  line('계약금 ' + R.rt.dep + '%', num(r1(R.price*R.rt.dep/100)));
+  line('옵션 ' + R.rt.opt + '%', num(r1(R.opt*R.rt.opt/100)));
+  line('확장 ' + R.rt.ext + '%', num(r1(R.ext*R.rt.ext/100)));
+  if(R.extra > 0) line('추가 기납입', '+' + num(R.extra));
+  line('프리미엄 P', signed(R.p), {minus: R.p < 0});
+  line('불입액 계', num(R.paid));
+
+  ry += 6;
+  ctx.fillStyle = lineColor; ctx.fillRect(inner, ry - 20, cardX + cardW - 34 - inner, 1.5);
+  ry += 14;
+  line('총 매매가', korean(R.total), {bold: true});
+  ry += 14;
+  text('매매가 = 분양가 + 옵션 + 확장 + P', cardX + cardW - 34, ry, F(500, 17), muted, 'right');
+
+  /* 세금·보수 */
+  var sy = cardTop + cardH + 54;
+  text('세금 · 보수 참고', inner, sy, F(800, 28), ink);
+  ctx.fillStyle = gold; ctx.fillRect(inner, sy + 14, 54, 4);
+  sy += 58;
+
+  function kv(label, val, sub){
+    text(label, inner, sy, F(500, 21), '#33423A');
+    text(val, cardX + cardW - 34, sy, F(700, 23), ink, 'right');
+    if(sub){ text(sub, cardX + cardW - 34, sy + 24, F(500, 16), muted, 'right'); sy += 26; }
+    sy += 42;
+  }
+  kv('매도인 양도소득세 (실효 ' + (S.hold === 'lt1' ? '77' : '66') + '%)',
+     R.gain <= 0 ? '0원 (양도차손)' : korean(R.gTax),
+     R.gain <= 0 ? '프리미엄 차익 없음' : '과세표준 ' + num(R.taxable) + '만 · 필요경비 ' + num(R.nc) + '만');
+  kv('매수인 취득세 (' + pct(R.aRate) + ' · ' + num(R.area) + '㎡)',
+     korean(R.aTotal/10000),
+     '취득세 ' + num(r1(R.aWon/10000)) + '만 · 교육세 ' + num(r1(R.eduWon/10000)) + '만'
+       + (R.agriWon ? ' · 농특세 ' + num(r1(R.agriWon/10000)) + '만' : ''));
+  kv('법정 중개보수 상한 (부가세 포함)',
+     korean(R.feeTotal/10000),
+     (S.feeBase === 'total' ? '총 매매가' : '불입액+P') + ' ' + num(R.fBase) + '만 기준 · 상한요율 ' + pct(R.fRate));
+
+  var fy = sy + 10;
+  text('참고용입니다. 세율·과세표준은 계약 시점과 개인 조건에 따라 달라지며, 신고 전 세무사 확인을 권합니다.',
+       inner, fy, F(500, 17), muted);
+
+  /* footer */
+  var fTop = fy + 46;
+  ctx.fillStyle = forest; ctx.fillRect(0, fTop, W, H - fTop);
+  ctx.fillStyle = gold2; ctx.fillRect(0, fTop, W, 3);
+  text('도담공인중개사사무소 · 대표 남미애', pad, fTop + 54, F(700, 24), '#FBF6E8');
+  text('042-543-1723  ·  카카오톡 오픈채팅 open.kakao.com/o/sXzVAy0b', pad, fTop + 88, F(500, 19), '#C8A75F');
+  text('대전 유성구 도안대로 311 · 더샵 도안트위넌스 2단지 상가 104호', pad, fTop + 118, F(500, 17), '#9FB0A2');
+
+  var finalH = fTop + 150;
+  var out = document.createElement('canvas');
+  out.width = W; out.height = finalH;
+  var o = out.getContext('2d');
+  o.drawImage(c, 0, 0, W, finalH, 0, 0, W, finalH);
+  return out;
+}
+
+/* ── 저장·복사 ────────────────────────── */
+function showShot(){
+  var cv = drawImage();
+  var url = cv.toDataURL('image/png');
+  var img = $('shotImg');
+  img.src = url;
+  var a = $('shotDl');
+  var d = new Date();
+  a.href = url;
+  a.download = '도담_명변계산_' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '_' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '.png';
+  $('shotSheet').classList.add('on');
+  try { a.click(); } catch(e){}
+  toast('이미지를 만들었어요. 저장이 안 되면 길게 눌러 저장하세요.');
+}
+
+function copySummary(){
+  var t = lastSummary || summary(compute());
+  var done = function(ok){
+    if(ok){ toast('계산 요약을 복사했어요. 카톡에 붙여 넣으세요.'); }
+    else {
+      $('copyArea').value = t;
+      $('copySheet').classList.add('on');
+      try { $('copyArea').focus(); $('copyArea').select(); } catch(e){}
+    }
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(function(){ done(true); }).catch(function(){ done(false); });
+    return;
+  }
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    done(ok);
+  } catch(e){ done(false); }
+}
+
+/* ── 저장·복원 ────────────────────────── */
+var saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        c:S.c, price:S.price, opt:S.opt, ext:S.ext, p:S.p, extra:S.extra,
+        dep:S.dep, optR:S.optR, area:S.area, hold:S.hold, ded:S.ded,
+        feeBase:S.feeBase, ncAuto:S.ncAuto, ncVal:S.ncVal
+      }));
+    } catch(e){}
+  }, 300);
+}
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(!o) return;
+    if(o.c && COMPLEX[o.c]) S.c = o.c;
+    ['price','opt','ext','p','extra','dep','optR','area','ncVal'].forEach(function(k){
+      if(typeof o[k] === 'number' && isFinite(o[k])) S[k] = o[k];
+    });
+    if(o.hold === 'lt1' || o.hold === 'ge1') S.hold = o.hold;
+    if(typeof o.ded === 'boolean') S.ded = o.ded;
+    if(o.feeBase === 'paid' || o.feeBase === 'total') S.feeBase = o.feeBase;
+    if(typeof o.ncAuto === 'boolean') S.ncAuto = o.ncAuto;
+  } catch(e){}
+}
+
+/* ── 이벤트 ───────────────────────────── */
+function init(){
+  load();
+  syncInputs();
+
+  Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-c');
+      if(S.c === v) return;
+      S.c = v;
+      if(v === 'custom' && !S.dep){ S.dep = 10; S.optR = 10; }
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dep]'), function(b){
+    b.addEventListener('click', function(){ S.dep = parseFloat(b.getAttribute('data-dep')); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-opt]'), function(b){
+    b.addEventListener('click', function(){ S.optR = parseFloat(b.getAttribute('data-opt')); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-p');
+      if(v === 'zero') S.p = 0;
+      else S.p = r1((S.p || 0) + parseFloat(v));
+      $('inP').value = S.p ? signed(S.p) : '0';
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-area]'), function(b){
+    b.addEventListener('click', function(){ S.area = parseFloat(b.getAttribute('data-area')); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#holdSeg [data-hold]'), function(b){
+    b.addEventListener('click', function(){ S.hold = b.getAttribute('data-hold'); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#feeSeg [data-fee]'), function(b){
+    b.addEventListener('click', function(){ S.feeBase = b.getAttribute('data-fee'); render(); });
+  });
+  $('dedSw').addEventListener('click', function(){ S.ded = !S.ded; render(); });
+  $('ncAuto').addEventListener('click', function(){ S.ncAuto = true; render(); });
+  bindNum('inPrice', 'price', {min:0});
+  bindNum('inOpt', 'opt', {min:0});
+  bindNum('inExt', 'ext', {min:0});
+  bindNum('inP', 'p');
+  bindNum('inExtra', 'extra', {min:0});
+  bindNum('inArea', 'area', {min:0});
+  bindNum('inNC', 'ncVal', {min:0});
+
+  $('btnCopy').addEventListener('click', copySummary);
+  $('btnShot').addEventListener('click', showShot);
+  $('shotClose').addEventListener('click', function(){ $('shotSheet').classList.remove('on'); });
+  $('copyClose').addEventListener('click', function(){ $('copySheet').classList.remove('on'); });
+  ['shotSheet','copySheet'].forEach(function(id){
+    $(id).addEventListener('click', function(e){ if(e.target === $(id)) $(id).classList.remove('on'); });
+  });
+
+  render();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+
+<script>
+/* PWA: 오프라인 캐시 + 홈 화면 추가 */
+(function(){
+  var btn = document.getElementById('installBtn');
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; if(btn) btn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function(){ if(btn) btn.hidden = true; deferred = null; });
+  if(btn){
+    btn.addEventListener('click', function(){
+      if(deferred){
+        deferred.prompt();
+        deferred.userChoice.then(function(){ deferred = null; btn.hidden = true; });
+      } else {
+        var t = document.getElementById('toast');
+        if(t){ t.textContent = '브라우저 메뉴에서 "홈 화면에 추가"를 눌러 주세요.'; t.classList.add('on');
+               setTimeout(function(){ t.classList.remove('on'); }, 3200); }
+      }
+    });
+  }
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
