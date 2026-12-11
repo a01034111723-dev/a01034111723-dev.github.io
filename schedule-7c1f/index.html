@@ -264,7 +264,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 00:05 반영</div>
+    <div class="chip-stamp">12/12 00:15 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -983,10 +983,7 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>.bar{display:non
   }
 
   function filename(pub) {
-    var nm = (pub.n || '손님').replace(/[\\/:*?"<>|\s]/g, '');
-    var d = g.DS.parseISO(pub.bd);
-    var tail = d ? '_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') : '';
-    return '도담부동산_잔금일정표' + tail + '.png';
+    return '도담부동산_잔금일정표.png';
   }
 
   g.DSPng = { render: render, filename: filename, FONT: font };
@@ -1446,9 +1443,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"KzEN5UFSjm1LQUWCNRAayA==","iv":"u8v4a9HWNfxaG+dk","ct":"AtlAaUw/7C78ct/XyCzVCdro1u7SPoiwJHAyNN3W3k/HXUMc4nyicNfi0t76QDEMkhjrBwMIRXMnMba/f78D677dFjkYhnPZ4OT4jk362a404Qn0Nbg9V+YpBcNmdoL1HUL1oUDWGlVRQK+mHwKbNuN/XEm5I9e3OAU9ej4LOIBUU6YpKAZzzD8DaOour9ZzYYaUR0Z8ERQxYF6UO5D/SjTLY5c425QruTqn44pLHf0oelzOh++fiQMg89F7PyJrfnSgnCGBgzo5d0rs7E0="};
+const ENC = {"v":1,"iter":600000,"salt":"9LBFV1xrQZrUaxoNKz2+Fg==","iv":"ODbSHB+H/xb35kiS","ct":"4ogfXmYl08htoxoDb1CGQgQSKJyK34zlNSXsE/Dy0EkPCBFBet2ia9GCTdhlx3cnvfU9YDkGZRCOzN6iVKPSvt2XlaJNc5dT12TUXW6uzLC29Hyt9zGcI8PqEFIi9stFqszZVJMBwHWX6FIgMu7TvNOfP7Dh4XT7KgxYEURhZBmY/s8jkEwV70BCPVgZOtMpSfsFKf3KixDs4fm1ePtjIYTJJooIm3WwUop3N/z+ZuD+iu3azIaF+T2+4I9+XOkWXkvLb0U90nAmNYctYrI="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 00:05";
+const BUILD_LABEL = "12/12 00:15";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
