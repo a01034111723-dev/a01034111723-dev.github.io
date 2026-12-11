@@ -941,21 +941,23 @@ function showShot(){
   toast('이미지를 만들었어요. 저장이 안 되면 길게 눌러 저장하세요.');
 }
 
+function openCopySheet(t){
+  $('copyArea').value = t;
+  $('copySheet').classList.add('on');
+  try { $('copyArea').focus(); $('copyArea').select(); $('copyArea').setSelectionRange(0, t.length); } catch(e){}
+}
+
 function copySummary(){
   var t = lastSummary || summary(compute());
-  var done = function(ok){
-    if(ok){ toast('계산 요약을 복사했어요. 카톡에 붙여 넣으세요.'); }
-    else {
-      $('copyArea').value = t;
-      $('copySheet').classList.add('on');
-      try { $('copyArea').focus(); $('copyArea').select(); } catch(e){}
-    }
-  };
   if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(t).then(function(){ done(true); }).catch(function(){ done(false); });
+    navigator.clipboard.writeText(t).then(function(){
+      toast('계산 요약을 복사했어요. 카톡에 붙여 넣으세요.');
+    }).catch(function(){ openCopySheet(t); });
     return;
   }
-  done(legacyCopy(t));
+  /* 앱 화면·비보안 환경: 글을 그대로 띄워 길게 눌러 복사할 수 있게 하고, 한 번 더 시도한다 */
+  openCopySheet(t);
+  if(legacyCopy(t)) toast('복사했어요. 카톡에 붙여 넣으세요.');
 }
 
 /* ── 저장·복원 ────────────────────────── */
