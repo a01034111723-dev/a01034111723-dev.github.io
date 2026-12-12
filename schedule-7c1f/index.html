@@ -291,7 +291,7 @@ body.locked>.instbar{display:none}
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 10:14 반영</div>
+    <div class="chip-stamp">12/12 10:35 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -517,7 +517,7 @@ body.locked>.instbar{display:none}
         key: 'report', title: '실거래 신고', anchor: 'c+30', rel: '계약일 +30일 이내',
         note: '부동산거래신고 · 매수인 명의',
         /* 시행사 명의변경 동의서는 신고 때가 아니라 명의변경 단계에서 챙긴다 */
-        items: ['부동산거래신고서 작성 (매수인 명의)', '분양계약서 사본 첨부', '신고필증 받아 두기']
+        items: ['부동산거래신고서 작성 (매수인 명의)', '분양계약서 사본 첨부', '신고필증 받아 보관하기 (잔금일 법무사 전달용)']
       },
       {
         key: 'fund', title: '대출·자금 점검', anchor: 'c+7', rel: '계약일 +7일',
@@ -547,7 +547,7 @@ body.locked>.instbar{display:none}
       {
         key: 'balance', title: '잔금·소유권 이전', anchor: 'b', rel: '잔금일',
         note: '잔금 당일 처리할 일',
-        items: ['잔금 납부 (지정 계좌)', '취득세 신고·납부 (60일 이내)', '소유권이전등기 접수 (법무사)', '관리비 정산·열쇠·시설물 인수', '전입신고']
+        items: ['잔금 납부 (지정 계좌)', '취득세 신고·납부 (60일 이내)', '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)', '관리비 정산·열쇠·시설물 인수', '전입신고']
       }
     ],
     maemae: [
@@ -559,7 +559,7 @@ body.locked>.instbar{display:none}
       {
         key: 'report', title: '실거래 신고', anchor: 'c+30', rel: '계약일 +30일 이내',
         note: '부동산거래신고',
-        items: ['부동산거래신고서 작성', '매매계약서 사본 첨부', '신고필증 받아 두기']
+        items: ['부동산거래신고서 작성', '매매계약서 사본 첨부', '신고필증 받아 보관하기 (잔금일 법무사 전달용)']
       },
       {
         key: 'loan', title: '주담대 신청', anchor: 'b-30', rel: '잔금 1개월 전',
@@ -569,12 +569,12 @@ body.locked>.instbar{display:none}
       {
         key: 'deed', title: '법무사 등기 서류 안내', anchor: 'b-7', rel: '잔금 D-7',
         note: '법무사 선정·서류 준비',
-        items: ['법무사 선정·견적 비교', '매도인 서류 (인감증명서·등기필증·위임장)', '매수인 서류 (인감증명서·신분증)', '국민주택채권·취득세 예상액 확인']
+        items: ['법무사 선정·견적 비교', '매도인 서류 (인감증명서·등기필증·위임장)', '매수인 서류 (인감증명서·신분증·실거래 신고필증)', '국민주택채권·취득세 예상액 확인']
       },
       {
         key: 'balance', title: '잔금일', anchor: 'b', rel: '잔금일',
         note: '관리비·공과금 정산, 열쇠 인수',
-        items: ['잔금 지급·영수증 받기', '관리비·공과금 정산', '소유권이전등기 접수 (법무사)', '열쇠·시설물 인수', '잔금 완료 확인서 작성']
+        items: ['잔금 지급·영수증 받기', '관리비·공과금 정산', '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)', '열쇠·시설물 인수', '잔금 완료 확인서 작성']
       },
       {
         key: 'after', title: '전입신고·마무리', anchor: 'b+1', rel: '잔금 +1일',
@@ -1665,9 +1665,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"XWqw79ZhckB/KlXhWmYl8w==","iv":"Ji80KuIYLbMNY5xZ","ct":"s2vObxxu+ajMB10vbuYytcQQWJr2h+iTGcL7S3JsZEjx7ADJ1zc33Sm/UzrkSGq0cvw+qZKlKa1vmCbUhT0RJB5pIYM0vuQ9rkNv6a2K2VRcHXfOXwB+56ekYkaHBC5rT06sBVb7falS6PbJErM5niOe5+XeOSD9F+l5QuXc5LieWtczyaAWdun0ufagaXY8VPVWajb97BN1LdB1Tt/UxE2nNBWWr39eDuJVwdhS1FBlxzxQfLR6FZh96bry4ZnutcOY4xoxtVj5K4mLo7c="};
+const ENC = {"v":1,"iter":600000,"salt":"84O8NkLWOb1kaA44iaMbSQ==","iv":"Vboe2ccm28P491/G","ct":"eLwgAFCGyxPnMX7bfqip8BBIuKg2UuVuv6G1uCgNNMYMOHfz7sktuSdtsK7bGT8ON6RIltNfUQbqM+SjQHxsEXSryC0Yc0Nv6lKBIZRqdCuyX87RsgJjqXv2QZ93G8JyS1lQyn03TopluDBZhFwZmRglSAA1sIGWJ9DlncMYyIKmR0X/0+3tc5sRbjYWnL2kb4IPaUwO7md6XSFcjOrvnK2gDyPNDn5tBsgUB76NgNi7FLlBwNov9LdATsFxmtU/IIcm261eI0NicYMIpgU="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 10:14";
+const BUILD_LABEL = "12/12 10:35";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
