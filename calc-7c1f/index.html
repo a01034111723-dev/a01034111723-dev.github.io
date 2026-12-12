@@ -259,7 +259,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
       </div>
     </div>
   </div>
-  <p class="top-stamp"><span class="stamp-chip" id="stampChip">12/12 10:14 반영</span></p>
+  <p class="top-stamp"><span class="stamp-chip" id="stampChip">12/12 10:18 반영</span></p>
   <div class="modes" role="tablist" aria-label="계산기 종류">
     <button class="mode" type="button" role="tab" data-mode="myeong" aria-selected="true">분양권 명변</button>
     <button class="mode" type="button" role="tab" data-mode="maemae" aria-selected="false">일반 매매</button>
@@ -1805,10 +1805,10 @@ var LKIND = {
   etc:{ label:'그 외(상가·오피스텔 85㎡ 초과)', short:'주택 외' }
 };
 var LEX = [
-  { t:'전세 3억', dep:30000, mth:0 },
-  { t:'1,000 / 40', dep:1000, mth:40 },
-  { t:'5,000 / 50', dep:5000, mth:50 },
-  { t:'500 / 30', dep:500, mth:30 }
+  { t:'전세 3억', v:'30,000', dep:30000, mth:0 },
+  { t:'월세', v:'1,000 / 40', dep:1000, mth:40 },
+  { t:'월세', v:'5,000 / 50', dep:5000, mth:50 },
+  { t:'월세', v:'500 / 30', dep:500, mth:30 }
 ];
 function rateInput(v){ return String(Math.round(v*10000)/100); }
 
@@ -1975,7 +1975,7 @@ function initLease(){
   LEX.forEach(function(o){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'ex';
-    b.innerHTML = o.t + ' <b>' + (o.mth ? num(o.mth) : '전세') + '</b>';
+    b.innerHTML = o.t + ' <b>' + o.v + '</b>';
     b.addEventListener('click', function(){
       LZ.dep = o.dep; LZ.mth = o.mth;
       $('lDep').value = num(o.dep); $('lMth').value = num(o.mth);
@@ -2012,6 +2012,10 @@ function initLease(){
   $('lRateAuto').addEventListener('click', function(){ LZ.rateAuto = true; renderL(); });
   $('lVatSw').addEventListener('click', function(){ LZ.vat = !LZ.vat; renderL(); });
   $('acctCp3').addEventListener('click', copyAccount);
+  /* 처음 열 때 입력칸을 저장값으로 채운다 (renderL 은 결과만 다시 그린다) */
+  $('lDep').value = num(LZ.dep || 0);
+  $('lMth').value = num(LZ.mth || 0);
+  $('lRate').value = rateInput(LZ.rateAuto ? computeL().rCap : LZ.rateVal);
 }
 
 function setMode(m){

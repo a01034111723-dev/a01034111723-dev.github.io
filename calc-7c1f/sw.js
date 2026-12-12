@@ -1,5 +1,5 @@
 /* 도담 분양권 계산기 — 오프라인에서도 열리고, 배포할 때마다 새 판으로 바뀌는 service worker */
-const BUILD = '20261212-1014';
+const BUILD = '20261212-1018';
 const CACHE = 'dodam-calc-' + BUILD;
 const BUST = 'index.html?b=' + BUILD;
 const SHELL = ['./', BUST, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
