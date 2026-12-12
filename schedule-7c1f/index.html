@@ -179,6 +179,12 @@ textarea.in{resize:vertical;min-height:62px;line-height:1.5}
 .share-meta span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--ivory)}
 .safe{margin-top:9px;font-size:10.5px;line-height:1.5;color:var(--muted);border-left:2px solid var(--gold-pale);padding-left:8px}
 .safe b{color:var(--ink-2)}
+.acctline{margin-top:9px;border:1px solid var(--gold-pale);border-radius:10px;background:var(--gold-wash);padding:9px 11px;min-width:0}
+.acctline .lb{display:block;font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.04em;margin-bottom:3px}
+.acctline .v{display:block;font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
+.acctline .v em{font-style:normal;font-weight:700;color:var(--ink-2);font-size:11.5px}
+.acctline .cp{display:inline-block;margin-top:6px;border:1px solid var(--gold);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;color:var(--gold);background:var(--paper)}
+.acctline .tx{display:block;font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5}
 .openlink{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--gold);text-decoration:none}
 
 /* ── 하단 바 ──────────────────────────────────── */
@@ -285,7 +291,7 @@ body.locked>.instbar{display:none}
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 08:10 반영</div>
+    <div class="chip-stamp">12/12 10:14 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -405,6 +411,12 @@ body.locked>.instbar{display:none}
     </div>
     <div class="share-meta" id="shareMeta"></div>
     <p class="safe">링크에는 <b>손님 이름·단지·동·거래 유형·날짜·일정</b>만 담깁니다. <b>호수·연락처·특이사항 메모</b>는 절대 넣지 않습니다.</p>
+    <div class="acctline">
+      <span class="lb">중개수수료 입금 계좌 · 카톡 요약·이미지에 기본 포함</span>
+      <span class="v" id="acctLine">신한 110-305-724798 <em>(남미애)</em></span>
+      <button class="cp" id="btnAcct" type="button">계좌번호 복사</button>
+      <span class="tx">손님 페이지에도 같은 계좌가 안내됩니다.</span>
+    </div>
     <a class="openlink" id="openLink" href="#" target="_blank" rel="noopener">손님 화면 그대로 열어 보기 →</a>
   </section>
 </main>
@@ -798,6 +810,7 @@ body.locked>.instbar{display:none}
     L.push('');
     L.push('일정표 보기 (준비 항목 체크)');
     if (link) L.push(link);
+    L.push('중개수수료 입금 계좌: 신한 110-305-724798 (남미애)');
     L.push('문의 도담부동산 010-3411-1723');
     return L.join('\n');
   }
@@ -1119,7 +1132,7 @@ body.locked>.instbar{display:none}
 
     /* ── 꼬리 (연락처) ── */
     y += 18;
-    var fh = 156, fy = y;
+    var fh = 188, fy = y;
     c.fillStyle = FOREST; c.fillRect(0, fy, W, fh);
     c.fillStyle = GOLD2; c.fillRect(0, fy, W, 3);
     c.font = font(800, 24); c.fillStyle = '#FFF9EA';
@@ -1133,6 +1146,12 @@ body.locked>.instbar{display:none}
     c.font = font(500, 12); c.fillStyle = 'rgba(201,210,196,.6)';
     c.fillText('일정은 사정에 따라 달라질 수 있습니다', W - PAD, fy + 132);
     c.textAlign = 'left';
+    /* 중개수수료 입금 계좌 — 손님이 이미지에서 그대로 보고 입금할 수 있게 */
+    c.font = font(700, 17); c.fillStyle = GOLD2;
+    c.fillText('중개수수료 입금 계좌', PAD, fy + 164);
+    var lbW = c.measureText('중개수수료 입금 계좌').width;
+    c.font = font(600, 17); c.fillStyle = '#FFF9EA';
+    c.fillText('신한 110-305-724798 (남미애)', PAD + lbW + 16, fy + 164);
     y = fy + fh;
 
     /* 잘라내기 */
@@ -1589,6 +1608,7 @@ function bindAll(){
   });
   $('copyLink').addEventListener('click', copyLink);
   $('btnLink').addEventListener('click', copyLink);
+  $('btnAcct').addEventListener('click', function(){ copyText('110-305-724798', '계좌번호를 복사했어요.'); });
   $('btnSum').addEventListener('click', copySummary);
   $('btnImg').addEventListener('click', showShot);
   $('imgClose').addEventListener('click', function(){ $('imgSheet').classList.remove('on'); });
@@ -1645,9 +1665,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"mIfqhR0lekdwUv04leryVw==","iv":"6VR44BOe2Jg6UQN0","ct":"+Ej83XI3Gi+8TgT/MNqePf0pWVbK13pZUAaKWmAOANpCcC/b/X28aHrkorb2oYOPE43VmHNfKdcwxQmImJHm1+vwENp4FTYVOw+384uG+pxco1aq6OmTvfP58fnHa/Y/W8bVOKdEenR9hehPRpGS0cyG2sWWs6NuceqP1RCb2HRDc20q02+/ILbfu/im0VyiCAKDmA5MpJawuO3vkWQPb2Wpu2U7vRM8ti0rg9b/zRu26BaXTUKL++NO5FXqxEE4LMKZ0k6QTxuN8S/As1Y="};
+const ENC = {"v":1,"iter":600000,"salt":"XWqw79ZhckB/KlXhWmYl8w==","iv":"Ji80KuIYLbMNY5xZ","ct":"s2vObxxu+ajMB10vbuYytcQQWJr2h+iTGcL7S3JsZEjx7ADJ1zc33Sm/UzrkSGq0cvw+qZKlKa1vmCbUhT0RJB5pIYM0vuQ9rkNv6a2K2VRcHXfOXwB+56ekYkaHBC5rT06sBVb7falS6PbJErM5niOe5+XeOSD9F+l5QuXc5LieWtczyaAWdun0ufagaXY8VPVWajb97BN1LdB1Tt/UxE2nNBWWr39eDuJVwdhS1FBlxzxQfLR6FZh96bry4ZnutcOY4xoxtVj5K4mLo7c="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 08:10";
+const BUILD_LABEL = "12/12 10:14";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
