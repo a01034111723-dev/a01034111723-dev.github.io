@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="gj-build" content="gj-layout-20261212-1330">
+<meta name="theme-color" content="#1B3E6F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161A" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="가장 더퍼스트 배치도">
+<meta name="format-detection" content="telephone=no">
+<title>힐스테이트 가장 더퍼스트 동호수배치도</title>
+<style>
+
+:root{
+  --paper:#F7F6F2; --card:#FFFFFF; --ink:#15202B; --muted:#68737D; --line:#D9D6CE;
+  --c-yellow-bg:#FDF0A6; --c-yellow-bd:#E9C93F; --c-yellow-tx:#6B4E05;
+  --c-green-bg:#D8F0DC; --c-green-bd:#5FBF77; --c-green-tx:#1C5A2C;
+  --c-red-bg:#FBDCDC; --c-red-bd:#E07A7A; --c-red-tx:#8A1F1F;
+  --c-rent-bg:#D9D7CF; --c-rent-bd:#9E988A; --c-rent-tx:#4A463C;
+  --c-resv-bg:#F6D9E6; --c-resv-bd:#C87FA6; --c-resv-tx:#6B2145;
+  --t-84A:#E8A9A9; --t-84B:#9FB8E6; --t-84C:#8FC7C9; --t-84D:#E4CE8C;
+  --t-101A:#A9CE9A; --t-101B:#7FC4B4; --t-101C:#B6A6D4; --t-120A:#9C9AE0;
+  --t-120B:#C79A9A; --t-P:#D8B6E0; --t-R:#B9BDBF; --t-199P:#C9A96A;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#12161A; --card:#1A2027; --ink:#E9EDF1; --muted:#98A2AC; --line:#2C343C;
+    --c-yellow-bg:#5A4B12; --c-yellow-bd:#B79A2A; --c-yellow-tx:#F6E6A8;
+    --c-green-bg:#1D3A25; --c-green-bd:#3E7A50; --c-green-tx:#B9E7C6;
+    --c-red-bg:#43201F; --c-red-bd:#8C4A46; --c-red-tx:#F3C4C0;
+    --c-rent-bg:#3B4046; --c-rent-bd:#68717C; --c-rent-tx:#CDD4DC;
+    --c-resv-bg:#4A2436; --c-resv-bd:#9E5C7C; --c-resv-tx:#F2C6D8;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--paper);color:var(--ink);min-height:100vh;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px;
+}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.86;z-index:-1}
+header{position:sticky;top:0;z-index:90;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 8px}
+.title-area h1{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.title-area p{font-size:11px;color:var(--muted);margin-top:2px}
+.mode-btn{padding:6px 11px;border-radius:18px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--muted);flex-shrink:0}
+.mode-btn.broker{background:#EEF3FF;border-color:#A9BEEA;color:#22438C}
+.mode-btn.client{background:#EFF8EF;border-color:#9FCBA8;color:#1F6B33}
+@media (prefers-color-scheme: dark){
+  .mode-btn.broker{background:#1C2740;border-color:#3A5488;color:#C3D2F2}
+  .mode-btn.client{background:#1B2E20;border-color:#3E6B4A;color:#BEE3C7}
+}
+
+/* 단지 탭 */
+.sc-tabs{display:flex;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.sc-tabs::-webkit-scrollbar{display:none}
+.sc-tab{flex:0 0 auto;padding:8px 16px 7px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;
+  background:var(--paper);color:var(--muted);font-size:13px;font-weight:700;position:relative;top:1px;min-width:0}
+.sc-tab.active{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 -2px 0 #1B3E6F inset}
+.sc-tab small{font-size:10px;font-weight:600;color:var(--muted);margin-left:4px}
+
+/* 통계 */
+.stats-bar{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;border-top:1px solid var(--line);background:var(--paper)}
+.stats-bar::-webkit-scrollbar{display:none}
+.stat{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:11.5px}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.y{background:#D9B718}.dot.g{background:#3FA35C}.dot.r{background:#CE4B4B}
+.stat strong{font-weight:800}
+
+/* 필터 */
+.bar{display:flex;gap:6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{padding:5px 10px;border-radius:13px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--muted);white-space:nowrap}
+.chip.active{background:#233;color:#fff;border-color:#233}
+@media (prefers-color-scheme: dark){.chip.active{background:#E9EDF1;color:#12161A;border-color:#E9EDF1}}
+.search{padding:0 12px 8px}
+.search input{width:100%;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;outline:none;font-family:inherit}
+.search input:focus{border-color:#1B3E6F}
+
+/* 배치도 */
+.sheet{padding:12px 12px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.stage{display:flex;gap:12px;align-items:flex-start;min-width:max-content}
+.bcol{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 7px 7px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.bhead{text-align:center;padding-bottom:5px;margin-bottom:6px;border-bottom:2px solid var(--line)}
+.bname{font-size:14px;font-weight:800}
+.bmeta{font-size:10px;color:var(--muted);margin-top:1px}
+.ltags{display:flex;gap:2px;margin-bottom:4px}
+.ltag{flex:1;text-align:center;font-size:9.5px;font-weight:800;color:#233;padding:2px 0;border-radius:3px}
+.rows{display:flex;flex-direction:column;gap:2px}
+.frow{display:flex;gap:2px;align-items:stretch}
+.cell{color:#182028;width:46px;height:29px;border-radius:3px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:8.5px;line-height:1.05;overflow:hidden;position:relative}
+.cell.blank{visibility:hidden;border:none;background:transparent}
+.cell.piloti{background:var(--paper);border:1px dashed var(--line);color:var(--muted);font-size:8px}
+.cell .num{font-size:9.5px;font-weight:700}
+.cell .pv{font-size:8px;font-weight:800;margin-top:1px;white-space:nowrap}
+.cell.yellow{background:var(--c-yellow-bg);border-color:var(--c-yellow-bd);color:var(--c-yellow-tx)}
+.cell.green{background:var(--c-green-bg);border-color:var(--c-green-bd);color:var(--c-green-tx)}
+.cell.red{background:var(--c-red-bg);border-color:var(--c-red-bd);color:var(--c-red-tx)}
+.cell.sold{background:var(--line);color:var(--muted);text-decoration:line-through}
+.cell.rent{box-shadow:inset 0 0 0 1.5px var(--c-rent-bd)}
+.cell.rent:not(.yellow):not(.green):not(.red):not(.sold){background:var(--c-rent-bg);border-color:var(--c-rent-bd);color:var(--c-rent-tx)}
+.cell.rent .pv{font-weight:800;opacity:.85;letter-spacing:.2px}
+.cell.rent::after{content:'';position:absolute;top:2px;right:2px;width:4px;height:4px;border-radius:50%;background:var(--c-rent-bd);opacity:.85}
+.stage.focus{width:100%}
+.stage.focus .bcol{width:100%;max-width:430px;margin:0 auto}
+.stage.focus .cell{flex:1;width:auto;height:34px}
+.stage.focus .cell .num{font-size:11px}
+.stage.focus .cell .pv{font-size:9.5px}
+
+body.mode-client .cell.red,body.mode-client .cell.green{background:var(--card)!important;border-color:var(--line)!important;color:var(--muted)!important;font-weight:400!important}
+body.mode-client .cell.red .pv,body.mode-client .cell.green .pv{display:none}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 14px 4px;font-size:11px;color:var(--muted)}
+.lg{display:flex;align-items:center;gap:5px}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+.foot{padding:10px 14px calc(18px + env(safe-area-inset-bottom));font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* 편집 */
+.ov{position:fixed;inset:0;background:rgba(12,18,24,.45);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.drawer{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow-y:auto}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dtitle{font-size:17px;font-weight:800}
+.dsub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.x{width:30px;height:30px;border-radius:50%;border:none;background:var(--paper);color:var(--muted);font-size:15px}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sbtn{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center}
+.sbtn.on{border-width:2px}
+.sbtn[data-v=yellow].on{border-color:var(--c-yellow-bd);background:var(--c-yellow-bg);color:var(--c-yellow-tx)}
+.sbtn[data-v=green].on{border-color:var(--c-green-bd);background:var(--c-green-bg);color:var(--c-green-tx)}
+.sbtn[data-v=red].on{border-color:var(--c-red-bd);background:var(--c-red-bg);color:var(--c-red-tx)}
+.sbtn[data-v=white].on{border-color:var(--muted);background:var(--paper)}
+.sbtn[data-v=sold].on{border-color:var(--muted);background:var(--line)}
+.pchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.pchip{padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:11px;font-weight:600}
+input.txt,textarea.txt{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13.5px;font-family:inherit;outline:none}
+input.txt:focus,textarea.txt:focus{border-color:#1B3E6F}
+.acts{display:flex;gap:8px;margin-top:16px}
+.bsave{flex:2;padding:11px;border:none;border-radius:9px;background:#1B3E6F;color:#fff;font-size:14.5px;font-weight:800}
+.breset{flex:1;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);font-size:13px;font-weight:700}
+.empty-note{padding:20px 14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+#syncNote{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;
+  background:var(--c-red-tx);color:#fff;font-size:12.5px;font-weight:700;line-height:1.45;padding:9px 12px;border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;pointer-events:none}
+#syncNote.on{opacity:1;transform:none}
+
+/* 디아델 추가 */
+.cell.facility{font-size:8px;letter-spacing:-.3px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-weight:700}
+.cell .dotA{position:absolute;top:1px;right:1px;width:5px;height:5px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+.cell.rent .dotA{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+* .cell.special .num{font-size:9.5px}
+.cell .tname{font-size:7.5px;font-weight:800;opacity:.75;line-height:1}
+.sc-tab small{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 가장 더퍼스트 추가 */
+.cell.reserve{box-shadow:inset 0 0 0 1.5px var(--c-resv-bd)}
+.cell.reserve:not(.yellow):not(.green):not(.red):not(.sold){background:var(--c-resv-bg);border-color:var(--c-resv-bd);color:var(--c-resv-tx)}
+.cell.reserve .pv{font-weight:800;letter-spacing:-.2px}
+/* ── 잠금 화면 ─────────────────────────────────────────────── */
+body.locked{overflow:hidden}
+body.locked>header,body.locked>.sheet,body.locked>.legend,body.locked>.foot{display:none}
+.gate{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 24px calc(24px + env(safe-area-inset-bottom));
+  background:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:26px 26px;-webkit-user-select:none;user-select:none}
+.gate::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 50% 0%,rgba(27,62,111,.13),transparent 62%)}
+.gate-card{position:relative;width:100%;max-width:346px;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:26px 22px 20px;box-shadow:0 18px 44px rgba(21,32,43,.16);text-align:center}
+.gate-card.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gate-mark{width:58px;height:58px;margin:0 auto 13px;border-radius:17px;background:#1B3E6F;color:#F7F6F2;
+  display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;
+  box-shadow:0 8px 18px rgba(27,62,111,.30)}
+.gate-brand{font-size:10px;font-weight:800;letter-spacing:.18em;color:#1B3E6F}
+.gate-title{font-size:18.5px;font-weight:800;margin-top:6px;letter-spacing:-.3px}
+.gate-sub{font-size:11.5px;color:var(--muted);margin:5px 0 18px}
+.gate-input{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);
+  color:var(--ink);font-size:16px;font-family:inherit;outline:none;text-align:center;letter-spacing:.08em}
+.gate-input:focus{border-color:#1B3E6F;background:var(--card)}
+.gate-btn{width:100%;margin-top:9px;padding:12px;border:none;border-radius:11px;background:#1B3E6F;color:#fff;
+  font-size:15px;font-weight:800;font-family:inherit}
+.gate-btn:disabled{opacity:.55}
+.gate-remember{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:13px;font-size:11.5px;color:var(--muted)}
+.gate-remember input{width:15px;height:15px;accent-color:#1B3E6F}
+.gate-msg{min-height:16px;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.gate-msg.err{color:#B23A3A}
+.gate-foot{position:relative;margin-top:16px;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ── 설정 ─────────────────────────────────────────────────── */
+.gear{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
+  color:var(--muted);font-size:15px;line-height:1;flex:0 0 auto;align-self:flex-start;margin-top:1px}
+.wbtn{display:block;width:100%;margin-bottom:7px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;text-align:left}
+.wbtn:active{background:var(--line)}
+.wbtn.danger{color:#B23A3A}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0 12px}
+.hint b{color:var(--ink)}
+#syncNote.info{background:#233}
+</style>
+</head>
+<body class="locked">
+<div id="gate" class="gate">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-mark">🔒</div>
+    <div class="gate-brand">DODAM</div>
+    <h2 class="gate-title">힐스테이트 가장 더퍼스트</h2>
+    <p class="gate-sub">도담부동산 내부용 · 101~115동 1,779세대 · 비밀번호를 입력해 주세요</p>
+    <form id="gateForm" autocomplete="off" novalidate>
+      <input class="gate-input" id="pw" type="password" inputmode="numeric" autocomplete="current-password"
+             enterkeyhint="go" placeholder="비밀번호" aria-label="비밀번호">
+      <button class="gate-btn" id="gateBtn" type="submit">열기</button>
+    </form>
+    <p class="gate-remember" id="gateRememberNote">이 기기에서는 다음부터 비밀번호 없이 바로 열립니다</p>
+    <p class="gate-msg" id="gateMsg"></p>
+  </div>
+  <div class="gate-foot">도담공인중개사사무소</div>
+</div>
+
+<div class="ov" id="setov" onclick="if(event.target===this)closeSettings()">
+  <div class="drawer">
+    <div class="dhead">
+      <div><div class="dtitle">설정</div><div class="dsub" id="setSub">이 기기 저장 · 비밀번호 · 백업 · 설치</div></div>
+      <button class="x" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="fg">
+      <label class="fl">홈 화면 앱</label>
+      <button class="wbtn" onclick="installApp()">📲 홈 화면에 앱으로 설치</button>
+      <p class="hint" id="installHint">홈 화면에 두면 주소창 없이 앱처럼 열리고, 지하주차장처럼 신호가 약한 곳에서도 열립니다.</p>
+    </div>
+    <div class="fg">
+      <label class="fl">비밀번호 잠금</label>
+      <button class="wbtn" onclick="lockNow()">🔒 지금 잠그기 (비밀번호 다시 묻기)</button>
+      <button class="wbtn" onclick="forgetKey()">이 기기에서 비밀번호 기억 해제</button>
+      <p class="hint" id="keyHint"></p>
+    </div>
+    <div class="fg">
+      <label class="fl">수정값 백업 · 폰 옮기기 (<span id="localCount">0</span>건)</label>
+      <button class="wbtn" onclick="exportJSON()">⬇ JSON 내보내기</button>
+      <button class="wbtn" onclick="document.getElementById('impFile').click()">⬆ JSON 가져오기</button>
+      <input type="file" id="impFile" accept=".json,application/json" hidden onchange="importJSON(this)">
+      <p class="hint">여기서 고친 값은 <b>이 브라우저에만</b> 저장됩니다. 피클 앱 안의 배치도와는 따로 움직이고, 폰을 바꾸실 때는 내보내기 → 새 폰에서 가져오기로 넘기면 됩니다.</p>
+    </div>
+    <p class="hint" id="buildInfo"></p>
+  </div>
+</div>
+
+<header>
+  <div class="top-bar">
+    <div class="title-area">
+      <h1>🏢 힐스테이트 가장 더퍼스트 동호수배치도</h1>
+      <p id="sub">101~115동 1,779세대 · 터치해서 바로 수정</p>
+    </div>
+    <button class="gear" onclick="openSettings()" aria-label="설정" title="설정">⚙</button>
+    <button class="mode-btn broker" id="modeBtn" onclick="toggleMode()"><span id="modeIcon">👑</span> <span id="modeText">소장님</span></button>
+  </div>
+  <div class="sc-tabs" id="scTabs"></div>
+  <div class="stats-bar" id="statsBar"></div>
+  <div class="bar" id="dongBar"></div>
+  <div class="bar" id="statusBar" style="padding-top:0">
+    <button class="chip active" onclick="filterStatus('all',this)">전체</button>
+    <button class="chip" onclick="filterStatus('yellow',this)">🟡 도담</button>
+    <button class="chip" onclick="filterStatus('green',this)">🟢 타부동산</button>
+    <button class="chip" onclick="filterStatus('red',this)">🔴 불확실</button>
+    <button class="chip" onclick="filterStatus('rent',this)">⬜ 임대세대</button>
+    <button class="chip" onclick="filterStatus('reserve',this)">📌 보류지</button>
+    <button class="chip" onclick="filterStatus('minus',this)">📉 마피·무피</button>
+  </div>
+  <div class="search"><input type="text" id="q" placeholder="호수·소유자·메모 검색 (예: 3601, 김, 임대)" oninput="onSearch(this.value)"></div>
+</header>
+
+<div class="sheet"><div class="stage" id="stage"></div></div>
+
+<div class="legend">
+  <div class="lg"><span class="sw" style="background:var(--c-yellow-bg);border-color:var(--c-yellow-bd)"></span>도담 매물</div>
+  <div class="lg"><span class="sw" style="background:var(--c-green-bg);border-color:var(--c-green-bd)"></span>타부동산 확인</div>
+  <div class="lg"><span class="sw" style="background:var(--c-red-bg);border-color:var(--c-red-bd)"></span>불확실</div>
+  <div class="lg"><span class="sw" style="background:var(--c-rent-bg);border-color:var(--c-rent-bd)"></span><b style="font-weight:800">임대 119세대</b></div>
+  <div class="lg"><span class="sw" style="background:var(--c-resv-bg);border-color:var(--c-resv-bd)"></span><b style="font-weight:800">보류지 3세대</b></div>
+  <div class="lg"><span class="sw" style="background:var(--line)"></span>거래완료</div>
+  <div class="lg"><span class="sw" style="background:var(--paper);border-style:dashed"></span>필로티 15칸</div>
+</div>
+<div class="foot" id="foot"></div>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeEdit()">
+  <div class="drawer">
+    <div class="dhead">
+      <div><div class="dtitle" id="dt">2901동 2906호</div><div class="dsub" id="ds">84A · 29층</div></div>
+      <button class="x" onclick="closeEdit()">✕</button>
+    </div>
+    <div class="fg">
+      <label class="fl">매물 상태</label>
+      <div class="sgrid">
+        <button class="sbtn" data-v="yellow" onclick="pickStatus('yellow')">🟡 도담(내 매물)</button>
+        <button class="sbtn" data-v="green" onclick="pickStatus('green')">🟢 타부동산 확인</button>
+        <button class="sbtn" data-v="red" onclick="pickStatus('red')">🔴 호수 불확실</button>
+        <button class="sbtn" data-v="white" onclick="pickStatus('white')">⚪ 미등록</button>
+        <button class="sbtn" data-v="sold" onclick="pickStatus('sold')">⚫ 거래완료</button>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">프리미엄 (만원)</label>
+      <div class="pchips">
+        <span class="pchip" onclick="setP('무피')">무피</span>
+        <span class="pchip" onclick="setP('-3,000')">-3,000</span>
+        <span class="pchip" onclick="setP('-2,000')">-2,000</span>
+        <span class="pchip" onclick="setP('-1,000')">-1,000</span>
+        <span class="pchip" onclick="setP('-500')">-500</span>
+        <span class="pchip" onclick="setP('+500')">+500</span>
+        <span class="pchip" onclick="setP('+1,000')">+1,000</span>
+        <span class="pchip" onclick="setP('+2,000')">+2,000</span>
+        <span class="pchip" onclick="setP('+3,000')">+3,000</span>
+        <span class="pchip" onclick="setP('+4,000')">+4,000</span>
+        <span class="pchip" onclick="setP('+5,000')">+5,000</span>
+        <span class="pchip" onclick="setP('+6,000')">+6,000</span>
+        <span class="pchip" onclick="setP('+7,000')">+7,000</span>
+        <span class="pchip" onclick="setP('+8,000')">+8,000</span>
+      </div>
+      <input class="txt" id="inP" placeholder="예: -1,500 / 무피 / +2,000">
+    </div>
+    <div class="fg">
+      <label class="fl">메모 · 소유자 · 옵션</label>
+      <textarea class="txt" id="inM" rows="4" placeholder="예: 김OO (010-0000-0000) / 발코니확장·에어컨5"></textarea>
+    </div>
+    <div class="acts">
+      <button class="breset" onclick="resetUnit()">초기화</button>
+      <button class="bsave" onclick="saveUnit()">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="syncNote"></div>
+
+<script>
+const ENC = {"v":1,"iter":600000,"salt":"sjXYutLgYDisVG9+1rFD5A==","iv":"wHuw7LFu/KogchiX","ct":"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"};
+let DATA = null;
+const ORDER = ['gj'];
+const PREFIX = {'gj':'gj_'};
+const RESERVE = {};
+let curSc = 'gj', curDong = 'all', curStatus = 'all', broker = true;
+let editKey = null, editStatus = 'white';
+
+const TYPECOLOR = {'59':'#AFCBE6','70':'#BFD9AE','79A':'#E3C39A',
+  '79B':'#E9A98C','84A':'#EFC2D2','84B':'#E8E3D2'};
+const DOTCOLOR = {'A1':'#E6206E','A2':'#1B5FC1','A3':'#7CBF3F'};
+function typeColor(t){
+  if(!t) return '#B9BDBF';
+  const k=String(t).replace('(임대)','');
+  if(TYPECOLOR[k]) return TYPECOLOR[k];
+  if(k.indexOf('P')>=0) return '#D8B6E0';
+  return '#B9BDBF';
+}
+const RENT = {};
+function rentList(v){ if(Array.isArray(v)) return v; if(v&&typeof v==='object'){let o=[];Object.keys(v).forEach(k=>{o=o.concat(rentList(v[k]));});return o;} return []; }
+function buildRent(){
+  Object.keys(RENT).forEach(k=>{ delete RENT[k]; });
+  Object.keys(RESERVE).forEach(k=>{ delete RESERVE[k]; });
+  Object.keys(DATA).forEach(sc=>{
+    const rt=DATA[sc] && DATA[sc].rent; if(!rt) return;
+    const m={};
+    Object.keys(rt).forEach(d=>rentList(rt[d]).forEach(h=>{ m[d+'_'+h]=1; }));
+    RENT[sc]=m;
+    const rv=DATA[sc].reserve; const r2={};
+    if(rv) Object.keys(rv).forEach(d=>rentList(rv[d]).forEach(h=>{ r2[d+'_'+h]=1; }));
+    RESERVE[sc]=r2;
+  });
+}
+function isRentUnit(sc,key){ return !!(RENT[sc] && RENT[sc][key]); }
+function isReserveUnit(sc,key){ return !!(RESERVE[sc] && RESERVE[sc][key]); }
+function getUnit(sc,key){
+  const s = localStorage.getItem(PREFIX[sc]+key);
+  if(s){ try{ return JSON.parse(s); }catch(e){} }
+  return (DATA[sc].units||{})[key] || null;
+}
+function dongs(sc){ return Object.keys(DATA[sc].buildings); }
+function parseP(p,fv){
+  if(p==='무피') return 0;
+  if(typeof fv==='number' && !isNaN(fv) && fv!==0) return fv;
+  if(!p) return null;
+  const m=String(p).replace(/,/g,'').match(/^([+-]?)(\d+(?:\.\d+)?)/);
+  if(!m) return null;
+  const n=parseFloat(m[2]); return m[1]==='-'? -n : n;
+}
+function pLabel(v){ if(v===0) return '무피'; return (v>0?'+':'-')+Math.abs(v).toLocaleString(); }
+
+function statOf(sc){
+  let y=0,g=0,r=0,sold=0,best=null;
+  Object.keys(DATA[sc].units||{}).forEach(k=>{
+    const u=getUnit(sc,k); if(!u) return;
+    if(u.status==='yellow') y++; else if(u.status==='green') g++;
+    else if(u.status==='red') r++; else if(u.status==='sold') sold++;
+    const pv=parseP(u.p,u.p_val);
+    if(pv===null) return;
+    if(best===null || pv<best.v) best={v:pv,label:u.dong+'-'+u.ho};
+  });
+  return {y,g,r,sold,best};
+}
+function renderTabs(){
+  const el=document.getElementById('scTabs');
+  if(ORDER.length<2){ el.style.display='none'; return; }
+  el.innerHTML=ORDER.map(sc=>{
+    const n=Object.keys(DATA[sc].buildings).length;
+    return `<button class="sc-tab ${sc===curSc?'active':''}" onclick="setSc('${sc}')">${DATA[sc].name}<small>${DATA[sc].dongs}</small></button>`;
+  }).join('');
+}
+function renderStats(){
+  const s=statOf(curSc);
+  const bestTxt = s.best ? `${pLabel(s.best.v)} (${s.best.label})` : '—';
+  const rentN = RENT[curSc] ? Object.keys(RENT[curSc]).length : 0;
+  const resvN = RESERVE[curSc] ? Object.keys(RESERVE[curSc]).length : 0;
+  document.getElementById('statsBar').innerHTML =
+    `<div class="stat"><span class="dot y"></span>도담 <strong>${s.y}</strong></div>`+
+    (rentN? `<div class="stat" style="background:var(--c-rent-bg);border-color:var(--c-rent-bd);color:var(--c-rent-tx)">🏠 임대 <strong>${rentN}</strong></div>`:'')+
+    (resvN? `<div class="stat" style="background:var(--c-resv-bg);border-color:var(--c-resv-bd);color:var(--c-resv-tx)">📌 보류지 <strong>${resvN}</strong></div>`:'')+
+    `<div class="stat"><span class="dot g"></span>타부동산 <strong>${s.g}</strong></div>`+
+    `<div class="stat"><span class="dot r"></span>불확실 <strong>${s.r}</strong></div>`+
+    `<div class="stat" style="background:var(--c-red-bg);border-color:var(--c-red-bd);color:var(--c-red-tx)">📉 최저 <strong>${bestTxt}</strong></div>`;
+  const nb=Object.keys(DATA[curSc].buildings).length;
+  const mf=Math.max(...Object.values(DATA[curSc].buildings).map(b=>b.max_floor));
+  const BUILD_STAMP='12/12 13:30';
+  document.getElementById('sub').textContent =
+    `${DATA[curSc].name} ${nb}개동 · 최고 ${mf}층 · ${BUILD_STAMP} 반영`;
+}
+function renderDongBar(){
+  const ds=dongs(curSc);
+  const el=document.getElementById('dongBar');
+  el.innerHTML=`<button class="chip ${curDong==='all'?'active':''}" onclick="setDong('all')">전체 (${DATA[curSc].dongs})</button>`+
+    ds.map(d=>`<button class="chip ${curDong===d?'active':''}" onclick="setDong('${d}')">${d}동</button>`).join('');
+}
+function setSc(sc){ curSc=sc; curDong='all'; curStatus='all';
+  document.querySelectorAll('#statusBar .chip').forEach((c,i)=>c.classList.toggle('active',i===0));
+  renderTabs(); renderStats(); renderDongBar(); renderAll(); }
+function setDong(d){ curDong=d; renderDongBar(); renderAll(); }
+
+function dotType(b,line,f){
+  if(!b.dots || b.dots.line!==line.line) return null;
+  return (b.dots.map && b.dots.map[String(f)]) || null;
+}
+function cellInfo(b,line,f){
+  const sp=b.special_top;
+  if(sp && sp.floor===f && sp.span && sp.span.indexOf(line.line-1)>=0)
+    return {kind:'special',type:sp.type,span:sp.span,start:(sp.span[0]===line.line-1),size:sp.span.length};
+  if(b.facility && b.facility.floor===f && b.facility.span.indexOf(line.line-1)>=0){
+    const s=b.facility.span;
+    return {kind:'facility', span:s, start:(s[0]===line.line-1), size:s.length};
+  }
+  if(f<line.min || f>line.max) return {kind:'blank'};
+  if(line.piloti && line.piloti.indexOf(f)>=0) return {kind:'piloti'};
+  const dt=dotType(b,line,f);
+  return {kind:'unit',type:line.type,dot:dt};
+}
+
+function renderAll(){
+  const stage=document.getElementById('stage');
+  stage.innerHTML='';
+  stage.classList.toggle('focus', curDong!=='all');
+  const B=DATA[curSc].buildings;
+  Object.keys(B).forEach(d=>{
+    if(curDong!=='all' && curDong!==d) return;
+    const b=B[d];
+    const col=document.createElement('div'); col.className='bcol';
+    const head=document.createElement('div'); head.className='bhead';
+    head.innerHTML=`<div class="bname">${b.name}</div><div class="bmeta">최고 ${b.max_floor}층 · ${b.lines.length}개 라인</div>`;
+    col.appendChild(head);
+
+    const lt=document.createElement('div'); lt.className='ltags';
+    b.lines.forEach(l=>{ const s=document.createElement('div'); s.className='ltag';
+      s.style.background=typeColor(l.type); s.textContent=String(l.type).replace('(임대)','');
+      lt.appendChild(s); });
+    col.appendChild(lt);
+
+    const rows=document.createElement('div'); rows.className='rows';
+    const top=Math.max(b.max_floor, b.special_top?b.special_top.floor:0);
+    for(let f=top; f>=1; f--){
+      const row=document.createElement('div'); row.className='frow';
+      b.lines.forEach(l=>{
+        const info=cellInfo(b,l,f);
+        const cell2=document.createElement('div'); cell2.className='cell';
+        if(info.kind==='blank'){ cell2.classList.add('blank'); row.appendChild(cell2); return; }
+        if(info.kind==='piloti'){ cell2.classList.add('piloti'); cell2.textContent='✕'; row.appendChild(cell2); return; }
+        if(info.kind==='facility'){
+          if(!info.start) return;                       /* 시작 칸에서 한 번만 */
+          const fc=document.createElement('div'); fc.className='cell facility';
+          fc.style.flex=info.size; fc.style.width='auto';
+          fc.textContent='부대복리시설';
+          row.appendChild(fc); return;
+        }
+        if(info.kind==='special'){
+          if(!info.start) return;
+          const ho=f*100+(l.ho_no||l.line);
+          const key=d+'_'+ho;
+          const u=getUnit(curSc,key);
+          const sc2=document.createElement('div'); sc2.className='cell special';
+          sc2.style.flex=info.size; sc2.style.width='auto';
+          sc2.dataset.key=key;
+          const st2=u&&['yellow','green','red','sold'].indexOf(u.status)>=0?u.status:null;
+          if(st2) sc2.classList.add(st2);
+          else { sc2.style.background=typeColor(info.type); sc2.style.borderColor=typeColor(info.type); }
+          sc2.innerHTML=`<span class="num">${ho}</span><span class="pv">${u&&u.p?u.p:''}</span>`;
+          sc2.onclick=()=>{ if(!broker) return; openEdit(d,ho,info.type,f); };
+          row.appendChild(sc2); return;
+        }
+        const ho=f*100+(l.ho_no||l.line);
+        const key=d+'_'+ho;
+        const u=getUnit(curSc,key);
+        cell2.dataset.key=key;
+        const rent = isRentUnit(curSc,key);
+        const resv = isReserveUnit(curSc,key);
+        if(rent){ cell2.classList.add('rent'); cell2.dataset.rent='1'; }
+        if(resv){ cell2.classList.add('reserve'); cell2.dataset.reserve='1'; }
+        else { cell2.style.borderColor=typeColor(info.type); }
+        const hasClass = u && ['yellow','green','red','sold'].indexOf(u.status)>=0;
+        if(!hasClass && !rent){
+          cell2.style.background='linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.34)),'+typeColor(info.type);
+        }
+        if(u){
+          cell2.classList.remove('yellow','green','red','sold');
+          if(u.status==='yellow') cell2.classList.add('yellow');
+          else if(u.status==='green') cell2.classList.add('green');
+          else if(u.status==='red') cell2.classList.add('red');
+          else if(u.status==='sold') cell2.classList.add('sold');
+        }
+        let dotHtml='';
+        if(info.dot) dotHtml=`<span class="dotA" style="background:${DOTCOLOR[info.dot]||'#999'}"></span>`;
+        cell2.innerHTML=dotHtml+`<span class="num">${ho}</span><span class="pv">${u&&u.p?u.p:(rent?'임대':(resv?'보류지':''))}</span>`;
+        cell2.onclick=()=>{ if(!broker) return; openEdit(d,ho,info.type+(info.dot?'-'+info.dot.slice(1):''),f); };
+        row.appendChild(cell2);
+      });
+      rows.appendChild(row);
+    }
+    col.appendChild(rows);
+    stage.appendChild(col);
+  });
+  applyFilters();
+  let notes=(DATA[curSc].notes||[]);
+  if(typeof notes==='string') notes=notes? [notes] : [];
+  if(!Array.isArray(notes)) notes=[];
+  document.getElementById('foot').innerHTML =
+    '🟡 도담 매물 · 🟢 타부동산 · 🔴 불확실 · ⬜ 회색=임대 세대 · 📌 보류지 · ✕ 필로티 (틀린 칸은 터치해서 수정)'+
+    (notes.length? '<br>'+notes.join('<br>') : '');
+}
+
+function filterStatus(st,el){
+  curStatus=st;
+  document.querySelectorAll('#statusBar .chip').forEach(c=>c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  applyFilters();
+}
+function applyFilters(){
+  document.querySelectorAll('.cell').forEach(cell=>{
+    if(cell.classList.contains('blank')||cell.classList.contains('piloti')||cell.classList.contains('facility')) return;
+    let show=true;
+    if(curStatus==='rent'&&!cell.classList.contains('rent')) show=false;
+    else if(curStatus==='reserve'&&!cell.classList.contains('reserve')) show=false;
+    else if(curStatus==='yellow'&&!cell.classList.contains('yellow')) show=false;
+    else if(curStatus==='green'&&!cell.classList.contains('green')) show=false;
+    else if(curStatus==='red'&&!cell.classList.contains('red')) show=false;
+    else if(curStatus==='minus'){
+      const t=cell.querySelector('.pv')?cell.querySelector('.pv').textContent:'';
+      if(!(t.indexOf('-')>=0||t.indexOf('무')>=0)) show=false;
+    }
+    cell.style.opacity=show?'1':'0.14';
+  });
+}
+function onSearch(q){
+  q=(q||'').trim().toLowerCase();
+  document.querySelectorAll('.cell').forEach(cell=>{
+    if(cell.classList.contains('blank')||cell.classList.contains('piloti')||cell.classList.contains('facility')) return;
+    if(!q){ cell.style.outline='none'; applyFilters(); return; }
+    const key=cell.dataset.key||'';
+    const u=key?getUnit(curSc,key):null;
+    const num=(cell.querySelector('.num')||{}).textContent||'';
+    const m = num.indexOf(q)>=0 || (u && ((u.memo||'').toLowerCase().indexOf(q)>=0 || (u.p||'').toLowerCase().indexOf(q)>=0));
+    cell.style.outline=m?'2px solid #2F6B4F':'none';
+    cell.style.opacity=m?'1':'0.15';
+  });
+}
+function toggleMode(){
+  broker=!broker;
+  document.body.classList.toggle('mode-client',!broker);
+  const btn=document.getElementById('modeBtn');
+  btn.className='mode-btn '+(broker?'broker':'client');
+  document.getElementById('modeIcon').textContent=broker?'👑':'🤝';
+  document.getElementById('modeText').textContent=broker?'소장님':'손님 브리핑';
+}
+function openEdit(dong,ho,type,floor){
+  editKey=dong+'_'+ho;
+  const u=getUnit(curSc,editKey);
+  document.getElementById('dt').textContent=`${dong}동 ${ho}호`;
+  document.getElementById('ds').textContent=`${type} · ${floor}층${u&&u.source?' · '+u.source:''}`;
+  editStatus=u?u.status:'white';
+  document.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===editStatus));
+  document.getElementById('inP').value=u?(u.p||''):'';
+  document.getElementById('inM').value=u?(u.memo||''):'';
+  document.getElementById('ov').classList.add('on');
+}
+function closeEdit(){ document.getElementById('ov').classList.remove('on'); editKey=null; }
+function pickStatus(v){ editStatus=v; document.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); }
+function setP(v){ document.getElementById('inP').value=v; }
+function saveUnit(){
+  if(!editKey) return;
+  const p=document.getElementById('inP').value.trim();
+  const memo=document.getElementById('inM').value.trim();
+  const [dong,ho]=editKey.split('_');
+  const now=Date.now(), lk=PREFIX[curSc]+editKey;
+  if(editStatus==='white' && !p && !memo){
+    localStorage.removeItem(lk);
+    deleteOnServer(curSc,editKey,now);
+  } else {
+    const val={dong,ho,status:editStatus,p,p_val:parseP(p,null)||0,memo,source:'직접수정',sc:curSc,updated:now};
+    localStorage.setItem(lk,JSON.stringify(val));
+    saveToServer(curSc,editKey,val);
+  }
+  closeEdit(); renderStats(); renderAll();
+}
+function resetUnit(){
+  if(!editKey) return;
+  const sc=curSc, key=editKey, lk=PREFIX[sc]+key, now=Date.now();
+  localStorage.removeItem(lk);
+  deleteOnServer(sc,key,now);
+  closeEdit(); renderStats(); renderAll();
+}
+/* ── 이 기기 저장(localStorage)만 쓴다 — 서버 동기화 없음 ─────────────
+   여기서 고친 값은 이 브라우저에만 남는다. 폰을 옮길 때는 설정의
+   JSON 내보내기 → 가져오기로 넘긴다. saveToServer/deleteOnServer 는
+   원본 코드(saveUnit·resetUnit)가 그대로 부르고 있어 이름만 남긴 빈 함수다. */
+const SYNC={fail:0};
+function saveToServer(){ return Promise.resolve(); }
+function deleteOnServer(){ return Promise.resolve(); }
+
+function noteInfo(msg){
+  const el=document.getElementById('syncNote');
+  if(!el) return;
+  el.textContent=msg;
+  el.classList.add('on','info');
+  clearTimeout(noteInfo._t);
+  noteInfo._t=setTimeout(()=>{ el.classList.remove('on','info'); },5200);
+}
+
+/* 이 브라우저에 저장된 수정값(원본과 같은 PREFIX 키) 모으기 */
+function scanLocalEdits(){
+  const out=[];
+  Object.keys(PREFIX).forEach(sc=>{
+    const pre=PREFIX[sc];
+    for(let i=0;i<localStorage.length;i++){
+      const lk=localStorage.key(i);
+      if(!lk || lk.indexOf(pre)!==0) continue;
+      const key=lk.slice(pre.length);
+      if(!/^\d{1,4}_\d{1,4}$/.test(key)) continue;
+      let u=null;
+      try{ u=JSON.parse(localStorage.getItem(lk)); }catch(e){ u=null; }
+      if(u && typeof u==='object') out.push({sc:sc,key:key,u:u});
+    }
+  });
+  return out;
+}
+function refreshLocalCount(){
+  const n=scanLocalEdits().length;
+  const el=document.getElementById('localCount');
+  if(el) el.textContent=String(n);
+  const kh=document.getElementById('keyHint');
+  if(kh){
+    let rec=null;
+    try{ rec=JSON.parse(localStorage.getItem('dodam_gj_key_v1')||'null'); }catch(e){}
+    kh.innerHTML = rec ? '이 기기에서는 비밀번호를 기억하고 있어 앱을 열면 바로 들어갑니다.'
+                       : '이 기기에서는 비밀번호를 기억하지 않습니다. 앱을 열 때마다 물어봅니다.';
+  }
+}
+
+function exportJSON(){
+  const edits={};
+  scanLocalEdits().forEach(it=>{ edits[it.sc+'_'+it.key]=it.u; });
+  const body={app:'dodam-gajang-layout', v:1, exported:new Date().toISOString(), overrides:edits};
+  const day=new Date().toISOString().slice(0,10);
+  const blob=new Blob([JSON.stringify(body,null,1)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='가장더퍼스트배치도_백업_'+day+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(e){} },5000);
+  noteInfo('수정값 '+Object.keys(edits).length+'건을 JSON 파일로 내보냈습니다.');
+}
+function importJSON(inp){
+  const f=inp.files && inp.files[0];
+  if(!f) return;
+  const r=new FileReader();
+  r.onload=function(){
+    let n=0;
+    try{
+      const d=JSON.parse(String(r.result));
+      const ov=(d && (d.overrides||d.units)) || d || {};
+      Object.keys(ov).forEach(sk=>{
+        const p=sk.split('_');
+        if(p.length!==3 || !PREFIX[p[0]]) return;
+        const u=ov[sk];
+        if(!u || typeof u!=='object') return;
+        localStorage.setItem(PREFIX[p[0]]+p[1]+'_'+p[2], JSON.stringify(u));
+        n++;
+      });
+    }catch(e){
+      noteInfo('백업 파일을 읽지 못했습니다. 내보내기로 만든 JSON 파일인지 확인해 주세요.');
+      return;
+    }
+    openSettings();
+    renderStats(); renderAll(); refreshLocalCount();
+    noteInfo('수정값 '+n+'건을 가져왔습니다.');
+  };
+  r.readAsText(f);
+  inp.value='';
+}
+
+function openSettings(){
+  refreshLocalCount();
+  const bi=document.getElementById('buildInfo');
+  if(bi && !bi.textContent){
+    bi.textContent=(window.__PAYLOAD_META__&&window.__PAYLOAD_META__.source)||'';
+  }
+  const ov=document.getElementById('setov');
+  if(ov) ov.classList.add('on');
+}
+function closeSettings(){
+  const ov=document.getElementById('setov');
+  if(ov) ov.classList.remove('on');
+}
+function lockNow(){
+  if(!confirm('지금 잠글까요? 다시 열 때 비밀번호를 물어봅니다.')) return;
+  try{ localStorage.removeItem('dodam_gj_key_v1'); }catch(e){}
+  location.reload();
+}
+function forgetKey(){
+  try{ localStorage.removeItem('dodam_gj_key_v1'); }catch(e){}
+  refreshLocalCount();
+  noteInfo('이 기기에서 비밀번호 기억을 해제했습니다. 다음에 열 때 다시 입력해 주세요.');
+}
+
+/* 렌더가 통째로 실패해도 화면이 비지 않도록: 단지·동 목록만이라도 글자로 그린다. */
+function minimalRender(err){
+  const stage=document.getElementById('stage');
+  if(!stage) return;
+  let html='<div style="padding:14px;font-size:13px;line-height:1.6">';
+  html+='⚠ 배치도를 그리지 못했습니다: '+((err&&err.message)?err.message:err)+
+        '<br>아래 단지·동 목록은 불러왔습니다. 앱을 닫았다 다시 열어 주세요.</div>';
+  ORDER.forEach(sc=>{
+    const D=DATA[sc]; if(!D) return;
+    html+='<div style="padding:10px 14px;font-size:13px"><b>'+D.name+'</b> '+
+          Object.keys(D.buildings||{}).map(d=>d+'동').join(' · ')+'</div>';
+  });
+  stage.innerHTML=html+'</div>';
+}
+/* ── 화면 시작 (잠금이 풀린 뒤에 부른다) ─────────────────────── */
+function boot(){
+  buildRent();
+  try{
+    renderTabs(); renderStats(); renderDongBar(); renderAll();
+  }catch(e){
+    console.warn('배치도 렌더 실패', e);
+    try{ minimalRender(e); }catch(e2){ console.warn('최소 렌더 실패', e2); }
+  }
+  refreshLocalCount();
+}
+
+/* ── 비밀번호 잠금 (AES-GCM + PBKDF2) ─────────────────────────── */
+const KEY_STORE='dodam_gj_key_v1';
+function b64ToBytes(s){
+  const bin=atob(s); const a=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+  return a;
+}
+function bytesToB64(bytes){
+  let s=''; const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return btoa(s);
+}
+function hasCrypto(){ return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey); }
+function setGateMsg(t,err){
+  const el=document.getElementById('gateMsg');
+  if(!el) return;
+  el.textContent=t||'';
+  el.classList.toggle('err',!!err);
+}
+function shakeGate(){
+  const c=document.getElementById('gateCard');
+  if(!c) return;
+  c.classList.remove('shake');
+  void c.offsetWidth;
+  c.classList.add('shake');
+}
+async function deriveKey(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),{name:'PBKDF2'},false,['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2',salt:b64ToBytes(ENC.salt),iterations:ENC.iter,hash:'SHA-256'},
+    base,{name:'AES-GCM',length:256},true,['decrypt']);
+}
+async function decryptPayload(key){
+  const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(ENC.iv)},key,b64ToBytes(ENC.ct));
+  return JSON.parse(new TextDecoder('utf-8').decode(buf));
+}
+function startApp(payload){
+  DATA=payload.DATA;
+  window.__PAYLOAD_META__={source:payload.source||'', built:payload.built||'',
+    overrideCount:payload.overrideCount||0};
+  document.body.classList.remove('locked');
+  const g=document.getElementById('gate');
+  if(g) g.remove();
+  boot();
+}
+/* 비밀번호는 이 기기에서 처음 한 번만 — 성공하면 열쇠를 저장해 두고
+   다음부터는 홈 화면 아이콘으로 열면 바로 들어간다. (설정에서 잠그기/해제) */
+async function unlockWithPassword(pw){
+  setGateMsg('확인 중…');
+  try{
+    const key=await deriveKey(pw);
+    const payload=await decryptPayload(key);
+    try{
+      const raw=await crypto.subtle.exportKey('raw',key);
+      localStorage.setItem(KEY_STORE, JSON.stringify({salt:ENC.salt,k:bytesToB64(new Uint8Array(raw))}));
+    }catch(e2){}
+    setGateMsg('');
+    startApp(payload);
+    return true;
+  }catch(e){
+    setGateMsg('비밀번호가 맞지 않아요. 다시 확인해 주세요.',true);
+    shakeGate();
+    return false;
+  }
+}
+async function autoUnlock(){
+  if(!hasCrypto()){
+    setGateMsg('이 브라우저에서는 잠금을 풀 수 없습니다. 크롬·사파리 최신 버전으로 열어 주세요.',true);
+    return false;
+  }
+  let rec=null;
+  try{ rec=JSON.parse(localStorage.getItem(KEY_STORE)||'null'); }catch(e){ rec=null; }
+  if(!rec || rec.salt!==ENC.salt || !rec.k) return false;
+  try{
+    const key=await crypto.subtle.importKey('raw',b64ToBytes(rec.k),{name:'AES-GCM'},false,['decrypt']);
+    const payload=await decryptPayload(key);
+    startApp(payload);
+    return true;
+  }catch(e){
+    try{ localStorage.removeItem(KEY_STORE); }catch(e2){}
+    return false;
+  }
+}
+
+/* 홈 화면 앱(PWA) — 오프라인에서도 열리도록 service worker 등록 */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+      .then(function(reg){ try{ reg.update(); }catch(e){} })
+      .catch(function(){});
+  });
+}
+
+(function initGate(){
+  const form=document.getElementById('gateForm');
+  if(!form) return;
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    const inp=document.getElementById('pw');
+    const btn=document.getElementById('gateBtn');
+    const pw=(inp.value||'').trim();
+    if(!pw){ setGateMsg('비밀번호를 입력해 주세요.',true); inp.focus(); return; }
+    if(!hasCrypto()){ setGateMsg('이 브라우저에서는 잠금을 풀 수 없습니다. 크롬·사파리 최신 버전으로 열어 주세요.',true); return; }
+    btn.disabled=true;
+    await unlockWithPassword(pw);
+    btn.disabled=false;
+  });
+  autoUnlock().then(ok=>{
+    if(ok) return;
+    setTimeout(()=>{ const i=document.getElementById('pw'); if(i) i.focus(); },350);
+  });
+})();
+
+</script>
+<script>
+/* ── 홈 화면에 앱으로 설치 ─────────────────────────────────────── */
+let _installEvt = null;
+function installMsg(t){
+  const el = document.getElementById('installHint');
+  if(!el) return;
+  if(t) el.textContent = t;
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  _installEvt = e;
+  installMsg('아래 버튼을 누르면 홈 화면에 앱으로 설치됩니다.');
+});
+window.addEventListener('appinstalled', function(){
+  _installEvt = null;
+  installMsg('홈 화면에 설치했습니다. 이제 홈 화면 아이콘으로 열면 주소창 없이 바로 뜹니다.');
+});
+function installApp(){
+  if(_installEvt){
+    _installEvt.prompt();
+    _installEvt.userChoice.then(function(){ _installEvt = null; }).catch(function(){});
+    return;
+  }
+  const ua = navigator.userAgent || '';
+  const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+                     || window.navigator.standalone === true;
+  if(standalone){
+    installMsg('이미 홈 화면 앱으로 열려 있습니다.');
+  } else if(ios){
+    installMsg('아이폰은 사파리 하단의 공유 버튼(□↑)을 누르고 "홈 화면에 추가"를 고르면 됩니다.');
+  } else {
+    installMsg('크롬은 오른쪽 위 ⋮ 메뉴에서 "앱 설치" 또는 "홈 화면에 추가"를 고르면 됩니다. 이미 설치했다면 홈 화면 아이콘으로 열어 주세요.');
+  }
+}
+</script>
+
+</body>
+</html>

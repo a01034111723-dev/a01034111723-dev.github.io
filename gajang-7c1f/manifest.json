@@ -1,0 +1,39 @@
+{
+  "id": "/gajang-7c1f/",
+  "name": "힐스테이트 가장 더퍼스트 동호수배치도",
+  "short_name": "가장 더퍼스트",
+  "description": "도담부동산 내부용 · 힐스테이트 가장 더퍼스트 101~115동 1,779세대 동호수배치도",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#F7F6F2",
+  "theme_color": "#1B3E6F",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
