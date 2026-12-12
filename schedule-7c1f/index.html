@@ -291,7 +291,7 @@ body.locked>.instbar{display:none}
         <h1>잔금 알림장</h1>
       </div>
     </div>
-    <div class="chip-stamp">12/12 10:35 반영</div>
+    <div class="chip-stamp">12/12 10:37 반영</div>
   </div>
   <p class="top-note">계약일만 넣으면 <b>유형별 일정과 준비 서류</b>가 자동으로 만들어집니다. 손님께는 <b>링크 한 줄</b>로 보내세요.</p>
 </header>
@@ -502,6 +502,23 @@ body.locked>.instbar{display:none}
   var TYPE_ORDER = ['bunyang', 'maemae', 'lease'];
 
   /* ── 유형별 일정 템플릿 (anchor: c=계약일, m=중도금일, b=잔금일) ── */
+  /* 2026-12-12 미애 님 지시: 실거래 신고필증은 잔금일에 법무사에게 전달한다.
+     이미 저장된 계약·이미 보낸 손님 링크에도 같은 문구가 보이도록 옛 문구를 옮긴다. */
+  var LEGACY_ITEMS = {
+    '신고필증 받아 두기': '신고필증 받아 보관하기 (잔금일 법무사 전달용)',
+    '소유권이전등기 접수 (법무사)': '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)',
+    '매수인 서류 (인감증명서·신분증)': '매수인 서류 (인감증명서·신분증·실거래 신고필증)',
+    '전입신고': '전입신고 (실거주 입주 시 14일 이내)',
+    '전입신고 (정부24·주민센터)': '전입신고 (실제 입주 후 14일 이내·정부24·주민센터)'
+  };
+  var LEGACY_BY_TYPE = {
+    maemae: { '열쇠·시설물 인수': '열쇠·시설물 인수 (전입신고는 실제 입주 후 14일 이내)' }
+  };
+  function fixItemText(t, type) {
+    if (Object.prototype.hasOwnProperty.call(LEGACY_ITEMS, t)) return LEGACY_ITEMS[t];
+    var m = LEGACY_BY_TYPE[type];
+    return (m && Object.prototype.hasOwnProperty.call(m, t)) ? m[t] : t;
+  }
   var TEMPLATES = {
     bunyang: [
       {
@@ -547,7 +564,7 @@ body.locked>.instbar{display:none}
       {
         key: 'balance', title: '잔금·소유권 이전', anchor: 'b', rel: '잔금일',
         note: '잔금 당일 처리할 일',
-        items: ['잔금 납부 (지정 계좌)', '취득세 신고·납부 (60일 이내)', '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)', '관리비 정산·열쇠·시설물 인수', '전입신고']
+        items: ['잔금 납부 (지정 계좌)', '취득세 신고·납부 (60일 이내)', '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)', '관리비 정산·열쇠·시설물 인수', '전입신고 (실거주 입주 시 14일 이내)']
       }
     ],
     maemae: [
@@ -574,12 +591,12 @@ body.locked>.instbar{display:none}
       {
         key: 'balance', title: '잔금일', anchor: 'b', rel: '잔금일',
         note: '관리비·공과금 정산, 열쇠 인수',
-        items: ['잔금 지급·영수증 받기', '관리비·공과금 정산', '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)', '열쇠·시설물 인수', '잔금 완료 확인서 작성']
+        items: ['잔금 지급·영수증 받기', '관리비·공과금 정산', '소유권이전등기 접수 (법무사 · 실거래 신고필증 전달)', '열쇠·시설물 인수 (전입신고는 실제 입주 후 14일 이내)', '잔금 완료 확인서 작성']
       },
       {
         key: 'after', title: '전입신고·마무리', anchor: 'b+1', rel: '잔금 +1일',
         note: '잔금 다음 날',
-        items: ['전입신고 (정부24·주민센터)', '취득세 납부 (60일 이내)', '공과금·화재보험 명의변경', '등기필증·계약서 보관']
+        items: ['전입신고 (실제 입주 후 14일 이내·정부24·주민센터)', '취득세 납부 (60일 이내)', '공과금·화재보험 명의변경', '등기필증·계약서 보관']
       }
     ],
     lease: [
@@ -673,7 +690,8 @@ body.locked>.instbar{display:none}
             if (prevItems[j] && prevItems[j].t === text) { pi = prevItems[j]; break; }
           }
         }
-        return { t: keep && pi && pi.t ? pi.t : text, done: !!(pi && pi.done) };
+        var txt = keep && pi && pi.t ? pi.t : text;
+        return { t: fixItemText(txt, type), done: !!(pi && pi.done) };
       });
       return {
         key: t.key,
@@ -763,7 +781,7 @@ body.locked>.instbar{display:none}
           t: s.t !== undefined ? s.t : (t ? t.title : ''),
           no: s.no !== undefined ? s.no : (t ? t.note : ''),
           r: s.r !== undefined ? s.r : (t ? t.rel : ''),
-          it: s.it !== undefined ? s.it : (t ? t.items.slice() : []),
+          it: (s.it !== undefined ? s.it : (t ? t.items.slice() : [])).map(function (x) { return fixItemText(x, p.t); }),
           x: s.x || 0
         };
       })
@@ -837,6 +855,7 @@ body.locked>.instbar{display:none}
     dday: dday, ddayText: ddayText, relToBalance: relToBalance, relToContract: relToContract, relChip: relChip,
     cxText: cxText, guestName: guestName, typeLabel: typeLabel, midOff: midOff,
     expand: expand, b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode, decode: decode,
+    fixItemText: fixItemText, LEGACY_ITEMS: LEGACY_ITEMS, LEGACY_BY_TYPE: LEGACY_BY_TYPE,
     summary: summary, fmtDateInput: fmtDateInput, inApp: inApp
   };
 })(window);
@@ -1647,6 +1666,12 @@ function boot(){
         c.steps = DS.buildSteps(c.type, c, c.steps);
       }
     });
+    /* 저장된 계약의 옛 문구는 새 문구로 (문구만 바꾸고 이름·날짜·체크는 그대로) */
+    S.list.forEach(function(c){
+      (c.steps || []).forEach(function(s){
+        (s.items || []).forEach(function(i){ if(i && i.t) i.t = DS.fixItemText(i.t, c.type); });
+      });
+    });
     bindAll();
     renderAll();
     queueSave();
@@ -1665,9 +1690,9 @@ window.dodamBoot = boot;
 </script>
 <script>
 /* 이 파일에는 비밀번호로 암호화한 확인 자료(ENC)만 들어 있다. */
-const ENC = {"v":1,"iter":600000,"salt":"84O8NkLWOb1kaA44iaMbSQ==","iv":"Vboe2ccm28P491/G","ct":"eLwgAFCGyxPnMX7bfqip8BBIuKg2UuVuv6G1uCgNNMYMOHfz7sktuSdtsK7bGT8ON6RIltNfUQbqM+SjQHxsEXSryC0Yc0Nv6lKBIZRqdCuyX87RsgJjqXv2QZ93G8JyS1lQyn03TopluDBZhFwZmRglSAA1sIGWJ9DlncMYyIKmR0X/0+3tc5sRbjYWnL2kb4IPaUwO7md6XSFcjOrvnK2gDyPNDn5tBsgUB76NgNi7FLlBwNov9LdATsFxmtU/IIcm261eI0NicYMIpgU="};
+const ENC = {"v":1,"iter":600000,"salt":"yQtLKBzQl98yV8xHyNBsng==","iv":"dvp0KyCRSs5z/4xA","ct":"p3QHFYAy+HUsoXXnuuvNoUjm9BP/qI+8RMfkN5804oNQlnvpjISlMYF8i842Gr5jtXc/v+/2imnVEVo8FV1K5s3zfQOUC7CM7PHt9jgpUhTzW/b/2MRmEUeVDy9/AF/yn9UM1iKADhXFHyd3m/CyesHviXxj5AM4qMO01fRzWqEz4MEPJNyY4TJPyyy2BSOqwC+SwPK35W/vF+GxNOZ103F2Ezya2VzBIcZcjX20X9++YzSKI4J/QTOCx0I7Z3bQ0LiAHTRKerV05kj23X8="};
 window.__ENC__ = ENC;
-const BUILD_LABEL = "12/12 10:35";
+const BUILD_LABEL = "12/12 10:37";
 /* ── 잠금 해제 → 앱 실행 / 서비스워커 등록 ─────────────────────
    이 파일에는 비밀번호로 암호화한 확인용 자료(ENC)만 들어 있다.
    앱이 저장하는 계약 자료도 같은 열쇠로 암호화해 브라우저에 남긴다. */
