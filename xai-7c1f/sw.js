@@ -1,5 +1,5 @@
 /* 도담 도안자이센텀리체 배치도 — 오프라인에서도 열리게 하는 service worker */
-const BUILD = '20261213-1705';
+const BUILD = '20261213-1600';
 const CACHE = 'xai-layout-' + BUILD;
 const INDEX = new URL('index.html', self.location).href;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest',
