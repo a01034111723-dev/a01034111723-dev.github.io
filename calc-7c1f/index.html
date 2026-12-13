@@ -270,7 +270,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
       </div>
     </div>
   </div>
-  <p class="top-stamp"><span class="stamp-chip" id="stampChip">12/13 15:40 반영</span></p>
+  <p class="top-stamp"><span class="stamp-chip" id="stampChip">12/13 15:43 반영</span></p>
   <div class="modes" role="tablist" aria-label="계산기 종류">
     <button class="mode" type="button" role="tab" data-mode="myeong" aria-selected="true">분양권 명변</button>
     <button class="mode" type="button" role="tab" data-mode="maemae" aria-selected="false">일반 매매</button>
@@ -919,8 +919,10 @@ function compute(){
   var lines = [];
   lines.push({l:'계약금 ' + rt.dep + '%', n:'× ' + num(price), v:num(r1(price*rt.dep/100))});
   if(appl > 0){
-    lines.push({l:'옵션 ' + rt.opt + '%', n:'에어컨·공청기 × ' + num(opt), v:num(r1(opt*rt.opt/100))});
-    lines.push({l:'옵션 ' + rt.optApp + '%', n:'빌트인가전 × ' + num(appl), v:num(r1(appl*rt.optApp/100))});
+    lines.push({l:'옵션 ' + rt.opt + '%', n:'에어컨·공청기 × ' + num(opt), v:num(r1(opt*rt.opt/100)),
+      cl:'옵션 ' + rt.opt + '% (에어컨·공청기)'});
+    lines.push({l:'옵션 ' + rt.optApp + '%', n:'빌트인가전 × ' + num(appl), v:num(r1(appl*rt.optApp/100)),
+      cl:'옵션 ' + rt.optApp + '% (빌트인가전)'});
   } else {
     lines.push({l:'옵션 ' + rt.opt + '%', n:'× ' + num(opt), v:num(r1(opt*rt.opt/100))});
   }
@@ -1251,7 +1253,8 @@ function drawImage(){
   var cardX = pad, cardW = W - pad*2, cardTop = 270, inner = cardX + 34;
   var cy = cardTop + 34;
   var rowsN = R.lines.length;   /* 계약금·옵션(들)·확장·(기납입)·P·불입액 */
-  var cardH = 288 + 118 + rowsN*36 + 24;   /* 카드 위 여백 + 본문 흐름 + 아래 여백 */
+  var jaiNoteH = (S.c === 'jai') ? 22 : 0;   /* 자이 납부 기준 한 줄 */
+  var cardH = 288 + 118 + rowsN*36 + 24 + jaiNoteH;   /* 카드 위 여백 + 본문 흐름 + 아래 여백 */
 
   ctx.save();
   ctx.shadowColor = 'rgba(15,46,36,.13)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
@@ -1279,7 +1282,7 @@ function drawImage(){
   text('CHECK', 0, 32, F(600, 12), gold, 'center');
   ctx.restore();
 
-  var ly = cy + 132;
+  var ly = cy + 132 + jaiNoteH;
   text(R.negative ? '매수인 정산(환급) 금액' : '명의변경 필요금액', inner, ly, F(600, 22), R.negative ? refund : muted);
   text(num(Math.abs(R.change)) + '만 원', inner, ly + 62, F(800, 62), R.negative ? refund : forest);
   text(wonStr(R.change), inner, ly + 92, F(500, 19), muted);
@@ -1305,7 +1308,7 @@ function drawImage(){
          opts && opts.minus ? refund : ink, 'right');
     ry += bold ? 42 : 36;
   }
-  R.lines.forEach(function(L){ line(L.l, L.v, {minus: L.c === 'minus'}); });
+  R.lines.forEach(function(L){ line(L.cl || L.l, L.v, {minus: L.c === 'minus'}); });
 
   ry += 6;
   ctx.fillStyle = lineColor; ctx.fillRect(inner, ry - 20, cardX + cardW - 34 - inner, 1.5);
