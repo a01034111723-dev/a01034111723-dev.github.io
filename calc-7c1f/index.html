@@ -87,6 +87,7 @@ main{max-width:940px;margin-inline:auto;padding:14px 14px 4px;display:grid;gap:1
 .pick{border:1px solid var(--line);border-radius:12px;background:var(--ivory);padding:10px 11px;min-width:0;text-align:left;transition:.15s;min-height:58px;display:flex;flex-direction:column;justify-content:center}
 .pick b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
 .pick span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);letter-spacing:.01em;overflow-wrap:anywhere}
+.pick.wide{grid-column:1/-1}
 .pick[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);box-shadow:0 4px 14px rgba(15,46,36,.22)}
 .pick[aria-pressed="true"] b{color:#FBF6E8}
 .pick[aria-pressed="true"] span{color:var(--gold-2)}
@@ -116,6 +117,16 @@ main{max-width:940px;margin-inline:auto;padding:14px 14px 4px;display:grid;gap:1
 .sub{display:grid;gap:9px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line-2);grid-template-columns:minmax(0,1fr)}
 .sub>*{min-width:0}
 .mini-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.jai-cap{font-size:10.5px;line-height:1.6;color:var(--ink-2);background:var(--ivory);border:1px solid var(--line-2);border-radius:9px;padding:7px 9px}
+.jai-cap b{color:var(--forest);font-weight:700}
+.jai-cap .hit{color:#9C3A22;font-weight:700}
+.jai-cap .next{color:var(--muted)}
+@media (prefers-color-scheme: dark){.jai-cap b{color:var(--gold-2)}.jai-cap .hit{color:#E7A98F}}
+.jai-sched{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}
+.jai-sched th,.jai-sched td{border-bottom:1px solid var(--line-2);padding:4px 3px;text-align:center;color:var(--ink-2)}
+.jai-sched th{color:var(--muted);font-weight:700;font-size:9.5px}
+.jai-sched td:first-child,.jai-sched th:first-child{text-align:left;font-weight:700;color:var(--ink)}
+.jai-sched tfoot td{border:0;text-align:left;font-size:9.5px;color:var(--muted);padding-top:6px;font-weight:400}
 
 /* ── 영수증 ───────────────────────────── */
 .receipt{position:relative;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:6px 6px var(--r) var(--r);box-shadow:0 10px 30px rgba(15,46,36,.10);padding:16px 16px 14px;overflow:visible}
@@ -259,7 +270,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
       </div>
     </div>
   </div>
-  <p class="top-stamp"><span class="stamp-chip" id="stampChip">12/12 10:19 반영</span></p>
+  <p class="top-stamp"><span class="stamp-chip" id="stampChip">12/13 15:40 반영</span></p>
   <div class="modes" role="tablist" aria-label="계산기 종류">
     <button class="mode" type="button" role="tab" data-mode="myeong" aria-selected="true">분양권 명변</button>
     <button class="mode" type="button" role="tab" data-mode="maemae" aria-selected="false">일반 매매</button>
@@ -275,10 +286,11 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
     <section class="card" aria-labelledby="pickTitle">
       <div class="ch"><h2 id="pickTitle">단지 선택</h2><span class="hint">단지별 계약금·옵션 비율 자동</span></div>
       <div class="picks" id="picks">
+        <button class="pick" type="button" data-c="jai"><b>도안자이센텀리체</b><span>지금 계약금·옵션·확장 10% · 납부일 자동 전환</span></button>
         <button class="pick" type="button" data-c="rp12" aria-pressed="true"><b>리버파크 1·2단지</b><span>계약금 5% · 옵션 20% · 확장 20%</span></button>
         <button class="pick" type="button" data-c="rp35"><b>리버파크 3·5단지</b><span>계약금 10% · 옵션 20% · 확장 20%</span></button>
         <button class="pick" type="button" data-c="diadel"><b>푸르지오 디아델</b><span>계약금 10% · 옵션 10% · 확장 10%</span></button>
-        <button class="pick" type="button" data-c="custom"><b>직접 설정</b><span>계약금·옵션 비율 직접</span></button>
+        <button class="pick wide" type="button" data-c="custom"><b>직접 설정</b><span>계약금·옵션 비율 직접</span></button>
       </div>
     </section>
 
@@ -290,7 +302,7 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
           <div class="fbox"><input id="inPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
         </div>
         <div class="field">
-          <div class="frow"><label for="inOpt">옵션비</label><span class="fo" id="outOpt">20% → 0</span></div>
+          <div class="frow"><label for="inOpt" id="lblOpt">옵션비</label><span class="fo" id="outOpt">20% → 0</span></div>
           <div class="fbox"><input id="inOpt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
         </div>
         <div class="field">
@@ -312,6 +324,31 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
           <div class="frow"><label for="inExtra">추가 기납입 (선택)</label><span class="fo">중도금 직접 납부분</span></div>
           <div class="fbox"><input id="inExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
         </div>
+      </div>
+
+      <div class="sub" id="jaiBox" hidden>
+        <p class="mini-title">도안자이센텀리체 납부 시점</p>
+        <div class="chips" id="jaiWhen">
+          <button class="chip sel" type="button" data-jw="now">오늘 기준</button>
+          <button class="chip" type="button" data-jw="ext">27.02.15 이후</button>
+          <button class="chip" type="button" data-jw="opt1">27.11.16 이후</button>
+          <button class="chip" type="button" data-jw="opt2">28.11.21 이후</button>
+        </div>
+        <p class="jai-cap" id="jaiCap"></p>
+        <div>
+          <div class="frow"><label for="inAppl">빌트인가전 (옵션 중)</label><span class="fo" id="outAppl">10% → 0</span></div>
+          <div class="fbox"><input id="inAppl" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+          <p class="exs-cap">위 <b>옵션비</b> 칸에는 시스템에어컨·시스템공기청정기를 넣고, 빌트인가전은 이 칸에 따로 넣어 주세요. 납부일이 지나면 비율이 자동으로 바뀝니다.</p>
+        </div>
+        <table class="jai-sched" id="jaiSched">
+          <thead><tr><th>구분</th><th>계약 시</th><th>27.11.16</th><th>28.11.21</th></tr></thead>
+          <tbody>
+            <tr><td>시스템에어컨·공기청정기</td><td>10%</td><td>50%</td><td>90%</td></tr>
+            <tr><td>빌트인가전</td><td>10%</td><td>10%</td><td>40%</td></tr>
+            <tr><td>발코니 확장비</td><td>10%</td><td>20%</td><td>20%</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="4">확장비는 2027.02.15부터 20%(계약금 10% + 중도금 10%) · 누적 납부 비율</td></tr></tfoot>
+        </table>
       </div>
 
       <div class="sub" id="customBox" hidden>
@@ -346,6 +383,10 @@ details.base .bb div{padding:3px 0;border-top:1px dashed var(--line-2)}
           <div>리버파크 1·2단지 — <code>분양가×5% + 옵션×20% + 확장×20% + P</code></div>
           <div>리버파크 3·5단지 — <code>분양가×10% + 옵션×20% + 확장×20% + P</code></div>
           <div>푸르지오 디아델 — <code>분양가×10% + 옵션×10% + 확장×10% + P</code></div>
+          <div>도안자이센텀리체 — <code>분양가×10% + 옵션×10% + 확장×10% + P</code> (2027.02.15 전)</div>
+          <div>· 확장비 2027.02.15부터 <code>20%</code></div>
+          <div>· 옵션(에어컨·공청기) 2027.11.16 누적 <code>50%</code> · 2028.11.21 누적 <code>90%</code></div>
+          <div>· 옵션(빌트인가전) 2027.11.16 그대로 <code>10%</code> · 2028.11.21 누적 <code>40%</code></div>
           <div>매매가 = 분양가 + 옵션 + 확장 + P · 추가 기납입은 명변에 더합니다.</div>
           <div>계약서 납부일정에 따라 실제 납부액과 차이가 날 수 있습니다(관행 공식 기준).</div>
         </div>
@@ -741,14 +782,24 @@ var $ = function(id){ return document.getElementById(id); };
 var KEY = 'dodam.calc.v2';
 
 var COMPLEX = {
+  jai:    { name:'도안자이센텀리체', dep:10, opt:10, ext:10, jai:true },
   rp12:   { name:'힐스테이트 도안리버파크 1·2단지', dep:5,  opt:20, ext:20 },
   rp35:   { name:'힐스테이트 도안리버파크 3·5단지', dep:10, opt:20, ext:20 },
   diadel: { name:'도안 푸르지오 디아델 (29·31블록)', dep:10, opt:10, ext:10 },
   custom: { name:'직접 설정', dep:10, opt:10, ext:10 }
 };
 
+/* 도안자이센텀리체 납부 일정 — 날짜가 되면 누적 비율이 자동 적용된다(미애 님 확인 2026-12-13) */
+var JAI = {
+  ext:  { date:'2027-02-15', short:'27.02.15', what:'발코니 확장비 20%' },
+  opt1: { date:'2027-11-16', short:'27.11.16', what:'에어컨·공청기 누적 50%' },
+  opt2: { date:'2028-11-21', short:'28.11.21', what:'에어컨·공청기 누적 90% · 빌트인가전 누적 40%' }
+};
+var JAI_STEPS = ['ext', 'opt1', 'opt2'];
+
 /* 대표 분양가 예시 — 도담 매물장 12/8 값 (만원) */
 var EX = {
+  jai:    [ {t:'84A', p:77190, o:792, e:1970} ],
   rp12:   [ {t:'84㎡', p:73338, o:956,  e:2800},
             {t:'101㎡', p:92476.4, o:1150, e:3100} ],
   rp35:   [ {t:'84㎡', p:73120, o:1420, e:2800},
@@ -761,9 +812,9 @@ var EX = {
 };
 
 var S = {
-  c:'rp12', price:73338, opt:956, ext:2800, p:0, extra:0,
+  c:'rp12', price:73338, opt:956, ext:2800, p:0, extra:0, appl:0,
   dep:null, optR:null, area:84, hold:'lt1', ded:true, feeBase:'paid',
-  ncAuto:true, ncVal:0
+  ncAuto:true, ncVal:0, jw:'now'
 };
 
 /* ── 숫자 도구 ─────────────────────────── */
@@ -809,10 +860,36 @@ function parseNum(str){
 }
 
 /* ── 계산 ─────────────────────────────── */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayYmd(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+}
+function ymdDot(s){ return s.slice(0,4) + '.' + s.slice(5,7) + '.' + s.slice(8,10); }
+function ymdDays(s){
+  var p = String(s).split('-');
+  return Math.round(Date.UTC(+p[0], +p[1]-1, +p[2]) / 86400000);
+}
+/* 선택한 납부 시점과 오늘 중 늦은 날 — 날짜가 지나면 자동으로 넘어간다 */
+function jaiDate(){
+  var t = todayYmd(), m = JAI[S.jw] ? JAI[S.jw].date : '';
+  return (m && m > t) ? m : t;
+}
+function jaiRates(d){
+  var opt2 = d >= JAI.opt2.date, opt1 = d >= JAI.opt1.date;
+  return {
+    dep:10,
+    opt: opt2 ? 90 : (opt1 ? 50 : 10),
+    optApp: opt2 ? 40 : 10,
+    ext: d >= JAI.ext.date ? 20 : 10,
+    date:d
+  };
+}
 function rates(){
-  if(S.c === 'custom') return {dep: S.dep || 10, opt: S.optR || 10, ext: S.optR || 10};
+  if(S.c === 'custom') return {dep: S.dep || 10, opt: S.optR || 10, optApp: S.optR || 10, ext: S.optR || 10};
+  if(S.c === 'jai') return jaiRates(jaiDate());
   var c = COMPLEX[S.c];
-  return {dep: c.dep, opt: c.opt, ext: c.ext};
+  return {dep: c.dep, opt: c.opt, optApp: c.opt, ext: c.ext};
 }
 function feeRate(base){ /* base: 만원, 주택 매매 상한요율 */
   if(base < 5000)  return {r:0.006, cap:250000};
@@ -831,10 +908,34 @@ function acquireRate(baseMan){ /* 취득가액(만원) → 취득세율 */
 function compute(){
   var rt = rates();
   var price = Math.max(0, S.price||0), opt = Math.max(0, S.opt||0), ext = Math.max(0, S.ext||0);
+  var appl = (S.c === 'jai') ? Math.max(0, S.appl||0) : 0;
   var pm = S.p||0, extra = Math.max(0, S.extra||0);
-  var paid = r1(price*rt.dep/100 + opt*rt.opt/100 + ext*rt.ext/100 + extra);
+  var area = S.area||0;
+  var paid = r1(price*rt.dep/100 + opt*rt.opt/100 + appl*rt.optApp/100 + ext*rt.ext/100 + extra);
   var change = r1(paid + pm);
-  var total = r1(price + opt + ext + pm);
+  var total = r1(price + opt + appl + ext + pm);
+
+  /* 영수증 항목 — 화면·이미지·복사본이 같은 목록을 쓴다 */
+  var lines = [];
+  lines.push({l:'계약금 ' + rt.dep + '%', n:'× ' + num(price), v:num(r1(price*rt.dep/100))});
+  if(appl > 0){
+    lines.push({l:'옵션 ' + rt.opt + '%', n:'에어컨·공청기 × ' + num(opt), v:num(r1(opt*rt.opt/100))});
+    lines.push({l:'옵션 ' + rt.optApp + '%', n:'빌트인가전 × ' + num(appl), v:num(r1(appl*rt.optApp/100))});
+  } else {
+    lines.push({l:'옵션 ' + rt.opt + '%', n:'× ' + num(opt), v:num(r1(opt*rt.opt/100))});
+  }
+  lines.push({l:'확장 ' + rt.ext + '%', n:'× ' + num(ext), v:num(r1(ext*rt.ext/100))});
+  if(extra > 0) lines.push({l:'추가 기납입', n:'', v:'+' + num(extra)});
+  lines.push({l:'프리미엄 P', n:'', v:signed(pm), c: pm < 0 ? 'minus' : ''});
+  lines.push({l:'불입액 계', n:'', v:num(paid)});
+
+  var rule = '계약금 ' + rt.dep + '% · 옵션 ' + rt.opt + '%'
+    + (appl > 0 ? ' · 빌트인 ' + rt.optApp + '%' : '')
+    + ' · 확장 ' + rt.ext + '%' + (area ? ' · ' + num(area) + '㎡' : '');
+  var foot = '분양가 + 옵션 + 확장 + 프리미엄';
+  if(S.c === 'jai'){
+    foot = ymdDot(rt.date) + ' 기준 · 확장 ' + JAI.ext.short + '부터 20%';
+  }
 
   /* 중개보수 */
   var fBase = S.feeBase === 'total' ? Math.max(0, total) : Math.max(0, paid + pm);
@@ -854,7 +955,6 @@ function compute(){
   var gTax = gain > 0 ? r1(taxable*eff) : 0;
 
   /* 취득세 */
-  var area = S.area||0;
   var aBase = Math.max(0, total);
   var aRate = acquireRate(aBase);
   var aWon = Math.round(won(aBase)*aRate);
@@ -863,8 +963,8 @@ function compute(){
   var aTotal = aWon + eduWon + agriWon;
 
   return {
-    rt:rt, price:price, opt:opt, ext:ext, p:pm, extra:extra, paid:paid,
-    change:change, total:total,
+    rt:rt, price:price, opt:opt, appl:appl, ext:ext, p:pm, extra:extra, paid:paid,
+    change:change, total:total, lines:lines, rule:rule, foot:foot,
     fBase:fBase, fRate:fr.r, fCap:fr.cap, fCapped:fCapped, feeWon:feeWon, vatWon:vatWon, feeTotal:feeTotal,
     nc:nc, gain:gain, dedAmt:dedAmt, taxable:taxable, eff:eff, gTax:gTax,
     aBase:aBase, aRate:aRate, aWon:aWon, eduWon:eduWon, agriWon:agriWon, aTotal:aTotal, area:area,
@@ -898,6 +998,36 @@ function render(){
     b.setAttribute('aria-pressed', b.getAttribute('data-c') === S.c ? 'true' : 'false');
   });
   $('customBox').hidden = S.c !== 'custom';
+  $('jaiBox').hidden = S.c !== 'jai';
+  $('lblOpt').textContent = S.c === 'jai' ? '옵션비 (시스템에어컨·공청기)' : '옵션비';
+  Array.prototype.forEach.call(document.querySelectorAll('#jaiWhen .chip'), function(b){
+    b.classList.toggle('sel', b.getAttribute('data-jw') === (S.jw || 'now'));
+  });
+  if(S.c === 'jai'){
+    var jt = todayYmd(), jcap = [];
+    jcap.push('<b>기준 ' + ymdDot(R.rt.date) + '</b> — 확장 ' + R.rt.ext + '% · 에어컨·공청기 '
+      + R.rt.opt + '% · 빌트인가전 ' + R.rt.optApp + '%');
+    var jreached = null;
+    JAI_STEPS.forEach(function(k){ if(jt >= JAI[k].date) jreached = k; });
+    if(jreached){
+      jcap.push('<span class="hit">⏰ ' + JAI[jreached].short + ' 도달</span> — ' + JAI[jreached].what + ' 자동 적용 중');
+    }
+    var jnext = null;
+    JAI_STEPS.forEach(function(k){ if(!jnext && JAI[k].date > jt) jnext = k; });
+    if(jnext){
+      jcap.push('<span class="next">다음 전환 ' + JAI[jnext].short + ' (D-'
+        + (ymdDays(JAI[jnext].date) - ymdDays(jt)) + ') — ' + JAI[jnext].what + '</span>');
+    }
+    $('jaiCap').innerHTML = jcap.join('<br>');
+  }
+  /* 단지 버튼에도 지금 적용 중인 비율을 보여 준다 */
+  var jaiSub = document.querySelector('#picks [data-c="jai"] span');
+  if(jaiSub){
+    var jd = todayYmd();
+    jaiSub.textContent = (jd >= JAI.ext.date)
+      ? '확장 20% 적용 중 · 옵션 ' + (jd >= JAI.opt2.date ? '90/40%' : (jd >= JAI.opt1.date ? '50/10%' : '10/10%'))
+      : '지금 10% · 확장 ' + JAI.ext.short + '부터 20%';
+  }
   Array.prototype.forEach.call(document.querySelectorAll('#depChips .chip'), function(b){
     b.classList.toggle('sel', parseFloat(b.getAttribute('data-dep')) === (S.dep || 10));
   });
@@ -914,6 +1044,7 @@ function render(){
     b.innerHTML = ex.t + ' <b>' + num(ex.p) + '</b>';
     b.addEventListener('click', function(){
       S.price = ex.p; S.opt = ex.o; S.ext = ex.e;
+      if(S.c === 'jai') S.appl = ex.a || 0;
       syncInputs(); render();
     });
     exWrap.appendChild(b);
@@ -923,13 +1054,14 @@ function render(){
   $('outPrice').textContent = R.rt.dep + '% → ' + num(r1(R.price*R.rt.dep/100));
   $('outOpt').textContent = R.rt.opt + '% → ' + num(r1(R.opt*R.rt.opt/100));
   $('outExt').textContent = R.rt.ext + '% → ' + num(r1(R.ext*R.rt.ext/100));
+  if($('outAppl')) $('outAppl').textContent = R.rt.optApp + '% → ' + num(r1(R.appl*R.rt.optApp/100));
   $('outP').textContent = S.p < 0 ? '마이너스(마피) 반영' : '그대로 더함';
   $('inP').classList.toggle('neg', S.p < 0);
 
   /* 영수증 */
   $('rcTitle').textContent = rtName;
-  $('rcRule').textContent = '계약금 ' + R.rt.dep + '% · 옵션 ' + R.rt.opt + '% · 확장 ' + R.rt.ext + '%'
-    + (R.area ? ' · ' + num(R.area) + '㎡' : '');
+  $('rcRule').textContent = R.rule;
+  $('rcFoot').textContent = R.foot;
   $('rcLabel').textContent = R.negative ? '매수인 정산(환급) 금액' : '명의변경 필요금액';
   $('rcLabel').className = 'rc-label' + (R.negative ? ' refund' : '');
   var amt = $('rcAmount');
@@ -942,12 +1074,7 @@ function render(){
 
   var rows = $('rcRows');
   rows.innerHTML = '';
-  row(rows, '계약금 ' + R.rt.dep + '%', '× ' + num(R.price), num(r1(R.price*R.rt.dep/100)));
-  row(rows, '옵션 ' + R.rt.opt + '%', '× ' + num(R.opt), num(r1(R.opt*R.rt.opt/100)));
-  row(rows, '확장 ' + R.rt.ext + '%', '× ' + num(R.ext), num(r1(R.ext*R.rt.ext/100)));
-  if(R.extra > 0) row(rows, '추가 기납입', '', '+' + num(R.extra));
-  row(rows, '프리미엄 P', '', signed(R.p), R.p < 0 ? 'minus' : '');
-  row(rows, '불입액 계', '', num(R.paid));
+  R.lines.forEach(function(L){ row(rows, L.l, L.n, L.v, L.c); });
   $('rcTotal').textContent = korean(R.total);
 
   /* 양도세 */
@@ -1019,7 +1146,15 @@ function summary(R){
   var L = [];
   L.push('[도담부동산 명변 계산]');
   L.push('· ' + (S.c === 'custom' ? '직접 설정' : c.name) + ' · ' + num(R.area) + '㎡');
-  L.push('· 분양가 ' + num(R.price) + ' / 옵션 ' + num(R.opt) + ' / 확장 ' + num(R.ext) + ' / P ' + signed(R.p) + (R.extra ? ' / 기납입 ' + num(R.extra) : ''));
+  L.push('· 분양가 ' + num(R.price) + ' / 옵션 ' + num(R.opt)
+    + (R.appl ? ' / 빌트인가전 ' + num(R.appl) : '')
+    + ' / 확장 ' + num(R.ext) + ' / P ' + signed(R.p) + (R.extra ? ' / 기납입 ' + num(R.extra) : ''));
+  if(S.c === 'jai'){
+    L.push('· 납부기준 ' + ymdDot(R.rt.date) + ' — 계약금 ' + R.rt.dep + '% · 옵션(에어컨·공청기) ' + R.rt.opt + '%'
+      + (R.appl ? ' · 옵션(빌트인가전) ' + R.rt.optApp + '%' : '') + ' · 확장 ' + R.rt.ext + '%');
+    L.push('  (확장 ' + JAI.ext.short + '부터 20% · 에어컨·공청기 ' + JAI.opt1.short + ' 50%, '
+      + JAI.opt2.short + ' 90% · 빌트인가전 ' + JAI.opt2.short + ' 40%)');
+  }
   L.push('· 총 매매가 ' + korean(R.total));
   L.push('· ' + (R.negative ? '매수인 정산(환급) ' : '명의변경 필요금액 ') + korean(Math.abs(R.change)));
   L.push('· 매도인 양도세(참고) ' + (R.gain <= 0 ? '0원 (양도차손)' : korean(R.gTax)));
@@ -1042,6 +1177,7 @@ function syncInputs(){
   $('inExt').value = num(S.ext);
   $('inP').value = (S.p ? signed(S.p) : '0');
   $('inExtra').value = S.extra ? num(S.extra) : '0';
+  $('inAppl').value = S.appl ? num(S.appl) : '0';
   $('inArea').value = S.area ? num(S.area) : '';
   if(!S.ncAuto) $('inNC').value = num(S.ncVal);
 }
@@ -1114,7 +1250,7 @@ function drawImage(){
   /* ── 카드: 높이 먼저 계산 ── */
   var cardX = pad, cardW = W - pad*2, cardTop = 270, inner = cardX + 34;
   var cy = cardTop + 34;
-  var rowsN = 5 + (R.extra > 0 ? 1 : 0);   /* 계약금·옵션·확장·(기납입)·P·불입액 */
+  var rowsN = R.lines.length;   /* 계약금·옵션(들)·확장·(기납입)·P·불입액 */
   var cardH = 288 + 118 + rowsN*36 + 24;   /* 카드 위 여백 + 본문 흐름 + 아래 여백 */
 
   ctx.save();
@@ -1126,8 +1262,12 @@ function drawImage(){
 
   text('MYEONGUI CHANGE', inner, cy, F(700, 17), gold);
   text(COMPLEX[S.c].name, inner, cy + 38, F(700, 27), ink);
-  text('계약금 ' + R.rt.dep + '% · 옵션 ' + R.rt.opt + '% · 확장 ' + R.rt.ext + '% · ' + num(R.area) + '㎡',
-       inner, cy + 70, F(500, 20), muted);
+  text(R.rule, inner, cy + 70, F(500, 20), muted);
+  if(S.c === 'jai'){
+    text('납부 기준 ' + ymdDot(R.rt.date) + ' · 확장 ' + JAI.ext.short + '부터 20% · 옵션 누적 '
+         + JAI.opt1.short + ' ' + JAI.opt2.short,
+         inner, cy + 96, F(500, 16), muted);
+  }
 
   /* seal */
   ctx.save();
@@ -1165,12 +1305,7 @@ function drawImage(){
          opts && opts.minus ? refund : ink, 'right');
     ry += bold ? 42 : 36;
   }
-  line('계약금 ' + R.rt.dep + '%', num(r1(R.price*R.rt.dep/100)));
-  line('옵션 ' + R.rt.opt + '%', num(r1(R.opt*R.rt.opt/100)));
-  line('확장 ' + R.rt.ext + '%', num(r1(R.ext*R.rt.ext/100)));
-  if(R.extra > 0) line('추가 기납입', '+' + num(R.extra));
-  line('프리미엄 P', signed(R.p), {minus: R.p < 0});
-  line('불입액 계', num(R.paid));
+  R.lines.forEach(function(L){ line(L.l, L.v, {minus: L.c === 'minus'}); });
 
   ry += 6;
   ctx.fillStyle = lineColor; ctx.fillRect(inner, ry - 20, cardX + cardW - 34 - inner, 1.5);
@@ -2142,7 +2277,7 @@ function save(){
   saveTimer = setTimeout(function(){
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        c:S.c, price:S.price, opt:S.opt, ext:S.ext, p:S.p, extra:S.extra,
+        c:S.c, price:S.price, opt:S.opt, ext:S.ext, p:S.p, extra:S.extra, appl:S.appl, jw:S.jw,
         dep:S.dep, optR:S.optR, area:S.area, hold:S.hold, ded:S.ded,
         feeBase:S.feeBase, ncAuto:S.ncAuto, ncVal:S.ncVal
       }));
@@ -2156,9 +2291,10 @@ function load(){
     var o = JSON.parse(raw);
     if(!o) return;
     if(o.c && COMPLEX[o.c]) S.c = o.c;
-    ['price','opt','ext','p','extra','dep','optR','area','ncVal'].forEach(function(k){
+    ['price','opt','ext','p','extra','appl','dep','optR','area','ncVal'].forEach(function(k){
       if(typeof o[k] === 'number' && isFinite(o[k])) S[k] = o[k];
     });
+    if(o.jw === 'now' || o.jw === 'ext' || o.jw === 'opt1' || o.jw === 'opt2') S.jw = o.jw;
     if(o.hold === 'lt1' || o.hold === 'ge1') S.hold = o.hold;
     if(typeof o.ded === 'boolean') S.ded = o.ded;
     if(o.feeBase === 'paid' || o.feeBase === 'total') S.feeBase = o.feeBase;
@@ -2189,6 +2325,9 @@ function init(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-opt]'), function(b){
     b.addEventListener('click', function(){ S.optR = parseFloat(b.getAttribute('data-opt')); render(); });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('#jaiWhen [data-jw]'), function(b){
+    b.addEventListener('click', function(){ S.jw = b.getAttribute('data-jw'); render(); });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function(b){
     b.addEventListener('click', function(){
       var v = b.getAttribute('data-p');
@@ -2211,6 +2350,7 @@ function init(){
   $('ncAuto').addEventListener('click', function(){ S.ncAuto = true; render(); });
   bindNum('inPrice', 'price', {min:0});
   bindNum('inOpt', 'opt', {min:0});
+  bindNum('inAppl', 'appl', {min:0});
   bindNum('inExt', 'ext', {min:0});
   bindNum('inP', 'p');
   bindNum('inExtra', 'extra', {min:0});
