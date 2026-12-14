@@ -1,5 +1,5 @@
 /* 도담 리버파크 배치도 — 오프라인에서도 열리게 하는 service worker */
-const CACHE = 'rvp-layout-20261213-1600';
+const CACHE = 'rvp-layout-20261214-1915';
 const INDEX = new URL('index.html', self.location).href;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-180.png'];
