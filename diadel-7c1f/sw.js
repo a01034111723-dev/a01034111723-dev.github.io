@@ -1,5 +1,5 @@
 /* 도담 디아델 배치도 — 오프라인에서도 열리게 하는 service worker */
-const BUILD = '20261217-1148';
+const BUILD = '20261217-1350';
 const CACHE = 'dd-layout-' + BUILD;
 const INDEX = new URL('index.html', self.location).href;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest',
