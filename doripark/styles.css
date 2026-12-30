@@ -197,7 +197,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 }
 .consult-banner::after{content:"";position:absolute;right:-40px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(182,150,108,.13);pointer-events:none}
 .consult-banner .cb-photo{width:62px;height:62px;flex:0 0 62px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);background:#E9E4D8}
-.consult-banner .cb-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.consult-banner .cb-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
 .consult-banner .cb-tx{flex:1;min-width:0;position:relative;z-index:1}
 .consult-banner b{font-size:14px;font-weight:800;display:block;letter-spacing:-.3px}
 .consult-banner span{display:block;font-size:11.5px;color:rgba(246,245,240,.76);margin-top:2px;line-height:1.45}
@@ -329,8 +329,8 @@ table.rt tr.sum td{font-weight:800;color:var(--primary-2);border-bottom:1.5px so
 
 /* ── 상담·접수 ── */
 .ceo-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-.ceo-card .ceo-photo{position:relative;width:100%;aspect-ratio:16/10;background:#12352A;overflow:hidden}
-.ceo-card .ceo-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.ceo-card .ceo-photo{position:relative;width:100%;aspect-ratio:1/1.04;background:#12352A;overflow:hidden}
+.ceo-card .ceo-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
 .ceo-card .ceo-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,46,35,0) 45%,rgba(16,46,35,.78) 100%)}
 .ceo-card .ceo-cap{position:absolute;left:16px;bottom:13px;right:16px;color:#F6F5F0;z-index:1}
 .ceo-card .ceo-cap b{font-size:19px;font-weight:800;letter-spacing:-.4px;display:block}
@@ -340,7 +340,7 @@ table.rt tr.sum td{font-weight:800;color:var(--primary-2);border-bottom:1.5px so
 .ceo-card .ceo-body p b{color:var(--ink)}
 .ceo-card .btn-row{margin-top:12px}
 .ceo-card .btn-row .btn{height:48px}
-@media(min-width:780px){ .ceo-card{display:grid;grid-template-columns:320px 1fr} .ceo-card .ceo-photo{aspect-ratio:auto;height:100%;min-height:260px} }
+@media(min-width:780px){ .ceo-card{display:grid;grid-template-columns:320px 1fr} .ceo-card .ceo-photo{aspect-ratio:auto;height:100%;min-height:300px} .ceo-card .ceo-photo img{object-position:50% 20%} }
 .form-card .fc-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:2px}
 .form-card .fc-title small{font-weight:600;color:var(--muted-2);font-size:11px;margin-left:auto}
 .form-card .btn-row{margin-top:14px}
