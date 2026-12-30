@@ -1,0 +1,25 @@
+{
+  "name": "도담 도리팍 | 힐스테이트 도안리버파크 1·2·3·5단지",
+  "short_name": "도담 도리팍",
+  "description": "힐스테이트 도안리버파크 1·2·3·5단지 고객용 올인원 앱 — 내 집 등록, 배치도·평면도, 명의변경·중도금·취득세 계산, 실거래, 입주 체크리스트. 도담공인중개사사무소.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5F0",
+  "theme_color": "#184231",
+  "categories": ["business", "finance", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "배치도·평면도", "short_name": "배치·평면", "url": "./#layout", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "명의변경 계산기", "short_name": "비용·대출", "url": "./#cost", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "입주·실거래", "short_name": "입주·시세", "url": "./#move", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "상담·접수", "short_name": "상담·접수", "url": "./#contact", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도담 도리팍 | 힐스테이트 도안리버파크 1·2·3·5단지 배치도·평면도·명의변경 계산기</title>
+<meta name="description" content="힐스테이트 도안리버파크 1·2·3·5단지 고객용 올인원 앱. 내 집 등록(동·호수)으로 타입·평면도 확인, 단지 배치도·평면도, 분양권 명의변경 필요금액·중도금대출·취득세 계산, 분양권 실거래, 입주 체크리스트까지 — 도담공인중개사사무소(남미애).">
+<meta name="author" content="도담공인중개사사무소 남미애">
+<meta name="theme-color" content="#184231">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://a01034111723-dev.github.io/doripark/">
+<meta property="og:site_name" content="도담 도리팍">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도담 도리팍 | 힐스테이트 도안리버파크 1·2·3·5단지 올인원">
+<meta property="og:description" content="내 집(동·호수) 등록 한 번으로 타입·평면도·입주일·중도금 조건 확인. 배치도, 명의변경 계산기, 실거래, 입주 체크리스트까지 도담부동산이 정리했습니다.">
+<meta property="og:url" content="https://a01034111723-dev.github.io/doripark/">
+<meta property="og:image" content="https://a01034111723-dev.github.io/doripark/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="도담 도리팍 | 힐스테이트 도안리버파크 1·2·3·5단지 올인원">
+<meta name="twitter:description" content="내 집(동·호수) 등록 한 번으로 타입·평면도·입주일·중도금 조건 확인. 배치도, 명의변경 계산기, 실거래, 입주 체크리스트.">
+<meta name="twitter:image" content="https://a01034111723-dev.github.io/doripark/assets/og-cover.jpg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도담 도리팍">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#184231" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1>도담 도리팍</h1>
+        <p>힐스테이트 도안리버파크 1·2·3·5단지</p>
+      </div>
+    </div>
+    <div class="mode-switch" role="tablist" aria-label="분양·민간임대 전환">
+      <button type="button" role="tab" data-mode="bunyang" aria-selected="true">분양</button>
+      <button type="button" role="tab" data-mode="rent" aria-selected="false">민간임대</button>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="legal">
+    <p class="legal-co"><strong>도담공인중개사사무소</strong> · 대표 남미애 · 등록번호 30200-2026-00060</p>
+    <p>대전광역시 유성구 도안대로 311, 더샵 도안트위넌스 2단지 상가 104호 · <a href="tel:042-543-1723">042-543-1723</a></p>
+    <p class="legal-note">이 앱의 자료는 입주자모집공고·분양 홍보물·국토교통부 실거래가 등 공개 자료를 정리한 참고용이며, 계약 전 공식 자료와 담당 중개사의 확인이 필요합니다. 입주 시기·학교 배정·대출 조건은 사업주체·교육청·금융기관의 최종 안내에 따라 달라질 수 있습니다.</p>
+    <p class="legal-note">내 집(동·호수) 정보와 체크리스트는 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+  </footer>
+
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <button type="button" data-tab="home" class="on"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg></span><span>홈</span></button>
+    <button type="button" data-tab="layout"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M9 9v12M15 9v12"/></svg></span><span>배치·평면</span></button>
+    <button type="button" data-tab="cost"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11.5h2M12 11.5h2M16 11.5h0M8 16h2M12 16h2M16 16h0"/></svg></span><span>비용·대출</span></button>
+    <button type="button" data-tab="move"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2.5 2.5 4.5-5"/></svg></span><span>입주·시세</span></button>
+    <button type="button" data-tab="contact"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5c0 4.4-4 8-9 8-1.1 0-2.1-.2-3.1-.5L4 20.5l1.3-3.9C4.5 15.2 4 13.4 4 11.5c0-4.4 4-8 9-8s8 3.6 8 8Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span><span>상담·접수</span></button>
+  </nav>
+</div>
+
+<div id="viewer" class="viewer" hidden aria-modal="true" role="dialog">
+  <div class="viewer-top">
+    <div><strong id="vTitle"></strong><span id="vSub"></span></div>
+    <button type="button" id="vClose" class="v-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="viewer-body" id="vBody"><img id="vImg" alt=""></div>
+  <div class="viewer-ctrl">
+    <button type="button" id="vOut" aria-label="축소">−</button>
+    <span id="vZoom">100%</span>
+    <button type="button" id="vIn" aria-label="확대">＋</button>
+    <button type="button" id="vReset">맞춤</button>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
