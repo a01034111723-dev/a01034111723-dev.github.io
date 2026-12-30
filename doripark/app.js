@@ -910,4 +910,11 @@
   else if (['home', 'layout', 'cost', 'move', 'contact'].indexOf(savedTab) >= 0) state.tab = savedTab;
   if (state.tab === 'home' && state.home && !state.moveDanji) state.moveDanji = String(state.home.dong)[0];
   render();
+
+  // 서비스워커 등록 (PWA 오프라인 캐시)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();

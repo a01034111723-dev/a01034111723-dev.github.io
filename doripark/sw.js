@@ -1,5 +1,5 @@
 /* 도담 도리팍 서비스워커 */
-const VERSION = 'doripark-v1-20261230';
+const VERSION = 'doripark-v1-20261230-2';
 const CORE = [
   './', 'index.html', 'styles.css', 'app.js', 'data.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon-180.png',
