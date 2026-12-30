@@ -1,4 +1,4 @@
-/* 도담 도리팍 — 앱 로직 */
+/* 도담 리버파크 — 앱 로직 */
 (function () {
   'use strict';
   var D = window.DORIPARK;
@@ -242,7 +242,8 @@
       '<div class="hero-eyebrow">' + (rent ? '민간임대 10년 확정가 매매예약' : '도담공인중개사사무소 · 도안리버파크 전문') + '</div>' +
       '<h2>' + (rent ? '10년 뒤 확정된 가격으로<br>내 집 마련, 미리 준비하세요' : '리버파크 4개 단지,<br>한 앱에서 다 봅니다') + '</h2>' +
       '<p class="sub">' + (rent ? '임대보증금과 확정가 납부구조를 한눈에 보고, 내 집을 등록해 타입·평면도까지 확인하세요.' : '내 집(동·호수)을 등록하면 타입·평면도·입주일·중도금 조건이 한 번에. 배치도·명의변경 계산기·실거래까지 정리했습니다.') + '</p>' +
-      '<div class="hero-stats"><div><b>' + fmt(totalH) + '</b><span>4개 단지 세대수</span></div><div><b>2027.08~12</b><span>입주 예정</span></div><div><b>45개동</b><span>단지 규모</span></div></div>' +
+      '<div class="hero-stats"><div><b>' + fmt(totalH) + '</b><span>세대수</span></div><div><b>2027.08~12</b><span>입주 예정</span></div><div><b>45개동</b><span>단지 규모</span></div></div>' +
+      '<p class="hero-note">총 5,329세대 중 1·2·3·5단지 4,643세대 <span>(4단지 686세대 추후 분양 예정)</span></p>' +
       '</section>';
 
     if (rent) {
@@ -276,8 +277,8 @@
     }
     html += '</section>';
 
-    // 도리팍 한눈에
-    html += '<div class="sec-h"><h2>도리팍 한눈에</h2><small>1·2·3·5단지 비교</small></div><div class="dgrid">';
+    // 리버파크 한눈에
+    html += '<div class="sec-h"><h2>리버파크 한눈에</h2><small>1·2·3·5단지 비교</small></div><div class="dgrid">';
     ['1', '2', '3', '5'].forEach(function (k) {
       var dj = D.danji[k];
       var tc = Object.keys(dj.type_counts).map(function (t) { return '<span>' + esc(t) + ' <b>' + dj.type_counts[t] + '</b></span>'; }).join('');
@@ -291,7 +292,8 @@
         '<div class="d-types">' + tc + '</div>' +
         '<div class="d-more"><button type="button" data-dact="types" data-d="' + k + '">타입 구성</button><button type="button" data-dact="layout" data-d="' + k + '">배치도 →</button></div></div>';
     });
-    html += '</div>';
+    html += '</div>' +
+      '<div class="note"><b>세대수 안내</b> · 총 5,329세대 중 1·2·3·5단지 4,643세대 (4단지 686세대 추후 분양 예정)</div>';
 
     // 빠른 메뉴
     html += '<div class="sec-h"><h2>빠른 메뉴</h2></div><div class="qgrid">' +
@@ -766,12 +768,12 @@
   /* ───────── 상담·접수 ───────── */
   function smokeAlertText() {
     var c = state.contact;
-    return '[도담 도리팍 · 매물 알림 신청]\n단지: ' + c.alertD + '단지\n타입: ' + c.alertType + '\n거래: ' + c.alertKind + '\n매물이 나오면 연락 주세요.';
+    return '[도담 리버파크 · 매물 알림 신청]\n단지: ' + c.alertD + '단지\n타입: ' + c.alertType + '\n거래: ' + c.alertKind + '\n매물이 나오면 연락 주세요.';
   }
   function listText() {
     var c = state.contact;
     var dongho = (c.listDong || c.listHo) ? (' ' + (c.listDong ? c.listDong + '동 ' : '') + (c.listHo ? c.listHo + '호' : '')).trim() : ' 미기재';
-    return '[도담 도리팍 · 내놓기 접수]\n구분: ' + c.listKind + '\n단지: ' + c.listD + '단지\n동·호수:' + dongho + '\n타입: ' + c.listType +
+    return '[도담 리버파크 · 내놓기 접수]\n구분: ' + c.listKind + '\n단지: ' + c.listD + '단지\n동·호수:' + dongho + '\n타입: ' + c.listType +
       '\n희망가: ' + (c.listPrice ? wonMan(Number(c.listPrice)) : '협의') + (c.listMemo ? '\n메모: ' + c.listMemo : '');
   }
   function renderContact() {

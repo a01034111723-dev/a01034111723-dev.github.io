@@ -1,4 +1,4 @@
-/* 도담 도리팍 — 딥 포레스트 그린 팔레트 */
+/* 도담 리버파크 — 딥 포레스트 그린 팔레트 */
 :root{
   --primary:#184231;
   --primary-2:#12352A;
@@ -125,6 +125,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .hero-stats div{background:rgba(246,245,240,.09);border:1px solid rgba(246,245,240,.13);border-radius:13px;padding:9px 10px}
 .hero-stats b{display:block;font-size:16px;font-weight:800;letter-spacing:-.3px}
 .hero-stats span{font-size:10.5px;color:rgba(246,245,240,.7)}
+.hero-note{font-size:10.5px;line-height:1.5;color:rgba(246,245,240,.82);margin-top:9px;font-weight:500;word-break:keep-all}
+.hero-note span{white-space:nowrap}
 
 .install{
   display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;
