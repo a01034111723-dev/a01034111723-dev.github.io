@@ -287,7 +287,7 @@
         '<div class="d-rows"><div><span>입주 예정</span><b>' + dj.move_in.replace(' 예정', '') + '</b></div>' +
         '<div><span>세대당 주차</span><b>' + parkingShort(dj) + '</b></div>' +
         '<div><span>규모</span><b>' + scaleShort(dj) + '</b></div>' +
-        '<div><span>일반분양 · 임대</span><b>' + fmt(dj.general) + ' · ' + fmt(dj.rent) + '</b></div></div>' +
+        '<div><span>일반분양 · 임대</span><b>' + fmt(dj.general) + ' · ' + fmt(dj.rentCount) + '</b></div></div>' +
         '<div class="d-types">' + tc + '</div>' +
         '<div class="d-more"><button type="button" data-dact="types" data-d="' + k + '">타입 구성</button><button type="button" data-dact="layout" data-d="' + k + '">배치도 →</button></div></div>';
     });
