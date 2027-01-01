@@ -93,6 +93,7 @@ main{max-width:600px;margin:0 auto;padding:12px 14px 10px}
   border:1px solid var(--line);border-radius:999px;padding:4px 9px;line-height:1.35;white-space:nowrap}
 .chip.coral{color:var(--coral-ink);background:var(--coral-soft);border-color:transparent}
 .chip.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+.chip.warn{color:var(--warn);background:var(--warn-bg);border-color:transparent}
 .badge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--coral-ink);background:var(--coral-soft);border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;white-space:nowrap}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field>span{font-size:11.5px;color:var(--muted);font-weight:600}
@@ -162,11 +163,24 @@ main{max-width:600px;margin:0 auto;padding:12px 14px 10px}
 .sum-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .pill-ok{font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:3px 9px}
 .pill-none{font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:3px 9px}
+.pill-warn{font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:3px 9px}
+.sum-memo{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.5;margin-top:9px;padding:8px 10px;background:var(--paper-2);border-radius:10px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.vouch{margin-top:10px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:12px;padding:2px 10px}
+.vrow{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--line-2);font-size:12px;font-weight:600;line-height:1.45}
+.vrow:first-child{border-top:0}
+.vrow span{color:var(--muted);flex:none;max-width:44%}
+.vrow b{font-weight:800;text-align:right;word-break:keep-all;overflow-wrap:anywhere}
+.vrow b.coral{color:var(--coral-ink)}
+.ride-note{display:flex;align-items:flex-start;gap:8px;background:var(--paper-2);border:1px dashed var(--line);border-radius:13px;padding:9px 11px;margin:-2px 0 12px;font-size:12px;font-weight:600;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ride-note svg{width:16px;height:16px;flex:none;margin-top:1px;fill:none;stroke:var(--coral-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ride-note b{font-weight:800}
+.ride-note .ride-wait{display:inline-block;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
 .sum-src{font-size:11.5px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sum-name{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
 .sum-meta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.5}
 .sum-card.none .sum-name{font-size:14.5px}
 .sum-lines{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.sum-lines .chip{white-space:normal;text-align:left;line-height:1.4}
 .sum-foot{margin-top:10px;display:flex;gap:8px}
 .linkbtn{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;text-decoration:underline;padding:6px 2px;min-height:32px}
 
@@ -275,9 +289,11 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
 @media (min-width:820px){html[data-wide] .hotel-grid{grid-template-columns:1fr 1fr;align-items:start}}
 .hcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px 13px 13px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
 .hcard.picked{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.hcard.picked.pending{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn-bg)}
 .hc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .hc-name{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
 .hc-badge{flex:none;font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:3px 9px}
+.hc-badge.warn{color:var(--warn);background:var(--warn-bg)}
 .hc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .hc-chips .chip{white-space:normal;text-align:left;line-height:1.35}
 .hc-chips .chip.price{color:var(--coral-ink);background:var(--coral-soft);border-color:transparent}
@@ -310,6 +326,8 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
 .exp-amt{flex:none;text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.4}
 .exp-amt small{display:block;font-family:Pretendard,sans-serif;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
 .row-del{flex:none;border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:underline;min-height:36px;padding:4px 2px}
+.exp-btns{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.exp-btns .row-del{min-height:26px;padding:0 2px;line-height:1.3}
 .exp-sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
 .exp-sum b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-left:3px}
 .exp-sum b.over{color:var(--coral-ink)}
@@ -464,6 +482,11 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
         </div>
       </article>
 
+      <p class="ride-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l2-5h14l2 5v3h-2v-1H5v1H3z"/><circle cx="7" cy="14" r="1.3"/><circle cx="17" cy="14" r="1.3"/></svg>
+        <span><b>공항 이동</b> · 1/6 03:00 대전개인TAXI 5821 · 도안동 1284 → 청주공항 · 6~7만 원 · <span class="ride-wait">확인 대기</span></span>
+      </p>
+
       <article class="bp" aria-label="귀국편 RF331 탑승권">
         <div class="bp-head">
           <span class="bp-air"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5L2.8 9.6l6.8 2.4 2.4 6.8 9.5-16.3z"/></svg>AERO K · 에어로케이</span>
@@ -599,7 +622,7 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
   <div id="staySummary"></div>
 
   <section class="card">
-    <h2 class="card-title">확정 숙소 정보 입력</h2>
+    <h2 class="card-title">숙소 정보 <span class="cnt" style="margin-left:auto">직접 수정 가능</span></h2>
     <div class="form-grid">
       <label class="field span2"><span>호텔명</span><input type="text" data-k="hotel_name" maxlength="80" placeholder="예: 도미 인 하카타 기온"></label>
       <label class="field span2"><span>주소</span><input type="text" data-k="hotel_addr" maxlength="120" placeholder="예: 후쿠오카시 하카타구 ..."></label>
@@ -607,13 +630,27 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
       <label class="field"><span>체크아웃</span><input type="date" data-k="hotel_checkout"></label>
       <label class="field"><span>예약번호</span><input type="text" data-k="hotel_booking" maxlength="40" placeholder="예약 확인번호" autocomplete="off"></label>
       <label class="field"><span>총액 (원)</span><input type="text" inputmode="numeric" data-k="hotel_amount" maxlength="14" placeholder="예: 560,000"></label>
+      <label class="field span2"><span>객실</span><input type="text" data-k="hotel_room" maxlength="120" placeholder="예: 트윈 - 금연 객실 · 성인 2인 · 3박"></label>
+      <label class="field"><span>예약처</span><input type="text" data-k="hotel_platform" maxlength="40" placeholder="예: 마이리얼트립"></label>
+      <label class="field"><span>호텔 전화</span><input type="tel" data-k="hotel_phone" maxlength="30" placeholder="예: +81-92-433-0011"></label>
+      <label class="field"><span>공급사 예약번호 (프런트 제시)</span><input type="text" data-k="hotel_supplier" maxlength="60" placeholder="예: 1817300610 / Agoda"></label>
+      <label class="field"><span>바우처</span><input type="text" data-k="hotel_voucher" maxlength="40" placeholder="예: 바우처 발급 완료"></label>
+      <label class="field span2"><span>일본어 주소 (택시·프런트 제시용)</span><input type="text" data-k="hotel_addr_jp" maxlength="120" placeholder="예: 〒812-0012 福岡県福岡市博多区..."></label>
+      <label class="field span2"><span>취소 규정</span><input type="text" data-k="hotel_cancel" maxlength="120" placeholder="예: 2027-01-04(월) 00:00 이후 환불 불가"></label>
+      <label class="field span2"><span>고객센터</span><input type="text" data-k="hotel_cs" maxlength="80" placeholder="예: 마이리얼트립 1670-8208"></label>
+      <div class="field span2"><span>예약 상태</span>
+        <div class="seg">
+          <button type="button" class="seg-btn" id="statusBtn" data-act="toggle-status" aria-pressed="false">확정대기</button>
+          <span class="seg-hint">눌러서 확정완료 ↔ 확정대기 전환</span>
+        </div>
+      </div>
       <div class="field span2"><span>결제 상태</span>
         <div class="seg">
           <button type="button" class="seg-btn" id="paidBtn" data-act="toggle-paid" aria-pressed="false">미결제</button>
           <span class="seg-hint">눌러서 결제완료 ↔ 미결제 전환</span>
         </div>
       </div>
-      <label class="field span2"><span>숙소 메모</span><textarea data-k="hotel_memo" rows="2" maxlength="200" placeholder="예: 조식 미포함, 체크인 15시, 공항까지 지하철 5분"></textarea></label>
+      <label class="field span2"><span>숙소 메모</span><textarea data-k="hotel_memo" rows="3" maxlength="300" placeholder="예: 조식 미포함, 체크인 15시, 공항까지 지하철 5분"></textarea></label>
     </div>
   </section>
 
@@ -624,6 +661,7 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
   <div class="card">
     <h2 class="card-title">숙소 팁 · 함께 보는 메모</h2>
     <ul class="tips">
+      <li><b>리치몬드 호텔 하카타 에키마에</b>(마이리얼트립 · 예약번호 ACM-20270101-00000816): 하카타역 치쿠시구치 도보 4분 · 체크인 14:00 / 체크아웃 11:00 · 트윈 금연 · 전화 +81-92-433-0011. <b>예약 확정 · 바우처 발급 완료</b> — 프런트에는 공급사 예약번호 <b>1817300610 (Agoda)</b>를 보여 주세요. <b>1/4(월) 00:00(한국시간) 이후는 환불 불가</b>(그 전 취소 시 454,788원 환불)예요.</li>
       <li><b>마지막 날(1/9 토)은 08:30 출발</b>이라 06:15 숙소 출발이에요. 마지막 날 조식은 먹기 어려우니 <b>조식 포함 요금제보다 조식 미포함</b>이 유리해요.</li>
       <li><b>하우스텐보스 1박</b>은 1/6~9 중 체크인 날짜가 아직 미정이에요. 2027-01-12~15는 휴원일(고속버스도 미운행)이니 일정과 함께 다시 확인해요.</li>
       <li>하카타역·기온 모두 지하철로 후쿠오카공항까지 약 5분 거리라 마지막 날 아침 이동 부담이 적어요.</li>
@@ -650,7 +688,8 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
       <label class="field"><span>결제수단</span><select id="expPay" aria-label="결제수단"><option value="cash">현금</option><option value="card">카드·트래블</option></select></label>
       <label class="field"><span>카테고리</span><select id="expCat" aria-label="카테고리"><option value="food">식사</option><option value="move">교통</option><option value="shop">쇼핑</option><option value="stay">숙소</option><option value="flight">항공</option><option value="sight">관광</option><option value="med">약·준비</option><option value="etc">기타</option></select></label>
       <label class="field span2"><span>날짜</span><select id="expDay" aria-label="날짜"><option value="pre">출국 전 (준비)</option><option value="d1">Day 1 · 1/6(수)</option><option value="d2">Day 2 · 1/7(목)</option><option value="d3">Day 3 · 1/8(금)</option><option value="d4">Day 4 · 1/9(토)</option></select></label>
-      <button class="btn primary block span2" type="button" data-act="exp-add">지출 추가</button>
+      <button class="btn primary block span2" type="button" data-act="exp-add" id="expAddBtn">지출 추가</button>
+      <button class="btn block span2" type="button" data-act="exp-edit-cancel" id="expCancelBtn" hidden>수정 취소</button>
     </div>
     <p class="exp-err" id="expErr" hidden></p>
     <div class="exp-cats" id="expCats" hidden></div>
@@ -782,6 +821,41 @@ function $$(s, r){ return Array.prototype.slice.call((r || document).querySelect
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function hexA(hex, a){ var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 
+/* ───────── 확정 숙소 기본값 ─────────
+   리치몬드 호텔 하카타 에키마에 · 마이리얼트립 예약번호 ACM-20270101-00000816
+   공급사 1817300610 (Agoda) · 2027-01-01 바우처 PDF 발급 완료 캡처 기준
+   저장된 값이 있으면 저장값을 먼저 쓰고, 없을 때만 이 기본값을 보여 줌. */
+var HOTEL_DEF = {
+  hotel_confirmed: '1',
+  hotel_status: 'confirmed',
+  hotel_name: '리치몬드 호텔 하카타 에키마에',
+  hotel_addr: '6-17 Hakataekichuogai, Hakata Ward, Fukuoka, 812-0012 (하카타역 치쿠시구치 도보 4분)',
+  hotel_addr_jp: '〒812-0012 福岡県福岡市博多区博多駅中央街6番17号',
+  hotel_checkin: '2027-01-06',
+  hotel_checkout: '2027-01-09',
+  hotel_booking: 'ACM-20270101-00000816',
+  hotel_supplier: '1817300610 / Agoda',
+  hotel_amount: '505,320',
+  hotel_room: '트윈 금연 · 2인 · 3박 (트윈 - 금연 객실 Twin - Non-Smoking · 추가 침대 불가 · 무료 Wi-Fi)',
+  hotel_platform: '마이리얼트립',
+  hotel_phone: '+81-92-433-0011',
+  hotel_voucher: '바우처 발급 완료',
+  hotel_cancel: '2027-01-04(월) 00:00(한국시간)까지 취소 454,788원 환불(수수료 50,532원) · 이후 환불 불가',
+  hotel_cs: '마이리얼트립 1670-8208 · help@myrealtrip.com',
+  hotel_memo: '예약자 MIAE NAM / 남미애 · 투숙객 어른 2명 · Twin - Non-Smoking 1 Room · 무료 Wi-Fi · 프런트에 공급사 예약번호 1817300610 제시'
+};
+/* 다른 호텔을 고르거나 이름을 바친 경우에는 리치몬드 기본값을 붙이지 않음 */
+function hotelIsDefault(){
+  var n = LS.get('hotel_name'), c = LS.get('hotel_candidate');
+  return (n === null || n === HOTEL_DEF.hotel_name) && (c === null || c === '' || c === 'h1');
+}
+function HV(k){
+  var v = LS.get(k);
+  if (v !== null) return v;
+  if (hotelIsDefault() && HOTEL_DEF[k] !== undefined) return HOTEL_DEF[k];
+  return '';
+}
+
 /* ───────── 기본 데이터 ───────── */
 var CHECK_CATS = [
   { id: 'roam', name: '통신 · 로밍', sub: '로밍 · eSIM · 와이파이 · 앱 준비' },
@@ -808,13 +882,13 @@ var CHECK_ITEMS = [
   { id: 'd2', cat: 'docs', text: '여권 유효기간 6개월 이상 확인 — 아드님', note: '2027-07-06 이후까지 유효한지 여권 사진 면 확인' },
   { id: 'd3', cat: 'docs', text: 'Visit Japan Web 사전 등록 (입국심사 · 세관 QR 캡처 저장)', note: '여권·항공편·숙소 정보 입력, 2인분' },
   { id: 'd4', cat: 'docs', text: '에어로케이 RF332 무료 온라인 체크인 — 1/5(화) 06:35 오픈', note: '마감 1/6(수) 03:35 · 예약번호 6자리 + 영문 성·이름 + 여권번호 · 1/5 06:35 알림 예약됨' },
-  { id: 'd5', cat: 'docs', text: '숙소 예약 확정 & 바우처 PDF · 캡처 저장', note: '숙소 탭에서 확정하면 홈 화면에 표시돼요' },
-  { id: 'd6', cat: 'docs', text: '여행자 보험 가입 (2인)', note: '출발일·귀국일·2인 기준 · 해외 의료비·항공 지연 담보 확인' },
+  { id: 'd5', cat: 'docs', text: '리치몬드 바우처 PDF 오프라인 저장 (1817300610 / Agoda)', note: '바우처 발급 완료 — 마이리얼트립 예약번호 ACM-20270101-00000816 · 프런트 제시용 공급사 번호 1817300610(Agoda) · 취소 1/4(월) 00:00(한국시간) 이후 환불 불가' },
+  { id: 'd6', cat: 'docs', text: '여행자 보험 가입 완료 (2인 · AXA · 14,690원)', note: '노랑풍선 × AXA손해보험 · 실속형 성인_15세~80세 · 남미애 NAM/MIAE 8,460원 + 이승민 LEE/SEUNGMIN 6,230원 = 총 14,690원 · 전원 정상' },
   { id: 'd7', cat: 'docs', text: '해외 결제 카드 준비 (트래블월렛 · 트래블로그 등) + 해외결제 ON + 예비 카드', note: '출국 전 앱에서 해외결제 잠금 해제 · 엔화 충전 확인' },
   { id: 'd8', cat: 'docs', text: '엔화 현금 환전 (소액권 포함)', note: '교통카드 충전·노포 식당 대비 1,000엔권 이하를 섞어요' },
   { id: 'd9', cat: 'docs', text: '1/6(수) 겹침 일정 — 선병원 복부초음파(담낭) 예약일 처리', note: '검사 당일이 아닌 예약 일정 · 날짜 이동·변경 확인' },
   { id: 'd10', cat: 'docs', text: '1/6(수) 겹침 일정 — 상가 임대 문의 손님(010-7741-5671) 추가정보 안내', note: '출국 전에 안내를 마치거나 시간을 조정' },
-  { id: 'd11', cat: 'docs', text: '청주공항 주차 · 교통편 확인', note: '06:35 출발 → 04:40~05:00 공항 도착 목표 · 주차장 위치·사전예약' },
+  { id: 'd11', cat: 'docs', text: '청주공항 택시 최종 확정 확인 (대전개인TAXI 5821 · 1/6 03:00 도안동 1284)', note: '카톡 채널 대전개인TAXI 5821 · 010-3411-1723 남김 · 기사님 답장 확인(안 읽음 1) · 예상 6~7만 원', badge: '확인 대기' },
   { id: 'd12', cat: 'docs', text: '전자항공권(이티켓) · 예약 확인서 캡처 저장', note: '예약번호·탑승객 영문명 확인, 홈 탑승권에 예약번호 입력' },
   { id: 'd13', cat: 'docs', text: '병원에서 감기 · 두드러기약 처방받기 (출국 전 1/5까지)', note: '출국 전 병원·약국에 일본 여행용임을 말씀하시고 종합감기약·항히스타민제를 처방받아 두세요', badge: '출국 전' },
   /* 짐 싸기 */
@@ -843,11 +917,13 @@ var CHECK_ITEMS = [
 ];
 
 var DEFAULT_SCHED = [
+  { id: 's1t', day: 'd1', time: '03:00', title: '청주공항 택시 출발 — 대전개인TAXI 5821', place: '도안동 1284번지 → 청주공항', cat: 'move', memo: '예상 6~7만 원 · 010-3411-1723 · 기사님 최종 확인 답장 체크' },
   { id: 's1a', day: 'd1', time: '04:30', title: '청주공항 도착 · 체크인 수속', place: '청주국제공항 (CJJ)', cat: 'move', memo: '06:35 출발 · 04:40~05:00 도착 목표' },
   { id: 's1b', day: 'd1', time: '06:35', title: '청주 출발 — 에어로케이 RF332', place: '청주국제공항', cat: 'move', memo: '07:45 후쿠오카 도착 · 무료 위탁수하물 20kg' },
   { id: 's1c', day: 'd1', time: '07:45', title: '후쿠오카공항 도착 · 입국 수속', place: '후쿠오카공항 (FUK)', cat: 'move', memo: 'Visit Japan Web QR 준비' },
   { id: 's1d', day: 'd1', time: '08:30', title: '공항 → 하카타역 이동', place: '후쿠오카 지하철', cat: 'move', memo: '지하철 약 5분' },
-  { id: 's1e', day: 'd1', time: '09:00', title: '숙소에 짐 보관', place: '하카타 · 기온', cat: 'stay', memo: '체크인 전에 짐 맡기기' },
+  { id: 's1e', day: 'd1', time: '09:00', title: '숙소에 짐 보관', place: '리치몬드 호텔 하카타 에키마에', cat: 'stay', memo: '하카타역 치쿠시구치 도보 4분 · 체크인 14:00 전에 짐 맡기기' },
+  { id: 's1f', day: 'd1', time: '14:00', title: '숙소 체크인 — 리치몬드 호텔 하카타 에키마에', place: '리치몬드 호텔 하카타 에키마에', cat: 'stay', memo: '체크인 14:00 · 예약자 남미애 · 마이리얼트립 ACM-20270101-00000816 · 공급사 1817300610 (Agoda)' },
   { id: 's2a', day: 'd2', time: '09:00', title: '조식 후 출발', place: '', cat: 'food', memo: '' },
   { id: 's2b', day: 'd2', time: '10:00', title: '유후인·벳푸 / 하우스텐보스 / 시내 — 오늘 일정 정하기', place: '', cat: 'sight', memo: '버스·열차 시간 확인 후 일정 추가' },
   { id: 's2c', day: 'd2', time: '20:00', title: '저녁 식사 · 온천', place: '', cat: 'food', memo: '' },
@@ -855,7 +931,7 @@ var DEFAULT_SCHED = [
   { id: 's3b', day: 'd3', time: '10:00', title: '시내 관광 · 쇼핑 (캐널시티 · 텐진 · 돈키호테)', place: '', cat: 'shop', memo: '' },
   { id: 's3c', day: 'd3', time: '20:00', title: '짐 정리 · 귀국 준비', place: '', cat: 'stay', memo: '보조배터리·액체류 분리' },
   { id: 's4a', day: 'd4', time: '05:45', title: '기상 · 체크아웃 준비', place: '', cat: 'move', memo: '조식 미포함이면 간단히 먹고 출발' },
-  { id: 's4b', day: 'd4', time: '06:15', title: '숙소 출발', place: '', cat: 'move', memo: '하카타역 → 지하철' },
+  { id: 's4b', day: 'd4', time: '06:15', title: '숙소 출발', place: '리치몬드 호텔 하카타 에키마에', cat: 'move', memo: '하카타역 치쿠시구치 도보 4분 → 지하철 약 5분' },
   { id: 's4c', day: 'd4', time: '06:35', title: '후쿠오카공항 도착 · 수속', place: '후쿠오카공항 (FUK)', cat: 'move', memo: 'RF331 카운터 체크인 · 20kg 위탁' },
   { id: 's4d', day: 'd4', time: '08:30', title: '후쿠오카 출발 — 에어로케이 RF331', place: '후쿠오카공항', cat: 'move', memo: '10:15 청주 도착' },
   { id: 's4e', day: 'd4', time: '10:15', title: '청주 도착', place: '청주국제공항 (CJJ)', cat: 'move', memo: '' }
@@ -878,7 +954,7 @@ var SCHED_CATS = {
 };
 
 var HOTELS = [
-  { id: 'h1', name: '리치몬드 호텔 하카타에키마에', area: '치쿠시구치 4분', bath: '대욕장 없음', price: '평일 참고 14~19만 원대', notes: ['리파 샤워헤드', '요도바시 옆'] },
+  { id: 'h1', name: '리치몬드 호텔 하카타 에키마에', area: '치쿠시구치 4분', bath: '대욕장 없음', price: '평일 참고 14~19만 원대', booking: '확정 · 바우처 완료', notes: ['트윈 금연 · 3박 505,320원', '리파 샤워헤드', '요도바시 옆'] },
   { id: 'h2', name: '호텔 포르자 하카타에키 치쿠시구치 I', area: '치쿠시구치 1분', bath: '대욕장 없음', price: '참고 13~16만 원대~', notes: ['24시간 무료 커피'] },
   { id: 'h3', name: '도미 인 하카타 기온', area: '기온역 1분 · 하카타역 10분', bath: '천연온천', price: '1월 평일 참고 18~19만 원대~', notes: ['2026년 4월 리뉴얼', '무료 야식 라멘'] },
   { id: 'h4', name: '호텔 토리피토 하카타 기온', area: '기온역 5분', bath: '대욕장 무료', price: '1월 평일 참고 11~12만 원대~', notes: [] },
@@ -908,7 +984,13 @@ var ROAM_PANEL_HTML =
   '</div>';
 
 /* ───────── 체크리스트 ───────── */
-function getChk(id){ return LS.get('chk_' + id) === '1'; }
+/* 실제로 끝난 항목은 기본 체크 — 사용자가 풀거나 다시 체크하면 저장값(chk_<id> 0/1)을 그대로 따름 */
+var CHECK_DEFAULT_ON = { d6: 1 };
+function getChk(id){
+  var v = LS.get('chk_' + id);
+  if (v !== null) return v === '1';
+  return !!CHECK_DEFAULT_ON[id];
+}
 function setChk(id, v){ LS.set('chk_' + id, v ? '1' : '0'); }
 
 function chkIds(){ return LS.json('chk_custom_ids', []); }
@@ -958,11 +1040,19 @@ function renderCheck(){
   updateProgress();
 }
 
+function defVal(el){
+  var k = el.dataset.k;
+  if (el.dataset.def !== undefined) return el.dataset.def;
+  if (hotelIsDefault() && HOTEL_DEF[k] !== undefined) return HOTEL_DEF[k];
+  return null;
+}
 function hydrate(root){
   $$('[data-k]', root || document).forEach(function(el){
     var v = LS.get(el.dataset.k);
-    if (v !== null) el.value = v;
-    else if (el.dataset.def !== undefined) el.value = el.dataset.def;
+    if (v !== null) { el.value = v; return; }
+    var d = defVal(el);
+    if (d !== null) el.value = d;
+    else if (el.tagName !== 'SELECT') el.value = '';
   });
 }
 
@@ -1035,7 +1125,16 @@ function schedIds(){
   var arr = LS.json('sched_ids', []);
   return Array.isArray(arr) ? arr : schedDefaultIds();
 }
-function saveSchedIds(ids){ LS.set('sched_ids', JSON.stringify(ids)); }
+/* v3에서 새로 추가한 기본 일정(택시·체크인) — 이미 일정 목록을 저장해 둔 경우에도 한 번만 끼워 넣음 */
+var NEW_SCHED_IDS = ['s1t', 's1f'];
+function saveSchedIds(ids){ LS.set('sched_ids', JSON.stringify(ids)); LS.set('sched_mig_v3', '1'); }
+function migrateNewSched(){
+  if (LS.get('sched_ids') === null) return;      // 저장한 적 없으면 기본 일정(DEFAULT_SCHED)에 이미 포함
+  if (LS.get('sched_mig_v3') === '1') return;    // 이미 한 번 맞췄거나, 사용자가 지운 뒤
+  var ids = schedIds();
+  NEW_SCHED_IDS.forEach(function(id){ if (ids.indexOf(id) < 0) ids.push(id); });
+  saveSchedIds(ids);
+}
 function schedDef(id){ for (var i = 0; i < DEFAULT_SCHED.length; i++) if (DEFAULT_SCHED[i].id === id) return DEFAULT_SCHED[i]; return null; }
 function schedItem(id){
   var ov = LS.json('sched_' + id, null);
@@ -1166,29 +1265,57 @@ function fmtDate(s){
   var dow = '일월화수목금토'.charAt(d.getUTCDay());
   return (+m[2]) + '/' + (+m[3]) + '(' + dow + ')';
 }
-function hotelPayLabel(){ return LS.get('hotel_paid') === '1' ? '결제완료' : '미결제'; }
-
+function hotelPaidState(){ var v = LS.get('hotel_paid'); return v === '1' ? 'paid' : (v === '0' ? 'unpaid' : 'unknown'); }
+function hotelPayLabel(){ var s = hotelPaidState(); return s === 'paid' ? '결제완료' : (s === 'unpaid' ? '미결제' : '결제 상태 미입력'); }
+function hotelStatus(){ return HV('hotel_status') === 'confirmed' ? 'confirmed' : 'pending'; }
+function hotelPending(){ return hotelStatus() !== 'confirmed'; }
+function nightsOf(ci, co){
+  var a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ci || ''), b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(co || '');
+  if (!a || !b) return 0;
+  var n = Math.round((Date.UTC(+b[1], +b[2] - 1, +b[3]) - Date.UTC(+a[1], +a[2] - 1, +a[3])) / 86400000);
+  return n > 0 ? n : 0;
+}
+/* 숙소 탭 요약 카드·후보 카드 */
 function renderStay(){
   var sum = $('#staySummary'), grid = $('#hotelGrid');
   if (!sum || !grid) return;
-  var confirmed = LS.get('hotel_confirmed') === '1';
-  var name = (LS.get('hotel_name') || '').trim();
+  var confirmed = HV('hotel_confirmed') === '1';
+  var name = (HV('hotel_name') || '').trim();
   var candId = LS.get('hotel_candidate') || '';
+  if (!candId && confirmed && name === HOTEL_DEF.hotel_name) candId = 'h1';
   var cand = null;
   for (var i = 0; i < HOTELS.length; i++) if (HOTELS[i].id === candId) cand = HOTELS[i];
-  var ci = fmtDate(LS.get('hotel_checkin')), co = fmtDate(LS.get('hotel_checkout'));
+  var pending = hotelPending();
+  var ci = fmtDate(HV('hotel_checkin')), co = fmtDate(HV('hotel_checkout'));
+  var nights = nightsOf(HV('hotel_checkin'), HV('hotel_checkout'));
   if (confirmed){
     var lines = [];
-    if (ci || co) lines.push('<span class="chip">' + esc((ci || '?') + (co ? ' → ' + co : '')) + '</span>');
-    if (LS.get('hotel_booking')) lines.push('<span class="chip">예약번호 ' + esc(LS.get('hotel_booking')) + '</span>');
-    if (LS.get('hotel_amount')) lines.push('<span class="chip">' + esc(LS.get('hotel_amount')) + '원</span>');
-    lines.push('<span class="chip ' + (LS.get('hotel_paid') === '1' ? 'ok' : 'coral') + '">' + hotelPayLabel() + '</span>');
+    if (!pending && HV('hotel_voucher')) lines.push('<span class="chip ok">' + esc(HV('hotel_voucher')) + '</span>');
+    if (ci || co) lines.push('<span class="chip">' + esc((ci ? ci + ' 14:00' : '?') + (co ? ' → ' + co + ' 11:00' : '')) + '</span>');
+    if (HV('hotel_room')) lines.push('<span class="chip">' + esc(HV('hotel_room')) + '</span>');
+    if (HV('hotel_amount')) {
+      var amt = numVal(HV('hotel_amount'));
+      var amtTxt = /원$/.test(HV('hotel_amount')) ? HV('hotel_amount') : HV('hotel_amount') + '원';
+      lines.push('<span class="chip">' + esc(amtTxt + (amt > 0 && nights > 0 ? ' · 1박 평균 ' + fmtNum(Math.round(amt / nights)) + '원' : '')) + '</span>');
+    }
+    if (HV('hotel_platform')) lines.push('<span class="chip">' + esc(HV('hotel_platform')) + '</span>');
+    if (HV('hotel_phone')) lines.push('<span class="chip">' + esc(HV('hotel_phone')) + '</span>');
+    var ps = hotelPaidState();
+    lines.push('<span class="chip ' + (ps === 'paid' ? 'ok' : (ps === 'unpaid' ? 'coral' : '')) + '">' + hotelPayLabel() + '</span>');
+    var vrows = [];
+    if (HV('hotel_booking')) vrows.push(['마이리얼트립 예약번호', HV('hotel_booking'), '']);
+    if (HV('hotel_supplier')) vrows.push(['공급사 예약번호 (프런트 제시)', HV('hotel_supplier'), '']);
+    if (HV('hotel_addr_jp')) vrows.push(['일본어 주소 (택시 제시)', HV('hotel_addr_jp'), '']);
+    if (HV('hotel_cancel')) vrows.push(['취소 규정', HV('hotel_cancel'), 'coral']);
+    if (HV('hotel_cs')) vrows.push(['고객센터', HV('hotel_cs'), '']);
     sum.innerHTML = '<div class="sum-card ok">' +
-      '<div class="sum-top"><span class="pill-ok">숙소 확정</span>' + (cand ? '<span class="sum-src">후보 ' + (HOTELS.indexOf(cand) + 1) + ' · ' + esc(cand.name) + '</span>' : (name ? '' : '<span class="sum-src">직접 입력</span>')) + '</div>' +
+      '<div class="sum-top"><span class="' + (pending ? 'pill-warn' : 'pill-ok') + '">' + (pending ? '확정대기' : '예약 확정 · 바우처') + '</span>' + (cand ? '<span class="sum-src">후보 ' + (HOTELS.indexOf(cand) + 1) + ' · ' + esc(cand.name) + '</span>' : (name ? '' : '<span class="sum-src">직접 입력</span>')) + '</div>' +
       '<div class="sum-name">' + esc(name || '호텔명을 아래에 입력해 주세요') + '</div>' +
-      (LS.get('hotel_addr') ? '<div class="sum-meta">' + esc(LS.get('hotel_addr')) + '</div>' : '') +
+      (HV('hotel_addr') ? '<div class="sum-meta">' + esc(HV('hotel_addr')) + '</div>' : '') +
       '<div class="sum-lines">' + lines.join('') + '</div>' +
-      '<div class="sum-foot"><button type="button" class="linkbtn" data-act="hotel-unpick">확정 취소</button></div>' +
+      (vrows.length ? '<div class="vouch">' + vrows.map(function(r){ return '<div class="vrow"><span>' + esc(r[0]) + '</span><b' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</b></div>'; }).join('') + '</div>' : '') +
+      (HV('hotel_memo') ? '<div class="sum-memo">' + esc(HV('hotel_memo')) + '</div>' : '') +
+      '<div class="sum-foot"><button type="button" class="linkbtn" data-act="hotel-unpick">숙소 선택 해제</button></div>' +
     '</div>';
   } else {
     sum.innerHTML = '<div class="sum-card none">' +
@@ -1199,35 +1326,49 @@ function renderStay(){
   }
   grid.innerHTML = HOTELS.map(function(h, idx){
     var picked = confirmed && candId === h.id;
+    var badge = '';
+    if (h.booking) badge = '<span class="hc-badge' + (picked && pending ? ' warn' : '') + '">' + esc((picked && pending) ? '예약 접수 (확정대기)' : h.booking) + '</span>';
+    else if (picked) badge = '<span class="hc-badge' + (pending ? ' warn' : '') + '">' + (pending ? '선택됨 · 확정대기' : '확정') + '</span>';
     var chips = '<span class="chip">' + esc(h.area) + '</span><span class="chip">' + esc(h.bath) + '</span><span class="chip price">' + esc(h.price) + '</span>';
     var notes = h.notes.length ? '<div class="hc-notes">' + h.notes.map(function(n){ return '<span class="hc-note">' + esc(n) + '</span>'; }).join('') + '</div>' : '';
-    return '<article class="hcard' + (picked ? ' picked' : '') + '">' +
-      '<div class="hc-top"><h3 class="hc-name"><span class="hc-idx">0' + (idx + 1) + '</span>' + esc(h.name) + '</h3>' + (picked ? '<span class="hc-badge">확정</span>' : '') + '</div>' +
+    return '<article class="hcard' + (picked ? ' picked' : '') + (picked && pending ? ' pending' : '') + '">' +
+      '<div class="hc-top"><h3 class="hc-name"><span class="hc-idx">0' + (idx + 1) + '</span>' + esc(h.name) + '</h3>' + badge + '</div>' +
       '<div class="hc-chips">' + chips + '</div>' + notes +
-      '<button type="button" class="btn ' + (picked ? 'ghost' : 'primary') + ' block" data-act="hotel-pick" data-hotel="' + h.id + '">' + (picked ? '이 숙소로 확정됨 ✓' : '이 숙소로 확정') + '</button>' +
+      '<button type="button" class="btn ' + (picked ? 'ghost' : 'primary') + ' block" data-act="hotel-pick" data-hotel="' + h.id + '">' + (picked ? (pending ? '예약 접수 (확정대기) ✓' : '이 숙소로 확정됨 ✓') : '이 숙소로 확정') + '</button>' +
     '</article>';
   }).join('');
   var pb = $('#paidBtn');
-  if (pb){ pb.setAttribute('aria-pressed', LS.get('hotel_paid') === '1' ? 'true' : 'false'); pb.textContent = hotelPayLabel(); }
+  if (pb){ pb.setAttribute('aria-pressed', hotelPaidState() === 'paid' ? 'true' : 'false'); pb.textContent = hotelPayLabel(); }
+  var sb = $('#statusBtn');
+  if (sb){ sb.setAttribute('aria-pressed', pending ? 'false' : 'true'); sb.textContent = pending ? '확정대기' : '확정완료'; }
   renderHomeHotel();
 }
 
 function renderHomeHotel(){
   var box = $('#homeHotel');
   if (!box) return;
-  var confirmed = LS.get('hotel_confirmed') === '1';
-  var name = (LS.get('hotel_name') || '').trim();
+  var confirmed = HV('hotel_confirmed') === '1';
+  var name = (HV('hotel_name') || '').trim();
   if (confirmed){
-    var ci = fmtDate(LS.get('hotel_checkin')), co = fmtDate(LS.get('hotel_checkout'));
+    var pending = hotelPending();
+    var ci = fmtDate(HV('hotel_checkin')), co = fmtDate(HV('hotel_checkout'));
     var meta = [];
-    if (ci || co) meta.push((ci || '?') + (co ? ' ~ ' + co : ''));
-    if (LS.get('hotel_booking')) meta.push('예약번호 ' + LS.get('hotel_booking'));
-    if (LS.get('hotel_amount')) meta.push(LS.get('hotel_amount') + '원 · ' + hotelPayLabel());
+    if (ci || co) meta.push((ci || '?') + ' 14:00 ~ ' + (co || '?') + ' 11:00');
+    var room = HV('hotel_room');
+    var roomShort = room ? room.split(' (')[0] : '';
+    if (roomShort) meta.push(roomShort);
+    var lines = [];
+    if (!pending && HV('hotel_voucher')) lines.push('<span class="chip ok">' + esc(HV('hotel_voucher')) + '</span>');
+    if (HV('hotel_amount')) lines.push('<span class="chip">' + esc((/원$/.test(HV('hotel_amount')) ? HV('hotel_amount') : HV('hotel_amount') + '원')) + '</span>');
+    if (HV('hotel_booking')) lines.push('<span class="chip">예약번호 ' + esc(HV('hotel_booking')) + '</span>');
+    if (!pending && HV('hotel_supplier')) lines.push('<span class="chip">공급사 ' + esc(HV('hotel_supplier')) + '</span>');
     box.innerHTML = '<div class="sum-card ok">' +
-      '<div class="sum-top"><span class="pill-ok">숙소 확정</span></div>' +
+      '<div class="sum-top"><span class="' + (pending ? 'pill-warn' : 'pill-ok') + '">' + (pending ? '확정대기' : '예약 확정 · 바우처') + '</span>' + (HV('hotel_platform') ? '<span class="sum-src">' + esc(HV('hotel_platform')) + '</span>' : '') + '</div>' +
       '<div class="sum-name">' + esc(name || '호텔명을 숙소 탭에서 입력해 주세요') + '</div>' +
       (meta.length ? '<div class="sum-meta">' + esc(meta.join(' · ')) + '</div>' : '') +
-      (LS.get('hotel_addr') ? '<div class="sum-meta">' + esc(LS.get('hotel_addr')) + '</div>' : '') +
+      (lines.length ? '<div class="sum-lines">' + lines.join('') + '</div>' : '') +
+      (pending ? '<div class="sum-memo">예약 접수만 된 상태 — 영업일 기준 24시간 내 확정 알림 예정 · 1/4(월) 오전까지 미확정 시 마이리얼트립 확인</div>' : (HV('hotel_cancel') ? '<div class="sum-memo">취소 규정: ' + esc(HV('hotel_cancel')) + '</div>' : '')) +
+      (HV('hotel_addr') ? '<div class="sum-meta">' + esc(HV('hotel_addr')) + '</div>' : '') +
       '<div class="sum-foot"><button type="button" class="btn sm" data-goto="stay">숙소 정보 보기</button></div>' +
     '</div>';
   } else {
@@ -1244,17 +1385,15 @@ function confirmHotel(id){
   var h = null;
   for (var i = 0; i < HOTELS.length; i++) if (HOTELS[i].id === id) h = HOTELS[i];
   if (!h) return;
+  var defCi = HV('hotel_checkin'), defCo = HV('hotel_checkout');
   LS.set('hotel_confirmed', '1');
   LS.set('hotel_candidate', id);
-  var nameEl = $('[data-k="hotel_name"]');
   var curName = (LS.get('hotel_name') || '').trim();
   var isCand = HOTELS.some(function(x){ return x.name === curName; });
   if (!curName || isCand) LS.set('hotel_name', h.name);
-  if (!LS.get('hotel_checkin')) LS.set('hotel_checkin', '2027-01-06');
-  if (!LS.get('hotel_checkout')) LS.set('hotel_checkout', '2027-01-09');
-  if (nameEl) nameEl.value = LS.get('hotel_name') || '';
-  var ciEl = $('[data-k="hotel_checkin"]'); if (ciEl) ciEl.value = LS.get('hotel_checkin') || '';
-  var coEl = $('[data-k="hotel_checkout"]'); if (coEl) coEl.value = LS.get('hotel_checkout') || '';
+  if (!LS.get('hotel_checkin')) LS.set('hotel_checkin', defCi || '2027-01-06');
+  if (!LS.get('hotel_checkout')) LS.set('hotel_checkout', defCo || '2027-01-09');
+  hydrate($('#pane-stay'));
   renderStay();
 }
 
@@ -1265,7 +1404,12 @@ function unpickHotel(){
 }
 
 function togglePaid(){
-  LS.set('hotel_paid', LS.get('hotel_paid') === '1' ? '0' : '1');
+  LS.set('hotel_paid', hotelPaidState() === 'paid' ? '0' : '1');
+  renderStay();
+}
+
+function toggleHotelStatus(){
+  LS.set('hotel_status', hotelPending() ? 'confirmed' : 'pending');
   renderStay();
 }
 
@@ -1350,6 +1494,52 @@ function defaultExpDay(){
   if (diff <= 3) return 'd' + (diff + 1);
   return 'd4';
 }
+/* 초기 시드 1회 — 확정 숙소 결제액 · 해외여행보험료.
+   항목별 표시(exp_seed_<id>)로 한 번만 들어가고, 사용자가 지우거나 고쳤으면 다시 생기지 않음 */
+var EXP_SEEDS = [
+  { id: 'ehotel1', label: '리치몬드 호텔 하카타 에키마에 (3박 · 숙소)', amount: 505320, cur: 'KRW', pay: 'card', cat: 'stay', day: 'pre' },
+  { id: 'eins1', label: 'AXA 해외여행보험 (2인 · 남미애·이승민)', amount: 14690, cur: 'KRW', pay: 'card', cat: 'med', day: 'pre' }
+];
+function seedDefaultExpenses(){
+  var ids = expIds(), changed = false;
+  EXP_SEEDS.forEach(function(s){
+    var mk = 'exp_seed_' + s.id;
+    if (LS.get(mk) !== null) return;
+    if (!LS.get('exp_' + s.id) && ids.indexOf(s.id) < 0){
+      LS.set('exp_' + s.id, JSON.stringify(s));
+      ids.push(s.id);
+      changed = true;
+    }
+    LS.set(mk, '1');
+  });
+  if (changed) LS.set('exp_ids', JSON.stringify(ids));
+}
+var editingExpId = null;
+function editExp(id){
+  var e = LS.json('exp_' + id, null);
+  if (!e) return;
+  editingExpId = id;
+  $('#expLabel').value = e.label || '';
+  $('#expAmt').value = e.amount != null ? String(e.amount) : '';
+  $('#expCur').value = e.cur === 'JPY' ? 'JPY' : 'KRW';
+  $('#expPay').value = expPayOf(e);
+  $('#expCat').value = expCatOf(e);
+  $('#expDay').value = EXP_DAYS[e.day] ? e.day : defaultExpDay();
+  var btn = $('#expAddBtn'); if (btn) btn.textContent = '수정 저장';
+  var cb = $('#expCancelBtn'); if (cb) cb.hidden = false;
+  var err = $('#expErr'); if (err) err.hidden = true;
+  try { $('#expLabel').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(err2){}
+  setTimeout(function(){ try { $('#expLabel').focus(); } catch(err2){} }, 150);
+}
+function cancelExpEdit(){
+  editingExpId = null;
+  var l = $('#expLabel'), a = $('#expAmt'), err = $('#expErr');
+  if (l) l.value = '';
+  if (a) a.value = '';
+  var btn = $('#expAddBtn'); if (btn) btn.textContent = '지출 추가';
+  var cb = $('#expCancelBtn'); if (cb) cb.hidden = true;
+  if (err) err.hidden = true;
+}
 function addExp(){
   var l = $('#expLabel'), a = $('#expAmt'), c = $('#expCur'), err = $('#expErr');
   var label = l.value.trim();
@@ -1362,18 +1552,21 @@ function addExp(){
   }
   err.hidden = true;
   var payEl = $('#expPay'), catEl = $('#expCat'), dayEl = $('#expDay');
-  var id = 'e' + Date.now().toString(36);
+  var wasEdit = !!editingExpId;
+  var id = editingExpId || ('e' + Date.now().toString(36));
   LS.set('exp_' + id, JSON.stringify({
     id: id, label: label, amount: amt, cur: c.value === 'KRW' ? 'KRW' : 'JPY',
     pay: payEl && payEl.value === 'card' ? 'card' : 'cash',
     cat: catEl && EXP_CATS[catEl.value] ? catEl.value : 'etc',
     day: dayEl && EXP_DAYS[dayEl.value] ? dayEl.value : ''
   }));
-  var ids = expIds(); ids.push(id); LS.set('exp_ids', JSON.stringify(ids));
+  if (!wasEdit){ var ids = expIds(); ids.push(id); LS.set('exp_ids', JSON.stringify(ids)); }
   l.value = ''; a.value = '';
+  if (wasEdit) cancelExpEdit();
   renderMoney();
 }
 function delExp(id){
+  if (editingExpId === id) cancelExpEdit();
   LS.del('exp_' + id);
   LS.set('exp_ids', JSON.stringify(expIds().filter(function(x){ return x !== id; })));
   renderMoney();
@@ -1481,7 +1674,7 @@ function renderExp(){
       return '<div class="exp-row" data-id="' + esc(e.id) + '">' +
         '<div class="exp-name">' + esc(e.label) + '<div class="exp-meta">' + esc(meta.join(' · ')) + '</div></div>' +
         '<div class="exp-amt">' + main + '<small>' + sub + '</small></div>' +
-        '<button type="button" class="row-del" data-act="exp-del">삭제</button>' +
+        '<div class="exp-btns"><button type="button" class="row-del" data-act="exp-edit">수정</button><button type="button" class="row-del" data-act="exp-del">삭제</button></div>' +
       '</div>';
     }).join('');
   }
@@ -1661,7 +1854,7 @@ function setTab(t, noHash){
 var saveTimers = {};
 function saveField(el){
   LS.set(el.dataset.k, el.value);
-  if (el.dataset.k === 'hotel_name' || el.dataset.k === 'hotel_addr' || el.dataset.k === 'hotel_booking' || el.dataset.k === 'hotel_amount' || el.dataset.k === 'hotel_checkin' || el.dataset.k === 'hotel_checkout') { renderStay(); }
+  if (el.dataset.k === 'hotel_name' || el.dataset.k === 'hotel_addr' || el.dataset.k === 'hotel_addr_jp' || el.dataset.k === 'hotel_booking' || el.dataset.k === 'hotel_supplier' || el.dataset.k === 'hotel_amount' || el.dataset.k === 'hotel_checkin' || el.dataset.k === 'hotel_checkout' || el.dataset.k === 'hotel_room' || el.dataset.k === 'hotel_phone' || el.dataset.k === 'hotel_platform' || el.dataset.k === 'hotel_voucher' || el.dataset.k === 'hotel_cancel' || el.dataset.k === 'hotel_cs' || el.dataset.k === 'hotel_memo') { renderStay(); }
   if (el.dataset.k === 'budget_total') renderMoney();
 }
 document.addEventListener('input', function(e){
@@ -1712,7 +1905,10 @@ document.addEventListener('click', function(e){
     case 'hotel-pick': confirmHotel(actEl.dataset.hotel); break;
     case 'hotel-unpick': unpickHotel(); break;
     case 'toggle-paid': togglePaid(); break;
+    case 'toggle-status': toggleHotelStatus(); break;
     case 'exp-add': addExp(); break;
+    case 'exp-edit': if (id) editExp(id); break;
+    case 'exp-edit-cancel': cancelExpEdit(); break;
     case 'exp-del': if (id) delExp(id); break;
     case 'exch-add': addExch(); break;
     case 'exch-del': if (id) delExch(id); break;
@@ -1742,6 +1938,8 @@ document.addEventListener('keydown', function(e){
 
 /* ───────── 시작 ───────── */
 function init(){
+  migrateNewSched();
+  seedDefaultExpenses();
   hydrate(document);
   renderCheck();
   renderOverlap();

@@ -1,5 +1,5 @@
 /* 후쿠오카 1/6~9 여행 서비스워커 */
-const VERSION = 'fukuoka-trip-20270101-125010';
+const VERSION = 'fukuoka-trip-20270101-130233';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
