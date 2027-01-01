@@ -333,6 +333,32 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
 .tips li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
 .tips li b{font-weight:700}
 
+/* ── 경비 요약 · 환전 ── */
+.money-line{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:10px 13px;margin-bottom:12px;min-height:44px;box-shadow:var(--shadow);text-align:left}
+.money-line .ml-vals{font-size:12.5px;font-weight:700;line-height:1.45;min-width:0;word-break:keep-all}
+.money-line .ml-vals b{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em}
+.money-line .ml-vals b.over{color:var(--coral-ink)}
+.money-line .ml-go{flex:none;font-size:11.5px;font-weight:700;color:var(--coral-ink);white-space:nowrap}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--paper-2);border:1px solid var(--line-2);border-radius:13px;padding:9px 11px 8px;min-width:0}
+.stat span{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.35}
+.stat b{display:block;font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:20px;font-weight:700;letter-spacing:.02em;line-height:1.25;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b.over{color:var(--coral-ink)}
+.stat-sub{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:8px}
+.exp-form{margin-top:10px}
+.exp-meta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+.exp-cats{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-2)}
+.exp-cats-title{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.cbar-row{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:7px;padding:3px 0;font-size:12px;font-weight:600}
+.cbar-l{color:var(--ink);white-space:nowrap}
+.cbar-track{height:8px;border-radius:999px;background:var(--line-2);overflow:hidden;min-width:0}
+.cbar-track i{display:block;height:100%;border-radius:999px}
+.cbar-v{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.exch-form{margin-top:10px}
+.exch-sum-box{margin-bottom:2px}
+
 /* ── 하단 탭바 ── */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;
   background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sat);box-shadow:0 -8px 24px -20px rgba(20,28,80,.5)}
@@ -389,6 +415,8 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
       <div class="bar light"><i id="homeProgBar" style="width:0%"></i></div>
     </div>
   </div>
+
+  <button type="button" class="money-line" id="homeMoney" data-goto="note" aria-label="경비·메모 탭 열기"></button>
 
   <div class="cols">
     <div class="col">
@@ -603,9 +631,49 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
   </div>
 </section>
 
-<!-- ══════════ 메모 · 정보 ══════════ -->
+<!-- ══════════ 경비 · 메모 · 정보 ══════════ -->
 <section class="pane" id="pane-note" data-pane="note" hidden>
-  <h2 class="sec" style="margin-top:2px">환율 계산기</h2>
+  <h2 class="sec" style="margin-top:2px">경비 요약 <span class="cnt">예산 · 지출 · 현금</span></h2>
+  <section class="card">
+    <div class="stat-grid" id="expSummary"></div>
+    <label class="field" style="margin-top:10px"><span>예산 (원)</span>
+      <input type="text" inputmode="numeric" data-k="budget_total" id="budgetInput" maxlength="14" placeholder="예: 1500000">
+    </label>
+  </section>
+
+  <h2 class="sec">지출 기록 <span class="cnt">카테고리별 합계</span></h2>
+  <section class="card">
+    <div class="form-grid exp-form">
+      <label class="field span2"><span>항목명 *</span><input type="text" id="expLabel" maxlength="40" placeholder="예: 라멘, 지하철, 약국"></label>
+      <label class="field"><span>금액 *</span><input type="text" inputmode="decimal" id="expAmt" maxlength="10" placeholder="금액"></label>
+      <label class="field"><span>통화</span><select id="expCur" aria-label="통화"><option value="JPY">엔 ¥</option><option value="KRW">원 ₩</option></select></label>
+      <label class="field"><span>결제수단</span><select id="expPay" aria-label="결제수단"><option value="cash">현금</option><option value="card">카드·트래블</option></select></label>
+      <label class="field"><span>카테고리</span><select id="expCat" aria-label="카테고리"><option value="food">식사</option><option value="move">교통</option><option value="shop">쇼핑</option><option value="stay">숙소</option><option value="flight">항공</option><option value="sight">관광</option><option value="med">약·준비</option><option value="etc">기타</option></select></label>
+      <label class="field span2"><span>날짜</span><select id="expDay" aria-label="날짜"><option value="pre">출국 전 (준비)</option><option value="d1">Day 1 · 1/6(수)</option><option value="d2">Day 2 · 1/7(목)</option><option value="d3">Day 3 · 1/8(금)</option><option value="d4">Day 4 · 1/9(토)</option></select></label>
+      <button class="btn primary block span2" type="button" data-act="exp-add">지출 추가</button>
+    </div>
+    <p class="exp-err" id="expErr" hidden></p>
+    <div class="exp-cats" id="expCats" hidden></div>
+    <div class="exp-list" id="expList"></div>
+  </section>
+
+  <h2 class="sec">환전 기록 <span class="cnt">현금 ¥</span></h2>
+  <section class="card">
+    <div class="stat-grid exch-sum-box" id="exchSummary"></div>
+    <div class="form-grid exch-form">
+      <label class="field"><span>날짜</span><input type="date" id="exchDate"></label>
+      <label class="field"><span>환율 (원/100엔)</span><input type="text" inputmode="decimal" id="exchRate" class="num" maxlength="8" placeholder="예: 900"></label>
+      <label class="field"><span>환전한 엔화 ¥ *</span><input type="text" inputmode="decimal" id="exchJpy" class="num" maxlength="12" placeholder="예: 50000"></label>
+      <label class="field"><span>지불한 원화 ₩</span><input type="text" inputmode="decimal" id="exchKrw" class="num" maxlength="12" placeholder="예: 450000"></label>
+      <label class="field span2"><span>메모</span><input type="text" id="exchMemo" maxlength="50" placeholder="예: 은행 창구, 트래블월렛 ATM"></label>
+      <button class="btn primary block span2" type="button" data-act="exch-add">환전 기록 추가</button>
+    </div>
+    <p class="exp-err" id="exchErr" hidden></p>
+    <div class="exp-list" id="exchList"></div>
+    <p class="fine">엔화와 원화(또는 환율) 중 아무거나 넣으면 나머지가 자동으로 채워져요. 지출 기록에서 결제수단을 ‘현금’으로 고른 엔화 지출이 남은 현금에서 빠져요.</p>
+  </section>
+
+  <h2 class="sec">환율 계산기</h2>
   <section class="card">
     <div class="rate-row">
       <label class="field rate-field"><span>참고 환율 (원 / 100엔) — 직접 수정</span>
@@ -620,22 +688,6 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
     </div>
     <div class="calc-out" id="calcOut"></div>
     <p class="fine">환율은 참고값이에요. 실제 카드 결제 환율·수수료는 다를 수 있어요.</p>
-  </section>
-
-  <h2 class="sec">여행 경비 메모</h2>
-  <section class="card">
-    <label class="field"><span>예산 (원)</span>
-      <input type="text" inputmode="numeric" data-k="budget_total" id="budgetInput" maxlength="14" placeholder="예: 1500000">
-    </label>
-    <div class="exp-add">
-      <input type="text" id="expLabel" maxlength="40" placeholder="지출 내용 (예: 라멘)" aria-label="지출 내용">
-      <input type="text" inputmode="decimal" id="expAmt" maxlength="10" placeholder="금액" aria-label="금액">
-      <select id="expCur" aria-label="통화"><option value="JPY">엔 ¥</option><option value="KRW">원 ₩</option></select>
-      <button class="btn primary sm" type="button" data-act="exp-add">추가</button>
-    </div>
-    <p class="exp-err" id="expErr" hidden></p>
-    <div class="exp-list" id="expList"></div>
-    <div class="exp-sum" id="expSummary"></div>
   </section>
 
   <h2 class="sec">자유 여행 메모</h2>
@@ -711,7 +763,7 @@ textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-
   <button type="button" role="tab" data-tab="stay" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 15h18v3M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="7" cy="11.5" r="1.5"/></svg>숙소</button>
   <button type="button" role="tab" data-tab="note" aria-selected="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>메모</button>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>경비·메모</button>
 </nav>
 
 <script>
@@ -733,8 +785,8 @@ function hexA(hex, a){ var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >
 /* ───────── 기본 데이터 ───────── */
 var CHECK_CATS = [
   { id: 'roam', name: '통신 · 로밍', sub: '로밍 · eSIM · 와이파이 · 앱 준비' },
-  { id: 'docs', name: '입국 · 예약 · 서류', sub: '여권 · Visit Japan Web · 결제 · 겹침 일정' },
-  { id: 'pack', name: '짐 싸기', sub: '1월 겨울 후쿠오카' },
+  { id: 'docs', name: '입국 · 예약 · 서류', sub: '여권 · Visit Japan Web · 결제 · 병원 처방 · 겹침 일정' },
+  { id: 'pack', name: '짐 싸기', sub: '1월 겨울 후쿠오카 · 비상약' },
   { id: 'back', name: '귀국 전 체크', sub: '1/9(토) 08:30 출발' }
 ];
 
@@ -764,6 +816,7 @@ var CHECK_ITEMS = [
   { id: 'd10', cat: 'docs', text: '1/6(수) 겹침 일정 — 상가 임대 문의 손님(010-7741-5671) 추가정보 안내', note: '출국 전에 안내를 마치거나 시간을 조정' },
   { id: 'd11', cat: 'docs', text: '청주공항 주차 · 교통편 확인', note: '06:35 출발 → 04:40~05:00 공항 도착 목표 · 주차장 위치·사전예약' },
   { id: 'd12', cat: 'docs', text: '전자항공권(이티켓) · 예약 확인서 캡처 저장', note: '예약번호·탑승객 영문명 확인, 홈 탑승권에 예약번호 입력' },
+  { id: 'd13', cat: 'docs', text: '병원에서 감기 · 두드러기약 처방받기 (출국 전 1/5까지)', note: '출국 전 병원·약국에 일본 여행용임을 말씀하시고 종합감기약·항히스타민제를 처방받아 두세요', badge: '출국 전' },
   /* 짐 싸기 */
   { id: 'p1', cat: 'pack', text: '돼지코 — 일본 110V A타입 어댑터 + 멀티탭', note: '' },
   { id: 'p2', cat: 'pack', text: '보조배터리', note: '기내 반입만! 위탁수하물 금지', badge: '기내 반입만' },
@@ -771,7 +824,10 @@ var CHECK_ITEMS = [
   { id: 'p4', cat: 'pack', text: '겨울 겉옷 · 히트텍 · 목도리 · 장갑', note: '1월 후쿠오카 참고 최저 2~4℃ · 최고 9~11℃' },
   { id: 'p5', cat: 'pack', text: '편한 운동화', note: '' },
   { id: 'p6', cat: 'pack', text: '접이식 우산', note: '겨울 비에 대비' },
-  { id: 'p7', cat: 'pack', text: '상비약 (감기 · 소화제 · 두통약 · 밴드 · 개인 처방약)', note: '' },
+  { id: 'p7', cat: 'pack', text: '소화제 · 지사제 · 멀미약 · 밴드 · 연고', note: '기존 상비약 중 소화·멀미·응급용' },
+  { id: 'p12', cat: 'pack', text: '감기약 처방 · 구매 챙기기 (종합감기약 · 해열진통제 · 코·목 약)', note: '출국 전 병원·약국에 일본 여행용임을 말씀하시고 처방받아 두세요' },
+  { id: 'p13', cat: 'pack', text: '두드러기 · 알레르기약 처방 챙기기 (항히스타민제)', note: '병원 처방 권장 · 알레르기·두드러기 증상에 대비' },
+  { id: 'p14', cat: 'pack', text: '처방약 복용량 · 약봉투 챙기기 (영문 성분 확인)', note: '일본 입국 시 감기약 등에 들어있는 일부 성분(예: 슈도에페드린·코데인 등)은 반입 제한·주의 대상일 수 있으니, 출국 전 병원·약국에 일본 여행용임을 말씀하시고 처방받으시는 게 안전해요!' },
   { id: 'p8', cat: 'pack', text: '세면도구 · 스킨케어 · 립밤 · 핸드크림 · 핫팩', note: '' },
   { id: 'p9', cat: 'pack', text: '캐리어 저울 / 쇼핑용 접이식 장바구니', note: '' },
   { id: 'p10', cat: 'pack', text: '액체류 100ml 이하 · 투명 지퍼백', note: '기내 반입 규정' },
@@ -1244,6 +1300,7 @@ function bindCalc(){
   rateEl.addEventListener('input', function(){
     LS.set('rate_jpy', rateEl.value);
     updateRateHint();
+    renderMoney();
     if (jpyEl.value.trim() !== '') krwEl.value = isFinite(parseFloat(jpyEl.value)) ? String(Math.round(parseFloat(jpyEl.value) * jpyRate() / 100)) : '';
     else if (krwEl.value.trim() !== '' && jpyRate() > 0) jpyEl.value = String(Math.round(parseFloat(krwEl.value) * 100 / jpyRate()));
   });
@@ -1260,34 +1317,151 @@ function bindCalc(){
   updateRateHint();
 }
 
+var EXP_CATS = {
+  food:   { label: '식사',   color: '#E2543B' },
+  move:   { label: '교통',   color: '#3E5FD8' },
+  shop:   { label: '쇼핑',   color: '#C08A1E' },
+  stay:   { label: '숙소',   color: '#7A4FBF' },
+  flight: { label: '항공',   color: '#2E8B57' },
+  sight:  { label: '관광',   color: '#1F8A8A' },
+  med:    { label: '약·준비', color: '#B0843A' },
+  etc:    { label: '기타',   color: '#7A8296' }
+};
+var EXP_DAYS = {
+  pre: '출국 전', d1: 'Day 1 · 1/6(수)', d2: 'Day 2 · 1/7(목)', d3: 'Day 3 · 1/8(금)', d4: 'Day 4 · 1/9(토)'
+};
+function numVal(v){ var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : NaN; }
+function todayISO(){
+  var k = new Date(Date.now() + KST_MS);
+  return k.getUTCFullYear() + '-' + ('0' + (k.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + k.getUTCDate()).slice(-2);
+}
 function expIds(){ return LS.json('exp_ids', []); }
 function expList(){
   return expIds().map(function(id){ return LS.json('exp_' + id, null); }).filter(Boolean);
 }
+/* 기존 저장값(결제수단·카테고리·날짜 없음)도 안전하게 기본값 처리 */
+function expPayOf(e){ return e.pay === 'card' ? 'card' : (e.pay === 'cash' ? 'cash' : (e.cur === 'JPY' ? 'cash' : 'card')); }
+function expCatOf(e){ return EXP_CATS[e.cat] ? e.cat : 'etc'; }
+function defaultExpDay(){
+  var k = new Date(Date.now() + KST_MS);
+  var today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  var diff = Math.round((today - Date.UTC(2027, 0, 6)) / 86400000);
+  if (diff < 0) return 'pre';
+  if (diff <= 3) return 'd' + (diff + 1);
+  return 'd4';
+}
 function addExp(){
   var l = $('#expLabel'), a = $('#expAmt'), c = $('#expCur'), err = $('#expErr');
   var label = l.value.trim();
-  var amt = parseFloat((a.value || '').replace(/[^0-9.]/g, ''));
-  if (!label || !isFinite(amt) || amt <= 0){
+  var amt = numVal(a.value);
+  if (!label || !(amt > 0)){
     err.textContent = '내용과 금액을 입력해 주세요.';
     err.hidden = false;
     if (!label) l.focus(); else a.focus();
     return;
   }
   err.hidden = true;
+  var payEl = $('#expPay'), catEl = $('#expCat'), dayEl = $('#expDay');
   var id = 'e' + Date.now().toString(36);
-  LS.set('exp_' + id, JSON.stringify({ id: id, label: label, amount: amt, cur: c.value === 'KRW' ? 'KRW' : 'JPY' }));
+  LS.set('exp_' + id, JSON.stringify({
+    id: id, label: label, amount: amt, cur: c.value === 'KRW' ? 'KRW' : 'JPY',
+    pay: payEl && payEl.value === 'card' ? 'card' : 'cash',
+    cat: catEl && EXP_CATS[catEl.value] ? catEl.value : 'etc',
+    day: dayEl && EXP_DAYS[dayEl.value] ? dayEl.value : ''
+  }));
   var ids = expIds(); ids.push(id); LS.set('exp_ids', JSON.stringify(ids));
   l.value = ''; a.value = '';
-  renderExp();
+  renderMoney();
 }
 function delExp(id){
   LS.del('exp_' + id);
   LS.set('exp_ids', JSON.stringify(expIds().filter(function(x){ return x !== id; })));
-  renderExp();
+  renderMoney();
 }
+
+/* ── 환전 기록 (현금 JPY) */
+function exchIds(){ return LS.json('exch_ids', []); }
+function exchList(){
+  return exchIds().map(function(id){ return LS.json('exch_' + id, null); }).filter(Boolean);
+}
+function addExch(){
+  var dEl = $('#exchDate'), jEl = $('#exchJpy'), kEl = $('#exchKrw'), rEl = $('#exchRate'), mEl = $('#exchMemo'), err = $('#exchErr');
+  var jpy = numVal(jEl.value), krw = numVal(kEl.value), rate = numVal(rEl.value);
+  if (!(jpy > 0) && krw > 0 && rate > 0){ jpy = Math.round(krw * 100 / rate); jEl.value = String(jpy); }
+  if (!(krw > 0) && jpy > 0 && rate > 0){ krw = Math.round(jpy * rate / 100); kEl.value = String(krw); }
+  if (!(jpy > 0) || !(krw > 0)){
+    err.textContent = '환전한 엔화와 지불한 원화(또는 환율)를 입력해 주세요.';
+    err.hidden = false;
+    if (!(jpy > 0)) jEl.focus(); else kEl.focus();
+    return;
+  }
+  err.hidden = true;
+  var id = 'x' + Date.now().toString(36);
+  LS.set('exch_' + id, JSON.stringify({
+    id: id, date: dEl && dEl.value ? dEl.value : '', jpy: Math.round(jpy), krw: Math.round(krw),
+    memo: mEl ? mEl.value.trim() : ''
+  }));
+  var ids = exchIds(); ids.push(id); LS.set('exch_ids', JSON.stringify(ids));
+  jEl.value = ''; kEl.value = ''; if (mEl) mEl.value = '';
+  renderMoney();
+}
+function delExch(id){
+  LS.del('exch_' + id);
+  LS.set('exch_ids', JSON.stringify(exchIds().filter(function(x){ return x !== id; })));
+  renderMoney();
+}
+function bindExch(){
+  var j = $('#exchJpy'), k = $('#exchKrw'), r = $('#exchRate');
+  if (!j || !k || !r) return;
+  j.addEventListener('input', function(){
+    var jv = numVal(j.value), kv = numVal(k.value), rv = numVal(r.value);
+    if (!(jv > 0)) return;
+    if (kv > 0) r.value = String(Math.round(kv / jv * 1000) / 10);
+    else if (rv > 0) k.value = String(Math.round(jv * rv / 100));
+  });
+  k.addEventListener('input', function(){
+    var jv = numVal(j.value), kv = numVal(k.value), rv = numVal(r.value);
+    if (!(kv > 0)) return;
+    if (jv > 0) r.value = String(Math.round(kv / jv * 1000) / 10);
+    else if (rv > 0) j.value = String(Math.round(kv * 100 / rv));
+  });
+  r.addEventListener('input', function(){
+    var jv = numVal(j.value), kv = numVal(k.value), rv = numVal(r.value);
+    if (!(rv > 0)) return;
+    if (jv > 0) k.value = String(Math.round(jv * rv / 100));
+    else if (kv > 0) j.value = String(Math.round(kv * 100 / rv));
+  });
+}
+
+function moneyTotals(){
+  var rate = jpyRate();
+  var list = expList();
+  var totalKrw = 0, cashJpy = 0;
+  list.forEach(function(e){
+    var a = Number(e.amount) || 0;
+    if (e.cur === 'JPY'){
+      totalKrw += a * rate / 100;
+      if (expPayOf(e) === 'cash') cashJpy += a;
+    } else {
+      totalKrw += a;
+    }
+  });
+  var exch = exchList();
+  var exJpy = 0, exKrw = 0;
+  exch.forEach(function(x){ exJpy += Number(x.jpy) || 0; exKrw += Number(x.krw) || 0; });
+  var budget = numVal(LS.get('budget_total'));
+  var hasBudget = budget > 0;
+  return {
+    rate: rate, totalKrw: totalKrw, cashJpy: cashJpy,
+    exJpy: exJpy, exKrw: exKrw, avgRate: exJpy > 0 ? exKrw / exJpy * 100 : 0,
+    cashLeft: exJpy - cashJpy,
+    budget: hasBudget ? budget : 0, hasBudget: hasBudget, rest: hasBudget ? budget - totalKrw : 0
+  };
+}
+function yenTxt(v){ return v < 0 ? '-¥' + fmtNum(-v) : '¥' + fmtNum(v); }
+
 function renderExp(){
-  var box = $('#expList'), sum = $('#expSummary');
+  var box = $('#expList'), sum = $('#expSummary'), catsBox = $('#expCats');
   if (!box || !sum) return;
   var rate = jpyRate();
   var list = expList();
@@ -1295,23 +1469,87 @@ function renderExp(){
     box.innerHTML = '<p class="fine" style="margin-top:10px">아직 기록한 지출이 없어요. 엔화로 쓴 금액을 넣으면 현재 환율로 원화 환산해 드려요.</p>';
   } else {
     box.innerHTML = list.slice().reverse().map(function(e){
-      var krw = e.cur === 'JPY' ? e.amount * rate / 100 : e.amount;
-      var main = e.cur === 'JPY' ? '¥' + fmtNum(e.amount) : fmtNum(e.amount) + '원';
-      var sub = e.cur === 'JPY' ? fmtNum(krw) + '원' : '¥' + fmtNum(e.amount * 100 / rate);
+      var isJ = e.cur === 'JPY';
+      var a = Number(e.amount) || 0;
+      var krw = isJ ? a * rate / 100 : a;
+      var main = isJ ? '¥' + fmtNum(a) : fmtNum(a) + '원';
+      var sub = isJ ? fmtNum(krw) + '원' : '¥' + fmtNum(a * 100 / rate);
+      var meta = [];
+      if (e.day && EXP_DAYS[e.day]) meta.push(EXP_DAYS[e.day]);
+      meta.push(EXP_CATS[expCatOf(e)].label);
+      meta.push(expPayOf(e) === 'cash' ? '현금' : '카드·트래블');
       return '<div class="exp-row" data-id="' + esc(e.id) + '">' +
-        '<div class="exp-name">' + esc(e.label) + '</div>' +
+        '<div class="exp-name">' + esc(e.label) + '<div class="exp-meta">' + esc(meta.join(' · ')) + '</div></div>' +
         '<div class="exp-amt">' + main + '<small>' + sub + '</small></div>' +
         '<button type="button" class="row-del" data-act="exp-del">삭제</button>' +
       '</div>';
     }).join('');
   }
-  var total = list.reduce(function(s, e){ return s + (e.cur === 'JPY' ? e.amount * rate / 100 : e.amount); }, 0);
-  var budget = parseFloat((LS.get('budget_total') || '').replace(/[^0-9.]/g, ''));
-  var hasBudget = isFinite(budget) && budget > 0;
-  var rest = hasBudget ? budget - total : 0;
-  sum.innerHTML = '<span>지출 합계<b>' + fmtNum(total) + '원</b></span>' +
-    (hasBudget ? '<span>남은 예산<b class="' + (rest < 0 ? 'over' : '') + '">' + fmtNum(rest) + '원</b></span>' : '');
+  var t = moneyTotals();
+  sum.innerHTML =
+    '<div class="stat"><span>총 예산</span><b>' + (t.hasBudget ? fmtNum(t.budget) + '원' : '미입력') + '</b></div>' +
+    '<div class="stat"><span>총 지출 (원화 환산)</span><b>' + fmtNum(t.totalKrw) + '원</b></div>' +
+    '<div class="stat"><span>남은 예산</span><b' + (t.hasBudget && t.rest < 0 ? ' class="over"' : '') + '>' + (t.hasBudget ? fmtNum(t.rest) + '원' : '미입력') + '</b></div>' +
+    '<div class="stat"><span>현금 잔액 (¥)</span><b' + (t.cashLeft < 0 ? ' class="over"' : '') + '>' + yenTxt(t.cashLeft) + '</b></div>';
+  if (catsBox){
+    var byCat = {};
+    list.forEach(function(e){
+      var k = expCatOf(e);
+      var a = Number(e.amount) || 0;
+      byCat[k] = (byCat[k] || 0) + (e.cur === 'JPY' ? a * rate / 100 : a);
+    });
+    var keys = Object.keys(byCat).filter(function(k){ return byCat[k] > 0; }).sort(function(a, b){ return byCat[b] - byCat[a]; });
+    if (keys.length){
+      var max = byCat[keys[0]] || 1;
+      catsBox.hidden = false;
+      catsBox.innerHTML = '<div class="exp-cats-title">카테고리별 합계 (원화 환산)</div>' + keys.map(function(k){
+        var cc = EXP_CATS[k] || EXP_CATS.etc;
+        var pct = Math.max(5, Math.round(byCat[k] / max * 100));
+        return '<div class="cbar-row"><span class="cbar-l">' + cc.label + '</span><span class="cbar-track"><i style="width:' + pct + '%;background:' + cc.color + '"></i></span><span class="cbar-v">' + fmtNum(byCat[k]) + '원</span></div>';
+      }).join('');
+    } else {
+      catsBox.hidden = true;
+      catsBox.innerHTML = '';
+    }
+  }
 }
+
+function renderExch(){
+  var box = $('#exchList'), sum = $('#exchSummary');
+  if (!box || !sum) return;
+  var list = exchList();
+  if (!list.length){
+    box.innerHTML = '<p class="fine" style="margin-top:10px">아직 환전 기록이 없어요. 은행·트래블월렛 ATM에서 바꾼 엔화를 넣으면 평균 환율과 남은 현금을 계산해 드려요.</p>';
+  } else {
+    box.innerHTML = list.slice().reverse().map(function(x){
+      var j = Number(x.jpy) || 0, k = Number(x.krw) || 0;
+      var r = j > 0 ? Math.round(k / j * 1000) / 10 : 0;
+      var meta = [];
+      if (x.date) meta.push(fmtDate(x.date));
+      if (x.memo) meta.push(x.memo);
+      meta.push(r + '원/100엔');
+      return '<div class="exp-row" data-id="' + esc(x.id) + '">' +
+        '<div class="exp-name">¥' + fmtNum(j) + '<div class="exp-meta">' + esc(meta.join(' · ')) + '</div></div>' +
+        '<div class="exp-amt">' + fmtNum(k) + '원</div>' +
+        '<button type="button" class="row-del" data-act="exch-del">삭제</button>' +
+      '</div>';
+    }).join('');
+  }
+  var t = moneyTotals();
+  sum.innerHTML =
+    '<div class="stat"><span>총 환전 엔화</span><b>¥' + fmtNum(t.exJpy) + '</b></div>' +
+    '<div class="stat"><span>평균 환율 (원/100엔)</span><b>' + (t.exJpy > 0 ? (Math.round(t.avgRate * 10) / 10) + '원' : '-') + '</b></div>' +
+    '<div class="stat"><span>현금 지출 엔화</span><b>¥' + fmtNum(t.cashJpy) + '</b></div>' +
+    '<div class="stat"><span>남은 엔화 현금</span><b' + (t.cashLeft < 0 ? ' class="over"' : '') + '>' + yenTxt(t.cashLeft) + '</b></div>';
+}
+
+function renderHomeMoney(){
+  var el = $('#homeMoney');
+  if (!el) return;
+  var t = moneyTotals();
+  el.innerHTML = '<span class="ml-vals">환전 <b>¥' + fmtNum(t.exJpy) + '</b> · 지출 <b>₩' + fmtNum(t.totalKrw) + '</b> · 남은 현금 <b' + (t.cashLeft < 0 ? ' class="over"' : '') + '>' + yenTxt(t.cashLeft) + '</b></span><span class="ml-go">경비·메모 ›</span>';
+}
+function renderMoney(){ renderExp(); renderExch(); renderHomeMoney(); }
 
 function memoIds(){ return LS.json('memo_ids', []); }
 var editingMemo = null;
@@ -1424,7 +1662,7 @@ var saveTimers = {};
 function saveField(el){
   LS.set(el.dataset.k, el.value);
   if (el.dataset.k === 'hotel_name' || el.dataset.k === 'hotel_addr' || el.dataset.k === 'hotel_booking' || el.dataset.k === 'hotel_amount' || el.dataset.k === 'hotel_checkin' || el.dataset.k === 'hotel_checkout') { renderStay(); }
-  if (el.dataset.k === 'budget_total') renderExp();
+  if (el.dataset.k === 'budget_total') renderMoney();
 }
 document.addEventListener('input', function(e){
   var el = e.target.closest ? e.target.closest('[data-k]') : null;
@@ -1476,6 +1714,8 @@ document.addEventListener('click', function(e){
     case 'toggle-paid': togglePaid(); break;
     case 'exp-add': addExp(); break;
     case 'exp-del': if (id) delExp(id); break;
+    case 'exch-add': addExch(); break;
+    case 'exch-del': if (id) delExch(id); break;
     case 'memo-add': addMemo(); break;
     case 'memo-del': if (id) delMemo(id); break;
     case 'memo-edit': if (id){ editingMemo = id; renderMemos(); } break;
@@ -1493,6 +1733,9 @@ document.addEventListener('keydown', function(e){
     } else if (t && t.id === 'expAmt'){
       e.preventDefault();
       addExp();
+    } else if (t && (t.id === 'exchJpy' || t.id === 'exchKrw' || t.id === 'exchRate')){
+      e.preventDefault();
+      addExch();
     }
   }
 });
@@ -1508,7 +1751,10 @@ function init(){
   if (diff <= 0 && diff >= -3) curDay = DAYS[-diff] ? DAYS[-diff].id : 'd1';
   renderPlan();
   renderStay();
-  renderExp();
+  var dayEl = $('#expDay'); if (dayEl) dayEl.value = defaultExpDay();
+  var dateEl = $('#exchDate'); if (dateEl && !dateEl.value) dateEl.value = todayISO();
+  bindExch();
+  renderMoney();
   renderMemos();
   bindCalc();
   updateHero();
