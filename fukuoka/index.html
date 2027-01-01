@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B2350">
+<title>후쿠오카 1/6~9 여행</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --bg:#F6EFE1; --paper:#FFFDF7; --paper-2:#FBF6EA;
+  --ink:#1C2333; --muted:#67707F;
+  --navy:#1B2350; --navy-2:#2B3774; --navy-ink:#F7F3E9;
+  --coral:#E2543B; --coral-soft:#FBE8E2; --coral-ink:#B23A25;
+  --gold:#B0843A;
+  --line:#E6DBC4; --line-2:#F0E8D7;
+  --ok:#2E7D5B; --ok-bg:#E3F1EA;
+  --warn:#9A6400; --warn-bg:#FFF1D2;
+  --shadow:0 1px 2px rgba(27,35,80,.05),0 10px 26px -20px rgba(27,35,80,.35);
+  --sat:env(safe-area-inset-bottom,0px);
+  --nav-h:62px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E1220; --paper:#181E30; --paper-2:#131829;
+    --ink:#EDF0F8; --muted:#97A1B8;
+    --navy:#0F1530; --navy-2:#1D2652; --navy-ink:#EDF0F8;
+    --coral:#FF7C61; --coral-soft:#3B211C; --coral-ink:#FFB3A3;
+    --gold:#D6AE6B;
+    --line:#2A3351; --line-2:#212941;
+    --ok:#7ED6AC; --ok-bg:#163026;
+    --warn:#F0BE62; --warn-bg:#32260D;
+    --shadow:none;
+  }
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--nav-h) + var(--sat) + 22px);
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font:inherit;color:var(--ink)}
+a{color:inherit}
+[hidden]{display:none !important}
+.num{font-family:"Barlow Condensed","Pretendard",sans-serif;letter-spacing:.01em}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+button:active{transform:scale(.985)}
+
+/* ── 상단 헤더 ── */
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#1A2250 0%,#2C3878 100%);color:#F7F3E9;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 11px;box-shadow:0 10px 24px -20px rgba(8,12,40,.9)}
+.top-in{display:flex;align-items:center;gap:10px;max-width:600px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .mark{width:34px;height:34px;flex:none;border-radius:11px;background:rgba(255,255,255,.13);display:grid;place-items:center}
+.brand .mark svg{width:19px;height:19px;fill:none;stroke:#FFD9CD;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.brand h1{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .sub{font-size:11px;color:rgba(247,243,233,.66);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .pill{margin-left:auto;flex:none;font-family:"Barlow Condensed","Pretendard",sans-serif;font-weight:700;font-size:17px;letter-spacing:.03em;
+  background:var(--coral);color:#fff;border-radius:999px;padding:5px 12px 4px;line-height:1.25}
+.top .pill.small{font-size:13.5px;padding:5px 11px 4px}
+
+main{max-width:600px;margin:0 auto;padding:12px 14px 10px}
+@media (min-width:820px){
+  html[data-wide] main{max-width:940px}
+  html[data-wide] .top-in{max-width:908px}
+  html[data-wide] #pane-home{max-width:none}
+  html[data-wide] #pane-check,html[data-wide] #pane-plan,html[data-wide] #pane-note{max-width:640px;margin:0 auto}
+  html[data-wide] .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  html[data-wide] .cols>.col>*:last-child{margin-bottom:0}
+}
+
+/* ── 공통 ── */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.card-title{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.sec{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:16px 3px 8px;display:flex;align-items:center;gap:7px}
+.sec .cnt{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.muted{color:var(--muted)}
+.fine{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--coral),#FF9C82);transition:width .35s ease}
+.bar.light{background:rgba(255,255,255,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:13px;border:1px solid var(--line);
+  background:var(--paper-2);font-size:14px;font-weight:700;line-height:1.2}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--coral);color:var(--coral-ink)}
+.btn.danger{background:#C0392B;border-color:#C0392B;color:#fff}
+.btn.sm{min-height:40px;padding:0 13px;font-size:13px;border-radius:11px}
+.btn.block{width:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--paper-2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 9px;line-height:1.35;white-space:nowrap}
+.chip.coral{color:var(--coral-ink);background:var(--coral-soft);border-color:transparent}
+.chip.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--coral-ink);background:var(--coral-soft);border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>span{font-size:11.5px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);
+  padding:10px 12px;font-size:16px;line-height:1.35;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{resize:vertical;min-height:64px}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2367707F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:32px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.65}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .span2{grid-column:1/-1}
+@media (max-width:360px){.form-grid{grid-template-columns:1fr}}
+
+/* ── 홈 히어로 ── */
+.hero{position:relative;background:linear-gradient(155deg,#1B2452 0%,#2E3A7C 60%,#3E4B96 100%);color:#F7F3E9;border-radius:22px;
+  padding:16px 16px 15px;margin-bottom:14px;overflow:hidden;box-shadow:0 18px 32px -24px rgba(20,28,80,.85)}
+.hero::after{content:"";position:absolute;right:-52px;top:-62px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(226,84,59,.6),rgba(226,84,59,0) 68%);pointer-events:none}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.dday-now{font-family:"Barlow Condensed",sans-serif;font-size:54px;font-weight:700;line-height:.92;letter-spacing:.01em}
+.dday-now.small{font-family:Pretendard,sans-serif;font-size:29px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.dday-cap{font-size:11.5px;color:rgba(247,243,233,.74);margin-top:4px;font-weight:600}
+.hero-route{display:flex;align-items:center;gap:7px;font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;letter-spacing:.05em;padding-bottom:4px}
+.hero-route svg{width:19px;height:19px;fill:none;stroke:#FFD9CD;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-trip{margin-top:10px;font-size:12.5px;font-weight:600;color:rgba(247,243,233,.92);position:relative;z-index:1}
+.hero-checkin{margin-top:11px;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);
+  border-radius:13px;padding:9px 11px;font-size:12.5px;font-weight:600;line-height:1.42;position:relative;z-index:1}
+.hero-checkin.hot{background:rgba(226,84,59,.3);border-color:rgba(255,150,124,.6)}
+.hero-checkin .dot{width:8px;height:8px;border-radius:50%;background:#FFB199;flex:none;box-shadow:0 0 0 4px rgba(255,177,153,.22)}
+.hero-prog{margin-top:12px;position:relative;z-index:1}
+.hp-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:600;color:rgba(247,243,233,.88);margin-bottom:6px}
+.hp-row b{font-family:"Barlow Condensed",sans-serif;font-size:15.5px;letter-spacing:.03em;font-weight:700}
+
+/* ── 탑승권 ── */
+.bp{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.bp-head{background:var(--navy);color:var(--navy-ink);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bp-air{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.bp-air svg{width:15px;height:15px;fill:#FFD9CD}
+.bp-badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.14);color:#FFD9CD;white-space:nowrap}
+.bp-badge.in{background:rgba(255,255,255,.14);color:#BFD0FF}
+.bp-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;padding:13px 14px 8px}
+.bp-side{min-width:0}
+.bp-side.right{text-align:right}
+.bp-label{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.bp-code{font-family:"Barlow Condensed",sans-serif;font-size:36px;font-weight:700;line-height:1;letter-spacing:.02em}
+.bp-city{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.bp-time{font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:700;line-height:1.15;margin-top:2px}
+.bp-mid{text-align:center;padding:0 4px;min-width:76px}
+.bp-flight{font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--coral-ink)}
+.bp-line{display:flex;align-items:center;gap:0;margin:5px 0 4px}
+.bp-line span{flex:1;height:0;border-top:1.5px dashed var(--line)}
+.bp-line svg{width:16px;height:16px;margin:0 4px;fill:var(--coral);flex:none}
+.bp-dur{font-size:10.5px;color:var(--muted);font-weight:600}
+.bp-tear{position:relative;border-top:2px dashed var(--line);height:0;margin:0 0}
+.bp-tear::before,.bp-tear::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.bp-tear::before{left:-12px}
+.bp-tear::after{right:-12px}
+.bp-foot{padding:13px 14px 14px}
+.bp-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bp-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px}
+
+/* ── 홈 카드 ── */
+.sum-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.sum-card.ok{border-color:var(--line)}
+.sum-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pill-ok{font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:3px 9px}
+.pill-none{font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:3px 9px}
+.sum-src{font-size:11.5px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum-name{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.sum-meta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.5}
+.sum-card.none .sum-name{font-size:14.5px}
+.sum-lines{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.sum-foot{margin-top:10px;display:flex;gap:8px}
+.linkbtn{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;text-decoration:underline;padding:6px 2px;min-height:32px}
+
+.overlap .ci{padding:9px 2px}
+.overlap-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.overlap-date{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;color:var(--coral-ink);letter-spacing:.03em;background:var(--coral-soft);border-radius:8px;padding:2px 8px}
+.overlap-sub{font-size:12px;font-weight:600;color:var(--muted)}
+
+textarea.quick{width:100%;min-height:86px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);padding:11px 12px;font-size:16px;line-height:1.5;outline:none;resize:vertical}
+textarea.quick:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+
+/* ── 체크리스트 ── */
+.prog-card{padding:13px 14px}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.prog-top strong{font-size:15px;font-weight:800}
+.prog-top .num{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;letter-spacing:.03em}
+.prog-top .num small{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:5px;letter-spacing:0}
+.prog-sub{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+.cat{padding:0;overflow:hidden}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px;background:var(--paper-2);border-bottom:1px solid var(--line-2)}
+.cat-name{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.cat-sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
+.cat-count{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:700;color:var(--coral-ink);letter-spacing:.03em;background:var(--coral-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.ci{display:flex;align-items:flex-start;gap:4px;padding:6px 10px 6px 6px;border-bottom:1px solid var(--line-2)}
+.ci:last-child{border-bottom:0}
+.ci .tick{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ci .tick .box,.tick.sm .box{display:grid;place-items:center;width:25px;height:25px;border-radius:9px;border:2px solid var(--line);background:var(--paper);transition:all .15s ease}
+.ci .tick svg,.tick.sm svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:all .16s ease}
+.ci.done .tick .box,.tick.sm[aria-checked="true"] .box{background:var(--coral);border-color:var(--coral)}
+.ci.done .tick svg,.tick.sm[aria-checked="true"] svg{opacity:1;transform:none}
+.ci-body{flex:1;min-width:0;padding:9px 0 8px}
+.ci-text{font-size:14.5px;font-weight:600;line-height:1.45;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+.ci.done .ci-text{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(120,130,150,.55)}
+.ci-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px;font-weight:500;word-break:keep-all}
+.ci-del{border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:underline;padding:6px 0 0;min-height:28px}
+.add-row{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line-2);background:var(--paper-2)}
+.add-input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 12px;font-size:16px;outline:none}
+.add-input:focus{border-color:var(--coral)}
+.add-btn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--coral);background:transparent;color:var(--coral-ink);font-size:13px;font-weight:700;white-space:nowrap}
+.ask{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);font-size:13.5px;font-weight:700;text-decoration:none;margin:14px 0 4px;padding:0 14px;text-align:center}
+.ask svg{width:16px;height:16px;fill:none;stroke:var(--coral);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 로밍 기록 패널 */
+.roam-panel{padding:12px 14px 13px;border-bottom:1px solid var(--line-2);background:var(--paper)}
+.rp-title{font-size:13px;font-weight:800;color:var(--coral-ink);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.rp-title svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.roam-panel .field{margin-bottom:9px}
+.cmp{margin-top:3px;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);overflow:hidden}
+.cmp summary{list-style:none;cursor:pointer;padding:11px 12px;font-size:12.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.cmp summary::-webkit-details-marker{display:none}
+.cmp summary::after{content:"▾";color:var(--muted);font-size:12px;transition:transform .15s}
+.cmp[open] summary::after{transform:rotate(180deg)}
+.cmp-list{padding:0 12px}
+.cmp-row{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--line-2)}
+.cmp-row b{font-size:12.5px;font-weight:800}
+.cmp-row span{font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.cmp-note{font-size:11.5px;color:var(--muted);line-height:1.5;padding:8px 12px 11px;border-top:1px solid var(--line-2)}
+
+/* ── 일정 ── */
+.day-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.day-chips::-webkit-scrollbar{display:none}
+.day-chip{flex:1 0 auto;min-width:76px;min-height:56px;border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:7px 10px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:0;position:relative}
+.day-chip .dc-l{font-size:11px;font-weight:700;color:var(--muted)}
+.day-chip .dc-d{font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-top:1px}
+.day-chip .dc-n{position:absolute;right:9px;top:8px;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;color:var(--muted)}
+.day-chip.on{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.day-chip.on .dc-l,.day-chip.on .dc-n{color:rgba(247,243,233,.72)}
+@media (prefers-color-scheme:dark){.day-chip.on{background:var(--coral);border-color:var(--coral);color:#1B120C}.day-chip.on .dc-l,.day-chip.on .dc-n{color:rgba(27,18,12,.7)}}
+.tl{padding:4px 2px 2px}
+.tl-empty{background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:20px 14px;text-align:center;font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.55}
+.tl-item{display:grid;grid-template-columns:46px 18px 1fr;gap:0 6px;align-items:stretch}
+.tl-time{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.02em;padding-top:12px;text-align:right;color:var(--ink)}
+.tl-rail{display:flex;flex-direction:column;align-items:center;padding-top:16px}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--paper)}
+.tl-line{flex:1;width:2px;background:var(--line);border-radius:2px;margin:2px 0 -2px}
+.tl-item:last-child .tl-line{display:none}
+.tl-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px;margin:0 0 10px;box-shadow:var(--shadow);min-width:0}
+.tl-item.done .tl-card{background:var(--paper-2);box-shadow:none}
+.tl-head{display:flex;align-items:center;justify-content:space-between;margin:-2px -4px 0 0}
+.cat-pill{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;letter-spacing:.01em}
+.tick.sm{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0;margin:-6px -8px -6px 0}
+.tick.sm .box{width:23px;height:23px;border-radius:8px}
+.tl-title{font-size:14.5px;font-weight:700;line-height:1.42;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;margin-top:-4px}
+.tl-item.done .tl-title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(120,130,150,.55)}
+.tl-place{display:flex;align-items:flex-start;gap:4px;font-size:12px;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.45;word-break:keep-all}
+.tl-place svg{width:13px;height:13px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tl-memo{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.tl-actions{display:flex;gap:2px;margin:4px 0 -8px -8px}
+.mini-btn{border:0;background:none;font-size:12px;font-weight:600;color:var(--muted);padding:0 8px;min-height:40px}
+.tl-confirm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600;flex-wrap:wrap}
+.tl-confirm>div{display:flex;gap:6px}
+.sched-form{background:var(--paper);border:1px solid var(--coral);border-radius:18px;padding:13px 13px 14px;margin-top:12px;box-shadow:0 14px 30px -24px rgba(226,84,59,.8)}
+.sf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sf-head strong{font-size:14.5px;font-weight:800}
+.sf-close{border:0;background:none;font-size:12.5px;font-weight:600;color:var(--muted);min-height:36px;padding:0 4px}
+.sf-err{color:#C0392B;font-size:12px;font-weight:600;margin:6px 0 0}
+.sf-btns{display:flex;gap:8px;margin-top:12px}
+.sf-btns .btn{flex:1}
+.add-sched-btn{width:100%;min-height:50px;border-radius:16px;border:1px dashed var(--coral);background:transparent;color:var(--coral-ink);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-sched-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+/* ── 숙소 ── */
+.hotel-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:820px){html[data-wide] .hotel-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.hcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px 13px 13px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+.hcard.picked{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.hc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hc-name{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.hc-badge{flex:none;font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:3px 9px}
+.hc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.hc-chips .chip{white-space:normal;text-align:left;line-height:1.35}
+.hc-chips .chip.price{color:var(--coral-ink);background:var(--coral-soft);border-color:transparent}
+.hc-notes{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hc-note{font-size:11.5px;color:var(--muted);font-weight:600;background:var(--paper-2);border-radius:7px;padding:2px 7px}
+.hcard .btn{margin-top:11px}
+.hc-idx{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-right:5px}
+.seg{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.seg-btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper-2);padding:0 14px;font-size:13.5px;font-weight:700}
+.seg-btn[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.seg-hint{font-size:11.5px;color:var(--muted)}
+
+/* ── 메모 / 정보 ── */
+.rate-row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rate-field{flex:1;min-width:150px}
+.rate-hint{font-size:12px;font-weight:700;color:var(--coral-ink);padding-bottom:13px;white-space:nowrap}
+.calc-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+.calc-eq{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;color:var(--muted);padding-bottom:9px}
+.calc-out{font-size:12.5px;font-weight:700;color:var(--coral-ink);margin-top:9px;min-height:19px}
+.exp-add{display:grid;grid-template-columns:1fr 88px 74px auto;gap:6px;margin-top:10px}
+.exp-add input,.exp-add select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);padding:0 9px;font-size:15px;outline:none;min-width:0;width:100%}
+.exp-add select{-webkit-appearance:none;appearance:none;padding-right:6px;text-align:center}
+.exp-add input:focus,.exp-add select:focus{border-color:var(--coral)}
+.exp-err{color:#C0392B;font-size:12px;font-weight:600;margin-top:6px}
+@media (max-width:400px){.exp-add{grid-template-columns:1fr 78px 68px auto;gap:5px}}
+.exp-row,.memo-row{display:flex;align-items:flex-start;gap:8px;padding:10px 0;border-top:1px solid var(--line-2)}
+.exp-list{margin-top:10px}
+.exp-row:first-child{border-top:1px solid var(--line)}
+.exp-name{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.exp-amt{flex:none;text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.4}
+.exp-amt small{display:block;font-family:Pretendard,sans-serif;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
+.row-del{flex:none;border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:underline;min-height:36px;padding:4px 2px}
+.exp-sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
+.exp-sum b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-left:3px}
+.exp-sum b.over{color:var(--coral-ink)}
+.memo-add{display:flex;flex-direction:column;gap:8px}
+.memo-add textarea,.memo-edit textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);padding:10px 12px;font-size:16px;line-height:1.5;outline:none;resize:vertical}
+.memo-add textarea:focus,.memo-edit textarea:focus{border-color:var(--coral)}
+.memo-list{margin-top:6px}
+.memo-row{display:block;padding:11px 0 8px}
+.memo-text{font-size:13.5px;font-weight:500;line-height:1.55;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.memo-meta{display:flex;align-items:center;gap:8px;margin-top:4px}
+.memo-date{font-size:11px;color:var(--muted);font-weight:600;margin-right:auto}
+.memo-edit .memo-btns{display:flex;gap:6px;margin-top:8px}
+.contact{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line-2)}
+.contact:first-of-type{border-top:0;padding-top:2px}
+.ct-body{flex:1;min-width:0}
+.ct-name{font-size:13.5px;font-weight:700;line-height:1.4}
+.ct-detail{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;word-break:keep-all}
+.tel{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:60px;padding:0 12px;border-radius:12px;background:var(--coral-soft);color:var(--coral-ink);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
+.tips{margin:0;padding:0;list-style:none}
+.tips li{position:relative;padding:6px 0 6px 15px;font-size:12.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.tips li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.tips li b{font-weight:700}
+
+/* ── 하단 탭바 ── */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;
+  background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--sat);box-shadow:0 -8px 24px -20px rgba(20,28,80,.5)}
+.tabbar button{flex:1 1 0;max-width:190px;min-height:var(--nav-h);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--muted);font-size:11px;font-weight:700;position:relative;padding:6px 0 5px}
+.tabbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--coral-ink)}
+.tabbar button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--coral)}
+.install{margin:16px 0 4px;padding:11px 13px;border-radius:14px;border:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="후쿠오카 1/6~9">
+<meta name="description" content="2027.1.6~9 후쿠오카 3박 4일 여행 전용 앱 — 에어로케이 RF332/RF331 항공권, 준비 체크리스트(로밍·짐·서류), 일정, 숙소 비교, 환율·경비·비상연락처.">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 2.5L2.8 9.6l6.8 2.4 2.4 6.8 9.5-16.3z"/><path d="M9.6 12l4.6-4.6"/></svg></span>
+      <div style="min-width:0">
+        <h1>후쿠오카 1/6~9 여행</h1>
+        <p class="sub">2027.1.6(수)~1.9(토) · 3박 4일 · 성인 2명</p>
+      </div>
+    </div>
+    <span class="pill" id="topDDay">D-5</span>
+  </div>
+</header>
+
+<main>
+  <p class="install" style="max-width:600px;margin:16px auto 4px">📲 <b>폰에 앱처럼 설치하려면</b> — 브라우저 메뉴(⋮ 또는 공유)에서 <b>‘홈 화면에 추가’</b>를 누르세요. 한 번 열어 두면 인터넷이 없어도 열려요.</p>
+
+<!-- ══════════ 홈 · 항공 ══════════ -->
+<section class="pane" id="pane-home" data-pane="home">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="dday-now" id="heroDDay">D-5</div>
+        <div class="dday-cap" id="heroDDayCap">2027.1.6(수) 06:35 청주 출발까지</div>
+      </div>
+      <div class="hero-route" aria-hidden="true"><span>CJJ</span><svg viewBox="0 0 24 24"><path d="M21.5 2.5L2.8 9.6l6.8 2.4 2.4 6.8 9.5-16.3z"/></svg><span>FUK</span></div>
+    </div>
+    <div class="hero-trip">미애 님 + 아드님 · 에어로케이 왕복 (RF332 / RF331)</div>
+    <div class="hero-checkin" id="heroCheckin">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="heroCheckinTxt">무료 온라인 체크인 1/5(화) 06:35 오픈</span>
+    </div>
+    <div class="hero-prog">
+      <div class="hp-row"><span>준비 체크리스트</span><span><b id="homeProgNum">0 / 0</b> · <span id="homeProgPct">0%</span></span></div>
+      <div class="bar light"><i id="homeProgBar" style="width:0%"></i></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h2 class="sec">항공권 · 에어로케이 <span class="cnt">AERO K</span></h2>
+
+      <article class="bp" aria-label="출국편 RF332 탑승권">
+        <div class="bp-head">
+          <span class="bp-air"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5L2.8 9.6l6.8 2.4 2.4 6.8 9.5-16.3z"/></svg>AERO K · 에어로케이</span>
+          <span class="bp-badge">출국 · 1/6(수)</span>
+        </div>
+        <div class="bp-main">
+          <div class="bp-side">
+            <div class="bp-label">출발 DEP</div>
+            <div class="bp-code">CJJ</div>
+            <div class="bp-city">청주</div>
+            <div class="bp-time">06:35</div>
+          </div>
+          <div class="bp-mid">
+            <div class="bp-flight">RF332</div>
+            <div class="bp-line"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg><span></span></div>
+            <div class="bp-dur">1시간 10분</div>
+          </div>
+          <div class="bp-side right">
+            <div class="bp-label">도착 ARR</div>
+            <div class="bp-code">FUK</div>
+            <div class="bp-city">후쿠오카</div>
+            <div class="bp-time">07:45</div>
+          </div>
+        </div>
+        <div class="bp-tear" aria-hidden="true"></div>
+        <div class="bp-foot">
+          <div class="bp-fields">
+            <label class="field"><span>예약번호 (6자리)</span>
+              <input class="mono" data-k="flight_booking" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" id="fBooking">
+            </label>
+            <label class="field"><span>좌석 (출국)</span>
+              <input class="mono" data-k="flight_seat_out" maxlength="10" placeholder="예: 12A" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="bp-chips">
+            <span class="chip ok">무료 위탁수하물 20kg</span>
+            <span class="chip coral">무료 온라인 체크인 1/5(화) 06:35 ~ 1/6(수) 03:35</span>
+          </div>
+          <p class="bp-note">온라인 체크인은 출국편 RF332만 가능해요. 예약번호 6자리 + 영문 성·이름 + 여권번호로 에어로케이 홈페이지·앱에서 진행. 11·12열(비상구)은 등받이 고정, 1열은 팔걸이 고정.</p>
+        </div>
+      </article>
+
+      <article class="bp" aria-label="귀국편 RF331 탑승권">
+        <div class="bp-head">
+          <span class="bp-air"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5L2.8 9.6l6.8 2.4 2.4 6.8 9.5-16.3z"/></svg>AERO K · 에어로케이</span>
+          <span class="bp-badge in">귀국 · 1/9(토)</span>
+        </div>
+        <div class="bp-main">
+          <div class="bp-side">
+            <div class="bp-label">출발 DEP</div>
+            <div class="bp-code">FUK</div>
+            <div class="bp-city">후쿠오카</div>
+            <div class="bp-time">08:30</div>
+          </div>
+          <div class="bp-mid">
+            <div class="bp-flight">RF331</div>
+            <div class="bp-line"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg><span></span></div>
+            <div class="bp-dur">1시간 45분</div>
+          </div>
+          <div class="bp-side right">
+            <div class="bp-label">도착 ARR</div>
+            <div class="bp-code">CJJ</div>
+            <div class="bp-city">청주</div>
+            <div class="bp-time">10:15</div>
+          </div>
+        </div>
+        <div class="bp-tear" aria-hidden="true"></div>
+        <div class="bp-foot">
+          <div class="bp-fields">
+            <label class="field"><span>좌석 (귀국)</span>
+              <input class="mono" data-k="flight_seat_in" maxlength="10" placeholder="예: 14C" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="bp-chips">
+            <span class="chip ok">무료 위탁수하물 20kg</span>
+            <span class="chip coral">온라인 체크인 불가 — 공항 카운터 수속</span>
+          </div>
+          <p class="bp-note">예약번호는 위 출국편 탑승권에 입력해요. 해외 출발편 RF331은 무료 온라인 체크인이 안 되니, 1/9(토) 06:30~06:45 후쿠오카공항 도착해서 카운터에서 짐을 부쳐 주세요.</p>
+        </div>
+      </article>
+
+      <div class="card">
+        <h2 class="card-title">항공 메모</h2>
+        <textarea class="quick" data-k="flight_memo" rows="3" placeholder="예: 좌석 변경 내역, 수하물 추가, 예약 확인 메일..." aria-label="항공 메모"></textarea>
+      </div>
+    </div>
+
+    <div class="col">
+      <h2 class="sec">확정 숙소</h2>
+      <div id="homeHotel"></div>
+
+      <h2 class="sec">1/6(수) 캘린더 겹침 <span class="cnt">2건</span></h2>
+      <div class="card overlap">
+        <div class="overlap-head">
+          <span class="overlap-date">1/6 수</span>
+          <span class="overlap-sub">출국 당일 — 미리 처리하거나 날짜를 옮겨요</span>
+        </div>
+        <div class="ci-list" id="homeOverlap"></div>
+        <div class="sum-foot">
+          <button class="btn sm" data-goto="check">체크리스트에서 보기</button>
+        </div>
+      </div>
+
+      <h2 class="sec">빠른 메모</h2>
+      <div class="card">
+        <textarea class="quick" data-k="quick_memo" rows="3" placeholder="떠오르는 것 아무거나 적어 두세요 (예: 아드님이 가고 싶은 곳, 사올 것...)" aria-label="빠른 메모"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 체크리스트 ══════════ -->
+<section class="pane" id="pane-check" data-pane="check" hidden>
+  <div class="card prog-card">
+    <div class="prog-top">
+      <strong>준비 체크리스트</strong>
+      <span class="num"><span id="checkProgTxt">0 / 0</span><small id="checkProgPct">0%</small></span>
+    </div>
+    <div class="bar"><i id="checkProgBar" style="width:0%"></i></div>
+    <p class="prog-sub">항목을 누르면 완료 처리돼요. 각 목록 맨 아래에서 직접 항목을 추가하거나, 내가 추가한 항목은 삭제할 수 있어요.</p>
+  </div>
+  <div id="checkCats"></div>
+</section>
+
+<!-- ══════════ 일정 ══════════ -->
+<section class="pane" id="pane-plan" data-pane="plan" hidden>
+  <h2 class="sec" style="margin-top:2px">1/6(수) ~ 1/9(토) 일정 <span class="cnt">DAY 1–4</span></h2>
+  <div class="day-chips" id="dayChips" role="tablist" aria-label="날짜 선택"></div>
+  <div class="tl" id="tl"></div>
+  <button class="add-sched-btn" data-act="sched-add" id="addSchedBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>일정 추가
+  </button>
+
+  <div class="sched-form" id="schedForm" hidden>
+    <div class="sf-head">
+      <strong id="sfTitleHead">일정 추가</strong>
+      <button class="sf-close" type="button" data-act="sched-close">닫기</button>
+    </div>
+    <input type="hidden" id="sfId">
+    <div class="form-grid">
+      <label class="field"><span>날짜</span>
+        <select id="sfDay">
+          <option value="d1">Day 1 · 1/6(수)</option>
+          <option value="d2">Day 2 · 1/7(목)</option>
+          <option value="d3">Day 3 · 1/8(금)</option>
+          <option value="d4">Day 4 · 1/9(토)</option>
+        </select>
+      </label>
+      <label class="field"><span>시간</span><input type="time" id="sfTime"></label>
+      <label class="field span2"><span>제목 *</span><input type="text" id="sfTitle" maxlength="60" placeholder="예: 유후인 온천 마을 산책"></label>
+      <label class="field span2"><span>장소·주소</span><input type="text" id="sfPlace" maxlength="80" placeholder="예: 유후인 긴린코 호수"></label>
+      <label class="field span2"><span>카테고리</span>
+        <select id="sfCat">
+          <option value="sight">관광</option>
+          <option value="food">식사</option>
+          <option value="shop">쇼핑</option>
+          <option value="move">이동</option>
+          <option value="stay">숙소</option>
+          <option value="etc">기타</option>
+        </select>
+      </label>
+      <label class="field span2"><span>메모</span><textarea id="sfMemo" rows="2" maxlength="200" placeholder="예: 버스 시간 확인, 예약 필요"></textarea></label>
+    </div>
+    <p class="sf-err" id="sfErr" hidden></p>
+    <div class="sf-btns">
+      <button class="btn primary" type="button" data-act="sched-save">저장</button>
+      <button class="btn" type="button" data-act="sched-close">취소</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 숙소 ══════════ -->
+<section class="pane" id="pane-stay" data-pane="stay" hidden>
+  <h2 class="sec" style="margin-top:2px">우리 숙소</h2>
+  <div id="staySummary"></div>
+
+  <section class="card">
+    <h2 class="card-title">확정 숙소 정보 입력</h2>
+    <div class="form-grid">
+      <label class="field span2"><span>호텔명</span><input type="text" data-k="hotel_name" maxlength="80" placeholder="예: 도미 인 하카타 기온"></label>
+      <label class="field span2"><span>주소</span><input type="text" data-k="hotel_addr" maxlength="120" placeholder="예: 후쿠오카시 하카타구 ..."></label>
+      <label class="field"><span>체크인</span><input type="date" data-k="hotel_checkin"></label>
+      <label class="field"><span>체크아웃</span><input type="date" data-k="hotel_checkout"></label>
+      <label class="field"><span>예약번호</span><input type="text" data-k="hotel_booking" maxlength="40" placeholder="예약 확인번호" autocomplete="off"></label>
+      <label class="field"><span>총액 (원)</span><input type="text" inputmode="numeric" data-k="hotel_amount" maxlength="14" placeholder="예: 560,000"></label>
+      <div class="field span2"><span>결제 상태</span>
+        <div class="seg">
+          <button type="button" class="seg-btn" id="paidBtn" data-act="toggle-paid" aria-pressed="false">미결제</button>
+          <span class="seg-hint">눌러서 결제완료 ↔ 미결제 전환</span>
+        </div>
+      </div>
+      <label class="field span2"><span>숙소 메모</span><textarea data-k="hotel_memo" rows="2" maxlength="200" placeholder="예: 조식 미포함, 체크인 15시, 공항까지 지하철 5분"></textarea></label>
+    </div>
+  </section>
+
+  <h2 class="sec">숙소 후보 6곳 비교 <span class="cnt">하카타역 · 기온</span></h2>
+  <div class="hotel-grid" id="hotelGrid"></div>
+  <p class="fine" style="margin:2px 3px 12px">요금은 대화에서 확인한 참고 금액이에요. 실시간 최종 요금·잔여 객실은 예약 사이트에서 확인해 주세요. 마음에 드는 곳의 <b>이 숙소로 확정</b>을 누르면 위 ‘우리 숙소’와 홈 화면에 바로 반영돼요.</p>
+
+  <div class="card">
+    <h2 class="card-title">숙소 팁 · 함께 보는 메모</h2>
+    <ul class="tips">
+      <li><b>마지막 날(1/9 토)은 08:30 출발</b>이라 06:15 숙소 출발이에요. 마지막 날 조식은 먹기 어려우니 <b>조식 포함 요금제보다 조식 미포함</b>이 유리해요.</li>
+      <li><b>하우스텐보스 1박</b>은 1/6~9 중 체크인 날짜가 아직 미정이에요. 2027-01-12~15는 휴원일(고속버스도 미운행)이니 일정과 함께 다시 확인해요.</li>
+      <li>하카타역·기온 모두 지하철로 후쿠오카공항까지 약 5분 거리라 마지막 날 아침 이동 부담이 적어요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 메모 · 정보 ══════════ -->
+<section class="pane" id="pane-note" data-pane="note" hidden>
+  <h2 class="sec" style="margin-top:2px">환율 계산기</h2>
+  <section class="card">
+    <div class="rate-row">
+      <label class="field rate-field"><span>참고 환율 (원 / 100엔) — 직접 수정</span>
+        <input type="text" inputmode="decimal" data-k="rate_jpy" data-def="900" class="num" id="rateInput" maxlength="8">
+      </label>
+      <div class="rate-hint" id="rateHint">100엔 = 900원</div>
+    </div>
+    <div class="calc-grid">
+      <label class="field"><span>엔화 ¥</span><input type="text" inputmode="decimal" id="calcJpy" placeholder="0" class="num" style="font-size:20px;font-weight:700"></label>
+      <div class="calc-eq">=</div>
+      <label class="field"><span>원화 ₩</span><input type="text" inputmode="decimal" id="calcKrw" placeholder="0" class="num" style="font-size:20px;font-weight:700"></label>
+    </div>
+    <div class="calc-out" id="calcOut"></div>
+    <p class="fine">환율은 참고값이에요. 실제 카드 결제 환율·수수료는 다를 수 있어요.</p>
+  </section>
+
+  <h2 class="sec">여행 경비 메모</h2>
+  <section class="card">
+    <label class="field"><span>예산 (원)</span>
+      <input type="text" inputmode="numeric" data-k="budget_total" id="budgetInput" maxlength="14" placeholder="예: 1500000">
+    </label>
+    <div class="exp-add">
+      <input type="text" id="expLabel" maxlength="40" placeholder="지출 내용 (예: 라멘)" aria-label="지출 내용">
+      <input type="text" inputmode="decimal" id="expAmt" maxlength="10" placeholder="금액" aria-label="금액">
+      <select id="expCur" aria-label="통화"><option value="JPY">엔 ¥</option><option value="KRW">원 ₩</option></select>
+      <button class="btn primary sm" type="button" data-act="exp-add">추가</button>
+    </div>
+    <p class="exp-err" id="expErr" hidden></p>
+    <div class="exp-list" id="expList"></div>
+    <div class="exp-sum" id="expSummary"></div>
+  </section>
+
+  <h2 class="sec">자유 여행 메모</h2>
+  <section class="card">
+    <div class="memo-add">
+      <textarea id="memoInput" rows="2" maxlength="600" placeholder="예: 유후인 온천 당일치기, 아드님이 가고 싶은 곳, 사 올 것..." aria-label="여행 메모 입력"></textarea>
+      <button class="btn primary" type="button" data-act="memo-add">메모 저장</button>
+    </div>
+    <div class="memo-list" id="memoList"></div>
+  </section>
+
+  <h2 class="sec">비상연락처 · 현지 팁</h2>
+  <section class="card">
+    <div class="contact">
+      <div class="ct-body">
+        <div class="ct-name">주후쿠오카 대한민국 총영사관</div>
+        <div class="ct-detail">〒810-0065 후쿠오카시 주오구 지교하마 1-1-3<br>대표 092-771-0461 · 업무시간 외 긴급 080-8588-2806</div>
+      </div>
+      <a class="tel" href="tel:+81927710461">전화</a>
+    </div>
+    <div class="contact">
+      <div class="ct-body">
+        <div class="ct-name">영사콜센터 (24시간)</div>
+        <div class="ct-detail">해외에서 한국 영사 도움이 필요할 때 · +82-2-3210-0404</div>
+      </div>
+      <a class="tel" href="tel:+82232100404">전화</a>
+    </div>
+    <div class="contact">
+      <div class="ct-body">
+        <div class="ct-name">일본 긴급전화</div>
+        <div class="ct-detail">경찰 110 · 화재·구급 119</div>
+      </div>
+      <a class="tel" href="tel:110">110</a>
+    </div>
+    <div class="contact">
+      <div class="ct-body">
+        <div class="ct-name">에어로케이 고객센터</div>
+        <div class="ct-detail">1899-2299 (매일 09:00~18:00) · 해외에서 +82-1899-2299 · 공식 홈페이지 aerok.com</div>
+      </div>
+      <a class="tel" href="tel:18992299">전화</a>
+    </div>
+    <div class="contact">
+      <div class="ct-body">
+        <div class="ct-name">당일 예약 숙소·항공 확인 번호</div>
+        <div class="ct-detail">예약번호·호텔 전화번호는 이 앱의 항공권·숙소 탭에 저장해 두세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">현지 팁 메모</h2>
+    <ul class="tips">
+      <li><b>후쿠오카공항 → 하카타역</b>: 지하철 약 5분. 1/6 도착 후 바로 하카타로 이동해요.</li>
+      <li><b>1월 후쿠오카 날씨</b>: 최저 2~4℃ · 최고 9~11℃ 참고. 겉옷·히트텍·핫팩 챙겨요.</li>
+      <li><b>교통카드</b>: 스이카·하야카켄은 편의점·자판기에서도 결제돼요. 잔액은 귀국 전에 다 써요.</li>
+      <li><b>택스프리</b>: 면세는 여권 지참 필수, 면세품 포장은 뜯지 않기.</li>
+      <li><b>보조배터리·액체류</b>: 보조배터리는 기내 반입만(위탁 금지), 액체류는 100ml 이하 용기를 투명 지퍼백에.</li>
+      <li><b>1/9(토) 귀국</b>: 08:30 출발 — 06:30~06:45 공항 도착 목표, 알람 05:45.</li>
+    </ul>
+  </section>
+</section>
+</main>
+
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="여행 앱 메뉴">
+  <button type="button" role="tab" data-tab="home" class="on" aria-selected="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈·항공</button>
+  <button type="button" role="tab" data-tab="check" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 12.2l2.6 2.6 5-5.2"/></svg>체크</button>
+  <button type="button" role="tab" data-tab="plan" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>일정</button>
+  <button type="button" role="tab" data-tab="stay" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 15h18v3M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="7" cy="11.5" r="1.5"/></svg>숙소</button>
+  <button type="button" role="tab" data-tab="note" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>메모</button>
+</nav>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────── 저장 헬퍼 (키별 분리 저장) ───────── */
+var LS = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set: function(k,v){ try { localStorage.setItem(k, String(v)); } catch(e){} },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} },
+  json: function(k, fb){ var r = this.get(k); if (r === null) return fb; try { var v = JSON.parse(r); return v === null ? fb : v; } catch(e){ return fb; } }
+};
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function hexA(hex, a){ var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+
+/* ───────── 기본 데이터 ───────── */
+var CHECK_CATS = [
+  { id: 'roam', name: '통신 · 로밍', sub: '로밍 · eSIM · 와이파이 · 앱 준비' },
+  { id: 'docs', name: '입국 · 예약 · 서류', sub: '여권 · Visit Japan Web · 결제 · 겹침 일정' },
+  { id: 'pack', name: '짐 싸기', sub: '1월 겨울 후쿠오카' },
+  { id: 'back', name: '귀국 전 체크', sub: '1/9(토) 08:30 출발' }
+];
+
+var CHECK_ITEMS = [
+  /* 통신 · 로밍 */
+  { id: 'r1', cat: 'roam', text: '통신 방식 정하기 — 통신사 로밍 vs 일본 eSIM vs USIM vs 포켓와이파이', note: '아래 비교표를 보고 고른 뒤 기록란에 저장' },
+  { id: 'r2', cat: 'roam', text: '요금제 신청·구매 완료 (SKT / KT / LG U+ 앱 또는 eSIM 구매처)', note: '신청 후 받은 QR·활성화 코드는 기록란에 저장' },
+  { id: 'r3', cat: 'roam', text: '로밍 · eSIM 설정 기록란 채우기 (통신사·방식·용량·가격·코드)', note: '' },
+  { id: 'r4', cat: 'roam', text: 'eSIM · USIM 설치 확인', note: 'eSIM은 QR 스캔 후 현지 도착 시 회선 켜기 · USIM은 유심 핀으로 교체' },
+  { id: 'r5', cat: 'roam', text: '데이터 로밍 ON/OFF 설정 확인', note: '통신사 로밍이면 휴대전화 설정 → 데이터 로밍 ON · eSIM이면 해당 회선 선택' },
+  { id: 'r6', cat: 'roam', text: '통화 · 문자 수신 가능 여부 확인 (은행·토스 인증문자)', note: '해외에서 인증문자를 받아야 하면 통화·문자 로밍을 유지' },
+  { id: 'r7', cat: 'roam', text: '해외 안심 차단 · 소액결제 차단 확인 (통신사 부가서비스)', note: '의도치 않은 해외 데이터 요금·소액결제를 막아요' },
+  { id: 'r8', cat: 'roam', text: '구글맵 오프라인 지도 다운로드 (후쿠오카 · 하카타 · 기온)', note: '데이터가 안 터질 때를 대비' },
+  { id: 'r9', cat: 'roam', text: '번역 앱 오프라인 일본어 다운로드 (파파고 · 구글 번역)', note: '' },
+  { id: 'r10', cat: 'roam', text: '카카오톡 · 토스 · 은행 · 네이버 해외 로그인 확인', note: '본인인증 수단(번호·생체) 그대로 켜 두기' },
+  { id: 'r11', cat: 'roam', text: 'USIM 교체용 핀 · 여분 USIM 챙기기', note: 'USIM 방식을 고른 경우에만' },
+  /* 입국 · 예약 · 서류 */
+  { id: 'd1', cat: 'docs', text: '여권 유효기간 6개월 이상 확인 — 미애 님', note: '2027-07-06 이후까지 유효한지 여권 사진 면 확인' },
+  { id: 'd2', cat: 'docs', text: '여권 유효기간 6개월 이상 확인 — 아드님', note: '2027-07-06 이후까지 유효한지 여권 사진 면 확인' },
+  { id: 'd3', cat: 'docs', text: 'Visit Japan Web 사전 등록 (입국심사 · 세관 QR 캡처 저장)', note: '여권·항공편·숙소 정보 입력, 2인분' },
+  { id: 'd4', cat: 'docs', text: '에어로케이 RF332 무료 온라인 체크인 — 1/5(화) 06:35 오픈', note: '마감 1/6(수) 03:35 · 예약번호 6자리 + 영문 성·이름 + 여권번호 · 1/5 06:35 알림 예약됨' },
+  { id: 'd5', cat: 'docs', text: '숙소 예약 확정 & 바우처 PDF · 캡처 저장', note: '숙소 탭에서 확정하면 홈 화면에 표시돼요' },
+  { id: 'd6', cat: 'docs', text: '여행자 보험 가입 (2인)', note: '출발일·귀국일·2인 기준 · 해외 의료비·항공 지연 담보 확인' },
+  { id: 'd7', cat: 'docs', text: '해외 결제 카드 준비 (트래블월렛 · 트래블로그 등) + 해외결제 ON + 예비 카드', note: '출국 전 앱에서 해외결제 잠금 해제 · 엔화 충전 확인' },
+  { id: 'd8', cat: 'docs', text: '엔화 현금 환전 (소액권 포함)', note: '교통카드 충전·노포 식당 대비 1,000엔권 이하를 섞어요' },
+  { id: 'd9', cat: 'docs', text: '1/6(수) 겹침 일정 — 선병원 복부초음파(담낭) 예약일 처리', note: '검사 당일이 아닌 예약 일정 · 날짜 이동·변경 확인' },
+  { id: 'd10', cat: 'docs', text: '1/6(수) 겹침 일정 — 상가 임대 문의 손님(010-7741-5671) 추가정보 안내', note: '출국 전에 안내를 마치거나 시간을 조정' },
+  { id: 'd11', cat: 'docs', text: '청주공항 주차 · 교통편 확인', note: '06:35 출발 → 04:40~05:00 공항 도착 목표 · 주차장 위치·사전예약' },
+  { id: 'd12', cat: 'docs', text: '전자항공권(이티켓) · 예약 확인서 캡처 저장', note: '예약번호·탑승객 영문명 확인, 홈 탑승권에 예약번호 입력' },
+  /* 짐 싸기 */
+  { id: 'p1', cat: 'pack', text: '돼지코 — 일본 110V A타입 어댑터 + 멀티탭', note: '' },
+  { id: 'p2', cat: 'pack', text: '보조배터리', note: '기내 반입만! 위탁수하물 금지', badge: '기내 반입만' },
+  { id: 'p3', cat: 'pack', text: '충전기 · 케이블 (폰 · 이어폰 · 워치)', note: '' },
+  { id: 'p4', cat: 'pack', text: '겨울 겉옷 · 히트텍 · 목도리 · 장갑', note: '1월 후쿠오카 참고 최저 2~4℃ · 최고 9~11℃' },
+  { id: 'p5', cat: 'pack', text: '편한 운동화', note: '' },
+  { id: 'p6', cat: 'pack', text: '접이식 우산', note: '겨울 비에 대비' },
+  { id: 'p7', cat: 'pack', text: '상비약 (감기 · 소화제 · 두통약 · 밴드 · 개인 처방약)', note: '' },
+  { id: 'p8', cat: 'pack', text: '세면도구 · 스킨케어 · 립밤 · 핸드크림 · 핫팩', note: '' },
+  { id: 'p9', cat: 'pack', text: '캐리어 저울 / 쇼핑용 접이식 장바구니', note: '' },
+  { id: 'p10', cat: 'pack', text: '액체류 100ml 이하 · 투명 지퍼백', note: '기내 반입 규정' },
+  { id: 'p11', cat: 'pack', text: '출국 당일 최종 확인 — 여권 · 지갑 · 현금 · 카드 · 충전기', note: '문 닫기 전에 한 번 더 확인' },
+  /* 귀국 전 체크 */
+  { id: 'b1', cat: 'back', text: '택스프리 영수증 · 여권 정리, 면세품 수령 확인', note: '' },
+  { id: 'b2', cat: 'back', text: '동전 · 교통카드(스이카/하야카켄) 잔액 사용', note: '' },
+  { id: 'b3', cat: 'back', text: '1/9(토) 08:30 비행기 — 06:30~06:45 후쿠오카공항 도착', note: '알람 05:45 · 06:15 숙소 출발', badge: '알람 05:45' },
+  { id: 'b4', cat: 'back', text: '보조배터리 · 액체류 기내 · 위탁 분리', note: '보조배터리·예비 배터리는 기내만, 100ml 초과 액체는 위탁' },
+  { id: 'b5', cat: 'back', text: '체크아웃 · 짐 정리 (06:15 숙소 출발)', note: '' },
+  { id: 'b6', cat: 'back', text: '귀국편 RF331은 온라인 체크인 불가 → 공항 카운터 수속', note: '' },
+  { id: 'b7', cat: 'back', text: '짐 무게 확인 — 무료 위탁수하물 20kg (1인 1개)', note: '초과 시 추가 요금' }
+];
+
+var DEFAULT_SCHED = [
+  { id: 's1a', day: 'd1', time: '04:30', title: '청주공항 도착 · 체크인 수속', place: '청주국제공항 (CJJ)', cat: 'move', memo: '06:35 출발 · 04:40~05:00 도착 목표' },
+  { id: 's1b', day: 'd1', time: '06:35', title: '청주 출발 — 에어로케이 RF332', place: '청주국제공항', cat: 'move', memo: '07:45 후쿠오카 도착 · 무료 위탁수하물 20kg' },
+  { id: 's1c', day: 'd1', time: '07:45', title: '후쿠오카공항 도착 · 입국 수속', place: '후쿠오카공항 (FUK)', cat: 'move', memo: 'Visit Japan Web QR 준비' },
+  { id: 's1d', day: 'd1', time: '08:30', title: '공항 → 하카타역 이동', place: '후쿠오카 지하철', cat: 'move', memo: '지하철 약 5분' },
+  { id: 's1e', day: 'd1', time: '09:00', title: '숙소에 짐 보관', place: '하카타 · 기온', cat: 'stay', memo: '체크인 전에 짐 맡기기' },
+  { id: 's2a', day: 'd2', time: '09:00', title: '조식 후 출발', place: '', cat: 'food', memo: '' },
+  { id: 's2b', day: 'd2', time: '10:00', title: '유후인·벳푸 / 하우스텐보스 / 시내 — 오늘 일정 정하기', place: '', cat: 'sight', memo: '버스·열차 시간 확인 후 일정 추가' },
+  { id: 's2c', day: 'd2', time: '20:00', title: '저녁 식사 · 온천', place: '', cat: 'food', memo: '' },
+  { id: 's3a', day: 'd3', time: '09:00', title: '조식', place: '', cat: 'food', memo: '' },
+  { id: 's3b', day: 'd3', time: '10:00', title: '시내 관광 · 쇼핑 (캐널시티 · 텐진 · 돈키호테)', place: '', cat: 'shop', memo: '' },
+  { id: 's3c', day: 'd3', time: '20:00', title: '짐 정리 · 귀국 준비', place: '', cat: 'stay', memo: '보조배터리·액체류 분리' },
+  { id: 's4a', day: 'd4', time: '05:45', title: '기상 · 체크아웃 준비', place: '', cat: 'move', memo: '조식 미포함이면 간단히 먹고 출발' },
+  { id: 's4b', day: 'd4', time: '06:15', title: '숙소 출발', place: '', cat: 'move', memo: '하카타역 → 지하철' },
+  { id: 's4c', day: 'd4', time: '06:35', title: '후쿠오카공항 도착 · 수속', place: '후쿠오카공항 (FUK)', cat: 'move', memo: 'RF331 카운터 체크인 · 20kg 위탁' },
+  { id: 's4d', day: 'd4', time: '08:30', title: '후쿠오카 출발 — 에어로케이 RF331', place: '후쿠오카공항', cat: 'move', memo: '10:15 청주 도착' },
+  { id: 's4e', day: 'd4', time: '10:15', title: '청주 도착', place: '청주국제공항 (CJJ)', cat: 'move', memo: '' }
+];
+
+var DAYS = [
+  { id: 'd1', label: 'Day 1', date: '1/6', dow: '수' },
+  { id: 'd2', label: 'Day 2', date: '1/7', dow: '목' },
+  { id: 'd3', label: 'Day 3', date: '1/8', dow: '금' },
+  { id: 'd4', label: 'Day 4', date: '1/9', dow: '토' }
+];
+
+var SCHED_CATS = {
+  move:  { label: '이동', color: '#3E5FD8' },
+  food:  { label: '식사', color: '#E2543B' },
+  sight: { label: '관광', color: '#2E8B57' },
+  shop:  { label: '쇼핑', color: '#C08A1E' },
+  stay:  { label: '숙소', color: '#7A4FBF' },
+  etc:   { label: '기타', color: '#7A8296' }
+};
+
+var HOTELS = [
+  { id: 'h1', name: '리치몬드 호텔 하카타에키마에', area: '치쿠시구치 4분', bath: '대욕장 없음', price: '평일 참고 14~19만 원대', notes: ['리파 샤워헤드', '요도바시 옆'] },
+  { id: 'h2', name: '호텔 포르자 하카타에키 치쿠시구치 I', area: '치쿠시구치 1분', bath: '대욕장 없음', price: '참고 13~16만 원대~', notes: ['24시간 무료 커피'] },
+  { id: 'h3', name: '도미 인 하카타 기온', area: '기온역 1분 · 하카타역 10분', bath: '천연온천', price: '1월 평일 참고 18~19만 원대~', notes: ['2026년 4월 리뉴얼', '무료 야식 라멘'] },
+  { id: 'h4', name: '호텔 토리피토 하카타 기온', area: '기온역 5분', bath: '대욕장 무료', price: '1월 평일 참고 11~12만 원대~', notes: [] },
+  { id: 'h5', name: '니시테츠 호텔 크룸 하카타', area: '하카타구치 4분', bath: '천연온천 (반노천)', price: '참고 13~18만 원대~', notes: [] },
+  { id: 'h6', name: '야오지 하카타 호텔', area: '하카타구치 5분', bath: '천연온천 무료', price: '참고 11~12만 원대~', notes: [] }
+];
+
+var ROAM_PANEL_HTML =
+  '<div class="roam-panel">' +
+    '<div class="rp-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 18a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2zM20 18a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/></svg>로밍 · eSIM 설정 기록란</div>' +
+    '<div class="form-grid">' +
+      '<label class="field"><span>통신사</span><select data-k="roaming_carrier"><option value="">선택</option><option>SKT</option><option>KT</option><option>LG U+</option><option>알뜰폰 · 기타</option></select></label>' +
+      '<label class="field"><span>이용 방식</span><select data-k="roaming_type"><option value="">선택</option><option>통신사 로밍</option><option>일본 eSIM</option><option>일본 USIM</option><option>포켓와이파이</option></select></label>' +
+      '<label class="field"><span>데이터 용량</span><input type="text" data-k="roaming_data" maxlength="24" placeholder="예: 5GB / 무제한"></label>' +
+      '<label class="field"><span>가격</span><input type="text" data-k="roaming_price" maxlength="24" placeholder="예: 33,000원"></label>' +
+    '</div>' +
+    '<label class="field"><span>QR · 활성화 코드 · 신청 정보 메모</span><textarea data-k="roaming_code" rows="2" maxlength="300" placeholder="예: eSIM QR 캡처 저장 위치, 통신사 신청 번호, 현지 도착 후 켤 회선 이름"></textarea></label>' +
+    '<details class="cmp"><summary>통신 방법 4가지 비교 보기</summary>' +
+      '<div class="cmp-list">' +
+        '<div class="cmp-row"><b>통신사 로밍</b><span>쓰던 통신사 앱에서 신청 · 한국 번호·문자 그대로 · 요금제별 데이터 한도 확인</span></div>' +
+        '<div class="cmp-row"><b>일본 eSIM</b><span>QR로 설치하는 데이터 전용 · 한국 번호는 그대로 두고 데이터만 eSIM으로 · 기기의 eSIM 지원 여부 확인</span></div>' +
+        '<div class="cmp-row"><b>일본 USIM</b><span>공항·시내에서 수령·구매 · 유심 핀 필요 · 한국 번호 사용 불가</span></div>' +
+        '<div class="cmp-row"><b>포켓와이파이</b><span>공항에서 수령·반납 · 2명이 함께 쓰기 좋음 · 배터리·분실 주의</span></div>' +
+      '</div>' +
+      '<p class="cmp-note">요금은 통신사·구매처·기간마다 달라요. 각 통신사 공식 앱에서 확인하고 위 기록란에 저장해 두세요.</p>' +
+    '</details>' +
+  '</div>';
+
+/* ───────── 체크리스트 ───────── */
+function getChk(id){ return LS.get('chk_' + id) === '1'; }
+function setChk(id, v){ LS.set('chk_' + id, v ? '1' : '0'); }
+
+function chkIds(){ return LS.json('chk_custom_ids', []); }
+function chkCustoms(){
+  return chkIds().map(function(id){ return LS.json('chk_custom_' + id, null); }).filter(Boolean);
+}
+function allCheckItems(){
+  var arr = CHECK_ITEMS.map(function(i){ return { id: i.id, cat: i.cat }; });
+  chkCustoms().forEach(function(c){ arr.push({ id: c.id, cat: c.cat }); });
+  return arr;
+}
+
+function ciHtml(it){
+  var done = getChk(it.id);
+  var badge = it.badge ? '<span class="badge">' + esc(it.badge) + '</span>' : '';
+  var del = it.custom ? '<button type="button" class="ci-del" data-act="delcustom" aria-label="항목 삭제">삭제</button>' : '';
+  return '<div class="ci' + (done ? ' done' : '') + '" data-id="' + esc(it.id) + '">' +
+    '<button type="button" class="tick" data-act="chk" role="checkbox" aria-checked="' + done + '" aria-label="' + esc(it.text) + '"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></span></button>' +
+    '<div class="ci-body">' +
+      '<div class="ci-text" data-act="chk">' + esc(it.text) + badge + '</div>' +
+      (it.note ? '<div class="ci-note">' + esc(it.note) + '</div>' : '') +
+      del +
+    '</div>' +
+  '</div>';
+}
+
+function renderCheck(){
+  var wrap = $('#checkCats');
+  if (!wrap) return;
+  var customs = chkCustoms();
+  var html = '';
+  CHECK_CATS.forEach(function(cat){
+    var items = CHECK_ITEMS.filter(function(i){ return i.cat === cat.id; });
+    var mine = customs.filter(function(c){ return c.cat === cat.id; }).map(function(c){ return { id: c.id, cat: c.cat, text: c.text, note: '', custom: true }; });
+    var all = items.concat(mine);
+    html += '<section class="card cat" data-cat="' + cat.id + '">' +
+      '<div class="cat-head"><div><div class="cat-name">' + cat.name + '</div><div class="cat-sub">' + cat.sub + '</div></div>' +
+      '<div class="cat-count num" data-catcount="' + cat.id + '">0/0</div></div>' +
+      (cat.id === 'roam' ? ROAM_PANEL_HTML : '') +
+      '<div class="ci-list">' + all.map(ciHtml).join('') + '</div>' +
+      '<div class="add-row"><input type="text" class="add-input" data-addchk="' + cat.id + '" maxlength="80" placeholder="직접 항목 추가 (예: ...)" aria-label="' + cat.name + ' 항목 추가">' +
+      '<button type="button" class="add-btn" data-act="addchk" data-cat="' + cat.id + '">+ 추가</button></div>' +
+    '</section>';
+  });
+  wrap.innerHTML = html;
+  hydrate(wrap);
+  updateProgress();
+}
+
+function hydrate(root){
+  $$('[data-k]', root || document).forEach(function(el){
+    var v = LS.get(el.dataset.k);
+    if (v !== null) el.value = v;
+    else if (el.dataset.def !== undefined) el.value = el.dataset.def;
+  });
+}
+
+function toggleChk(id){
+  var nv = !getChk(id);
+  setChk(id, nv);
+  $$('.ci[data-id="' + id + '"]').forEach(function(row){
+    row.classList.toggle('done', nv);
+    var t = $('.tick', row);
+    if (t) t.setAttribute('aria-checked', nv ? 'true' : 'false');
+  });
+  updateProgress();
+}
+
+function addCustomChk(cat){
+  var inp = $('[data-addchk="' + cat + '"]');
+  if (!inp) return;
+  var text = inp.value.trim();
+  if (!text) { inp.focus(); return; }
+  var id = 'cx' + Date.now().toString(36);
+  LS.set('chk_custom_' + id, JSON.stringify({ id: id, cat: cat, text: text }));
+  var ids = chkIds(); ids.push(id); LS.set('chk_custom_ids', JSON.stringify(ids));
+  renderCheck();
+}
+
+function delCustomChk(id){
+  LS.del('chk_custom_' + id);
+  LS.del('chk_' + id);
+  LS.set('chk_custom_ids', JSON.stringify(chkIds().filter(function(x){ return x !== id; })));
+  renderCheck();
+}
+
+function updateProgress(){
+  var items = allCheckItems();
+  var total = items.length;
+  var done = items.filter(function(i){ return getChk(i.id); }).length;
+  var pct = total ? Math.round(done * 100 / total) : 0;
+  var setTxt = function(sel, v){ var el = $(sel); if (el) el.textContent = v; };
+  setTxt('#homeProgNum', done + ' / ' + total);
+  setTxt('#homeProgPct', pct + '%');
+  var hb = $('#homeProgBar'); if (hb) hb.style.width = pct + '%';
+  setTxt('#checkProgTxt', done + ' / ' + total);
+  setTxt('#checkProgPct', pct + '%');
+  var cb = $('#checkProgBar'); if (cb) cb.style.width = pct + '%';
+  CHECK_CATS.forEach(function(cat){
+    var its = items.filter(function(i){ return i.cat === cat.id; });
+    var d = its.filter(function(i){ return getChk(i.id); }).length;
+    var el = $('.cat-count[data-catcount="' + cat.id + '"]');
+    if (el) el.textContent = d + '/' + its.length;
+  });
+}
+
+function renderOverlap(){
+  var box = $('#homeOverlap');
+  if (!box) return;
+  var rows = [
+    { id: 'd9', text: '선병원 복부초음파(담낭) 예약일 — 처리/이동 확인', note: '검사 당일이 아닌 예약 일정' },
+    { id: 'd10', text: '상가 임대 문의 손님(010-7741-5671) 추가정보 안내', note: '출국 전에 안내 마치기' }
+  ];
+  box.innerHTML = rows.map(function(r){
+    return ciHtml({ id: r.id, text: r.text, note: r.note });
+  }).join('');
+}
+
+/* ───────── 일정 ───────── */
+function schedDefaultIds(){ return DEFAULT_SCHED.map(function(s){ return s.id; }); }
+function schedIds(){
+  var raw = LS.get('sched_ids');
+  if (raw === null) return schedDefaultIds();
+  var arr = LS.json('sched_ids', []);
+  return Array.isArray(arr) ? arr : schedDefaultIds();
+}
+function saveSchedIds(ids){ LS.set('sched_ids', JSON.stringify(ids)); }
+function schedDef(id){ for (var i = 0; i < DEFAULT_SCHED.length; i++) if (DEFAULT_SCHED[i].id === id) return DEFAULT_SCHED[i]; return null; }
+function schedItem(id){
+  var ov = LS.json('sched_' + id, null);
+  var def = schedDef(id);
+  if (ov && def) { var merged = {}; for (var k in def) merged[k] = def[k]; for (var k2 in ov) merged[k2] = ov[k2]; return merged; }
+  if (ov) return ov;
+  return def;
+}
+function schedList(){
+  var out = [];
+  schedIds().forEach(function(id){ var it = schedItem(id); if (it) out.push(it); });
+  return out;
+}
+function itemsForDay(day){
+  return schedList().filter(function(it){ return it.day === day; }).sort(function(a, b){
+    var ta = a.time || '99:99', tb = b.time || '99:99';
+    return ta < tb ? -1 : (ta > tb ? 1 : 0);
+  });
+}
+
+var curDay = 'd1', pendingDelSched = null, curTab = 'home';
+
+function tlHtml(it){
+  var cat = SCHED_CATS[it.cat] || SCHED_CATS.etc;
+  var del = pendingDelSched === it.id;
+  var place = it.place ? '<div class="tl-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>' + esc(it.place) + '</span></div>' : '';
+  var memo = it.memo ? '<div class="tl-memo">' + esc(it.memo) + '</div>' : '';
+  var foot = del
+    ? '<div class="tl-confirm"><span>이 일정을 삭제할까요?</span><div><button type="button" class="btn danger sm" data-act="sched-del-confirm">삭제</button><button type="button" class="btn sm" data-act="sched-del-cancel">취소</button></div></div>'
+    : '<div class="tl-actions"><button type="button" class="mini-btn" data-act="sched-edit">수정</button><button type="button" class="mini-btn" data-act="sched-del">삭제</button></div>';
+  return '<div class="tl-item' + (it.done ? ' done' : '') + '" data-id="' + esc(it.id) + '">' +
+    '<div class="tl-time num">' + esc(it.time || '--:--') + '</div>' +
+    '<div class="tl-rail" aria-hidden="true"><span class="tl-dot" style="background:' + cat.color + '"></span><span class="tl-line"></span></div>' +
+    '<div class="tl-card">' +
+      '<div class="tl-head"><span class="cat-pill" style="color:' + cat.color + ';background:' + hexA(cat.color, .14) + '">' + cat.label + '</span>' +
+      '<button type="button" class="tick sm" data-act="sched-done" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') + '" aria-label="완료"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></span></button></div>' +
+      '<div class="tl-title">' + esc(it.title) + '</div>' + place + memo + foot +
+    '</div>' +
+  '</div>';
+}
+
+function renderPlan(){
+  var chips = $('#dayChips'), tl = $('#tl');
+  if (!chips || !tl) return;
+  chips.innerHTML = DAYS.map(function(d){
+    var n = itemsForDay(d.id).length;
+    return '<button type="button" role="tab" aria-selected="' + (curDay === d.id ? 'true' : 'false') + '" class="day-chip' + (curDay === d.id ? ' on' : '') + '" data-day="' + d.id + '">' +
+      '<span class="dc-l">' + d.label + '</span><span class="dc-d">' + d.date + ' (' + d.dow + ')</span>' +
+      '<span class="dc-n">' + n + '</span></button>';
+  }).join('');
+  var list = itemsForDay(curDay);
+  if (!list.length){
+    tl.innerHTML = '<div class="tl-empty">이 날은 아직 일정이 없어요.<br>아래 <b>일정 추가</b> 버튼으로 첫 일정을 넣어 보세요.</div>';
+    return;
+  }
+  tl.innerHTML = list.map(tlHtml).join('');
+}
+
+function openSchedForm(id, dayFallback){
+  var f = $('#schedForm');
+  if (!f) return;
+  var it = id ? schedItem(id) : null;
+  $('#sfId').value = id || '';
+  $('#sfTitleHead').textContent = id ? '일정 수정' : '일정 추가';
+  $('#sfDay').value = it ? it.day : (dayFallback || curDay);
+  $('#sfTime').value = it ? (it.time || '') : '';
+  $('#sfTitle').value = it ? it.title : '';
+  $('#sfPlace').value = it ? (it.place || '') : '';
+  $('#sfCat').value = it ? (it.cat || 'etc') : 'sight';
+  $('#sfMemo').value = it ? (it.memo || '') : '';
+  $('#sfErr').hidden = true;
+  f.hidden = false;
+  try { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
+  setTimeout(function(){ try { $('#sfTitle').focus(); } catch(e){} }, 150);
+}
+
+function closeSchedForm(){
+  var f = $('#schedForm');
+  if (f) f.hidden = true;
+}
+
+function saveSched(){
+  var id = $('#sfId').value || ('c' + Date.now().toString(36));
+  var title = $('#sfTitle').value.trim();
+  var err = $('#sfErr');
+  if (!title){ err.textContent = '제목을 입력해 주세요.'; err.hidden = false; $('#sfTitle').focus(); return; }
+  var prev = LS.json('sched_' + id, null);
+  var isNew = !schedDef(id) && !prev;
+  var obj = {
+    id: id, day: $('#sfDay').value, time: $('#sfTime').value || '00:00', title: title,
+    place: $('#sfPlace').value.trim(), cat: $('#sfCat').value || 'etc', memo: $('#sfMemo').value.trim(),
+    done: !!(prev && prev.done)
+  };
+  LS.set('sched_' + id, JSON.stringify(obj));
+  if (isNew){
+    var ids = schedIds();
+    if (ids.indexOf(id) < 0) ids.push(id);
+    saveSchedIds(ids);
+  }
+  closeSchedForm();
+  curDay = obj.day;
+  renderPlan();
+}
+
+function toggleSched(id){
+  var it = schedItem(id);
+  if (!it) return;
+  var ov = LS.json('sched_' + id, null) || {};
+  ov.id = id;
+  ov.done = !it.done;
+  LS.set('sched_' + id, JSON.stringify(ov));
+  renderPlan();
+}
+
+function deleteSched(id){
+  saveSchedIds(schedIds().filter(function(x){ return x !== id; }));
+  LS.del('sched_' + id);
+  pendingDelSched = null;
+  renderPlan();
+}
+
+/* ───────── 숙소 ───────── */
+function fmtDate(s){
+  if (!s) return '';
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return s;
+  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  var dow = '일월화수목금토'.charAt(d.getUTCDay());
+  return (+m[2]) + '/' + (+m[3]) + '(' + dow + ')';
+}
+function hotelPayLabel(){ return LS.get('hotel_paid') === '1' ? '결제완료' : '미결제'; }
+
+function renderStay(){
+  var sum = $('#staySummary'), grid = $('#hotelGrid');
+  if (!sum || !grid) return;
+  var confirmed = LS.get('hotel_confirmed') === '1';
+  var name = (LS.get('hotel_name') || '').trim();
+  var candId = LS.get('hotel_candidate') || '';
+  var cand = null;
+  for (var i = 0; i < HOTELS.length; i++) if (HOTELS[i].id === candId) cand = HOTELS[i];
+  var ci = fmtDate(LS.get('hotel_checkin')), co = fmtDate(LS.get('hotel_checkout'));
+  if (confirmed){
+    var lines = [];
+    if (ci || co) lines.push('<span class="chip">' + esc((ci || '?') + (co ? ' → ' + co : '')) + '</span>');
+    if (LS.get('hotel_booking')) lines.push('<span class="chip">예약번호 ' + esc(LS.get('hotel_booking')) + '</span>');
+    if (LS.get('hotel_amount')) lines.push('<span class="chip">' + esc(LS.get('hotel_amount')) + '원</span>');
+    lines.push('<span class="chip ' + (LS.get('hotel_paid') === '1' ? 'ok' : 'coral') + '">' + hotelPayLabel() + '</span>');
+    sum.innerHTML = '<div class="sum-card ok">' +
+      '<div class="sum-top"><span class="pill-ok">숙소 확정</span>' + (cand ? '<span class="sum-src">후보 ' + (HOTELS.indexOf(cand) + 1) + ' · ' + esc(cand.name) + '</span>' : (name ? '' : '<span class="sum-src">직접 입력</span>')) + '</div>' +
+      '<div class="sum-name">' + esc(name || '호텔명을 아래에 입력해 주세요') + '</div>' +
+      (LS.get('hotel_addr') ? '<div class="sum-meta">' + esc(LS.get('hotel_addr')) + '</div>' : '') +
+      '<div class="sum-lines">' + lines.join('') + '</div>' +
+      '<div class="sum-foot"><button type="button" class="linkbtn" data-act="hotel-unpick">확정 취소</button></div>' +
+    '</div>';
+  } else {
+    sum.innerHTML = '<div class="sum-card none">' +
+      '<div class="sum-top"><span class="pill-none">숙소 미확정</span></div>' +
+      '<div class="sum-name">아직 숙소가 정해지지 않았어요</div>' +
+      '<div class="sum-meta">아래 후보 6곳을 비교해 고르거나, 직접 호텔 정보를 입력해 주세요.</div>' +
+    '</div>';
+  }
+  grid.innerHTML = HOTELS.map(function(h, idx){
+    var picked = confirmed && candId === h.id;
+    var chips = '<span class="chip">' + esc(h.area) + '</span><span class="chip">' + esc(h.bath) + '</span><span class="chip price">' + esc(h.price) + '</span>';
+    var notes = h.notes.length ? '<div class="hc-notes">' + h.notes.map(function(n){ return '<span class="hc-note">' + esc(n) + '</span>'; }).join('') + '</div>' : '';
+    return '<article class="hcard' + (picked ? ' picked' : '') + '">' +
+      '<div class="hc-top"><h3 class="hc-name"><span class="hc-idx">0' + (idx + 1) + '</span>' + esc(h.name) + '</h3>' + (picked ? '<span class="hc-badge">확정</span>' : '') + '</div>' +
+      '<div class="hc-chips">' + chips + '</div>' + notes +
+      '<button type="button" class="btn ' + (picked ? 'ghost' : 'primary') + ' block" data-act="hotel-pick" data-hotel="' + h.id + '">' + (picked ? '이 숙소로 확정됨 ✓' : '이 숙소로 확정') + '</button>' +
+    '</article>';
+  }).join('');
+  var pb = $('#paidBtn');
+  if (pb){ pb.setAttribute('aria-pressed', LS.get('hotel_paid') === '1' ? 'true' : 'false'); pb.textContent = hotelPayLabel(); }
+  renderHomeHotel();
+}
+
+function renderHomeHotel(){
+  var box = $('#homeHotel');
+  if (!box) return;
+  var confirmed = LS.get('hotel_confirmed') === '1';
+  var name = (LS.get('hotel_name') || '').trim();
+  if (confirmed){
+    var ci = fmtDate(LS.get('hotel_checkin')), co = fmtDate(LS.get('hotel_checkout'));
+    var meta = [];
+    if (ci || co) meta.push((ci || '?') + (co ? ' ~ ' + co : ''));
+    if (LS.get('hotel_booking')) meta.push('예약번호 ' + LS.get('hotel_booking'));
+    if (LS.get('hotel_amount')) meta.push(LS.get('hotel_amount') + '원 · ' + hotelPayLabel());
+    box.innerHTML = '<div class="sum-card ok">' +
+      '<div class="sum-top"><span class="pill-ok">숙소 확정</span></div>' +
+      '<div class="sum-name">' + esc(name || '호텔명을 숙소 탭에서 입력해 주세요') + '</div>' +
+      (meta.length ? '<div class="sum-meta">' + esc(meta.join(' · ')) + '</div>' : '') +
+      (LS.get('hotel_addr') ? '<div class="sum-meta">' + esc(LS.get('hotel_addr')) + '</div>' : '') +
+      '<div class="sum-foot"><button type="button" class="btn sm" data-goto="stay">숙소 정보 보기</button></div>' +
+    '</div>';
+  } else {
+    box.innerHTML = '<div class="sum-card none">' +
+      '<div class="sum-top"><span class="pill-none">숙소 미확정</span></div>' +
+      '<div class="sum-name">아직 숙소가 정해지지 않았어요</div>' +
+      '<div class="sum-meta">후보 6곳 비교에서 고르거나 직접 입력해 주세요.</div>' +
+      '<div class="sum-foot"><button type="button" class="btn primary sm" data-goto="stay">숙소 고르러 가기</button></div>' +
+    '</div>';
+  }
+}
+
+function confirmHotel(id){
+  var h = null;
+  for (var i = 0; i < HOTELS.length; i++) if (HOTELS[i].id === id) h = HOTELS[i];
+  if (!h) return;
+  LS.set('hotel_confirmed', '1');
+  LS.set('hotel_candidate', id);
+  var nameEl = $('[data-k="hotel_name"]');
+  var curName = (LS.get('hotel_name') || '').trim();
+  var isCand = HOTELS.some(function(x){ return x.name === curName; });
+  if (!curName || isCand) LS.set('hotel_name', h.name);
+  if (!LS.get('hotel_checkin')) LS.set('hotel_checkin', '2027-01-06');
+  if (!LS.get('hotel_checkout')) LS.set('hotel_checkout', '2027-01-09');
+  if (nameEl) nameEl.value = LS.get('hotel_name') || '';
+  var ciEl = $('[data-k="hotel_checkin"]'); if (ciEl) ciEl.value = LS.get('hotel_checkin') || '';
+  var coEl = $('[data-k="hotel_checkout"]'); if (coEl) coEl.value = LS.get('hotel_checkout') || '';
+  renderStay();
+}
+
+function unpickHotel(){
+  LS.set('hotel_confirmed', '0');
+  LS.set('hotel_candidate', '');
+  renderStay();
+}
+
+function togglePaid(){
+  LS.set('hotel_paid', LS.get('hotel_paid') === '1' ? '0' : '1');
+  renderStay();
+}
+
+/* ───────── 환율 · 경비 · 메모 ───────── */
+function jpyRate(){
+  var raw = (LS.get('rate_jpy') || '900').replace(/[^0-9.]/g, '');
+  var r = parseFloat(raw);
+  return (isFinite(r) && r > 0) ? r : 900;
+}
+function fmtNum(n){
+  if (!isFinite(n)) return '0';
+  var neg = n < 0; n = Math.abs(n);
+  var s = Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + s;
+}
+function updateRateHint(){
+  var r = jpyRate();
+  var h = $('#rateHint'); if (h) h.textContent = '100엔 = ' + fmtNum(r) + '원';
+  var out = $('#calcOut');
+  var jpyEl = $('#calcJpy'), krwEl = $('#calcKrw');
+  if (out && jpyEl && krwEl){
+    var j = parseFloat((jpyEl.value || '').replace(/[^0-9.]/g, ''));
+    var k = parseFloat((krwEl.value || '').replace(/[^0-9.]/g, ''));
+    if (isFinite(j) && jpyEl.value.trim() !== '') out.textContent = '¥' + fmtNum(j) + ' ≈ ' + fmtNum(j * r / 100) + '원';
+    else if (isFinite(k) && krwEl.value.trim() !== '') out.textContent = fmtNum(k) + '원 ≈ ¥' + fmtNum(k * 100 / r);
+    else out.textContent = '';
+  }
+}
+function bindCalc(){
+  var rateEl = $('#rateInput'), jpyEl = $('#calcJpy'), krwEl = $('#calcKrw');
+  if (!rateEl || !jpyEl || !krwEl) return;
+  rateEl.addEventListener('input', function(){
+    LS.set('rate_jpy', rateEl.value);
+    updateRateHint();
+    if (jpyEl.value.trim() !== '') krwEl.value = isFinite(parseFloat(jpyEl.value)) ? String(Math.round(parseFloat(jpyEl.value) * jpyRate() / 100)) : '';
+    else if (krwEl.value.trim() !== '' && jpyRate() > 0) jpyEl.value = String(Math.round(parseFloat(krwEl.value) * 100 / jpyRate()));
+  });
+  jpyEl.addEventListener('input', function(){
+    var j = parseFloat((jpyEl.value || '').replace(/[^0-9.]/g, ''));
+    krwEl.value = isFinite(j) ? String(Math.round(j * jpyRate() / 100)) : '';
+    updateRateHint();
+  });
+  krwEl.addEventListener('input', function(){
+    var k = parseFloat((krwEl.value || '').replace(/[^0-9.]/g, ''));
+    jpyEl.value = isFinite(k) ? String(Math.round(k * 100 / jpyRate())) : '';
+    updateRateHint();
+  });
+  updateRateHint();
+}
+
+function expIds(){ return LS.json('exp_ids', []); }
+function expList(){
+  return expIds().map(function(id){ return LS.json('exp_' + id, null); }).filter(Boolean);
+}
+function addExp(){
+  var l = $('#expLabel'), a = $('#expAmt'), c = $('#expCur'), err = $('#expErr');
+  var label = l.value.trim();
+  var amt = parseFloat((a.value || '').replace(/[^0-9.]/g, ''));
+  if (!label || !isFinite(amt) || amt <= 0){
+    err.textContent = '내용과 금액을 입력해 주세요.';
+    err.hidden = false;
+    if (!label) l.focus(); else a.focus();
+    return;
+  }
+  err.hidden = true;
+  var id = 'e' + Date.now().toString(36);
+  LS.set('exp_' + id, JSON.stringify({ id: id, label: label, amount: amt, cur: c.value === 'KRW' ? 'KRW' : 'JPY' }));
+  var ids = expIds(); ids.push(id); LS.set('exp_ids', JSON.stringify(ids));
+  l.value = ''; a.value = '';
+  renderExp();
+}
+function delExp(id){
+  LS.del('exp_' + id);
+  LS.set('exp_ids', JSON.stringify(expIds().filter(function(x){ return x !== id; })));
+  renderExp();
+}
+function renderExp(){
+  var box = $('#expList'), sum = $('#expSummary');
+  if (!box || !sum) return;
+  var rate = jpyRate();
+  var list = expList();
+  if (!list.length){
+    box.innerHTML = '<p class="fine" style="margin-top:10px">아직 기록한 지출이 없어요. 엔화로 쓴 금액을 넣으면 현재 환율로 원화 환산해 드려요.</p>';
+  } else {
+    box.innerHTML = list.slice().reverse().map(function(e){
+      var krw = e.cur === 'JPY' ? e.amount * rate / 100 : e.amount;
+      var main = e.cur === 'JPY' ? '¥' + fmtNum(e.amount) : fmtNum(e.amount) + '원';
+      var sub = e.cur === 'JPY' ? fmtNum(krw) + '원' : '¥' + fmtNum(e.amount * 100 / rate);
+      return '<div class="exp-row" data-id="' + esc(e.id) + '">' +
+        '<div class="exp-name">' + esc(e.label) + '</div>' +
+        '<div class="exp-amt">' + main + '<small>' + sub + '</small></div>' +
+        '<button type="button" class="row-del" data-act="exp-del">삭제</button>' +
+      '</div>';
+    }).join('');
+  }
+  var total = list.reduce(function(s, e){ return s + (e.cur === 'JPY' ? e.amount * rate / 100 : e.amount); }, 0);
+  var budget = parseFloat((LS.get('budget_total') || '').replace(/[^0-9.]/g, ''));
+  var hasBudget = isFinite(budget) && budget > 0;
+  var rest = hasBudget ? budget - total : 0;
+  sum.innerHTML = '<span>지출 합계<b>' + fmtNum(total) + '원</b></span>' +
+    (hasBudget ? '<span>남은 예산<b class="' + (rest < 0 ? 'over' : '') + '">' + fmtNum(rest) + '원</b></span>' : '');
+}
+
+function memoIds(){ return LS.json('memo_ids', []); }
+var editingMemo = null;
+function addMemo(){
+  var inp = $('#memoInput');
+  var text = inp.value.trim();
+  if (!text){ inp.focus(); return; }
+  var id = 'm' + Date.now().toString(36);
+  var now = new Date();
+  var stamp = (now.getMonth() + 1) + '/' + now.getDate() + ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+  LS.set('memo_' + id, JSON.stringify({ id: id, text: text, at: stamp }));
+  var ids = memoIds(); ids.push(id); LS.set('memo_ids', JSON.stringify(ids));
+  inp.value = '';
+  renderMemos();
+}
+function delMemo(id){
+  LS.del('memo_' + id);
+  LS.set('memo_ids', JSON.stringify(memoIds().filter(function(x){ return x !== id; })));
+  if (editingMemo === id) editingMemo = null;
+  renderMemos();
+}
+function saveMemoEdit(id){
+  var ta = $('#memoEdit_' + id);
+  if (!ta) return;
+  var text = ta.value.trim();
+  if (!text) return;
+  var prev = LS.json('memo_' + id, { id: id, at: '' });
+  prev.text = text;
+  LS.set('memo_' + id, JSON.stringify(prev));
+  editingMemo = null;
+  renderMemos();
+}
+function renderMemos(){
+  var box = $('#memoList');
+  if (!box) return;
+  var list = memoIds().map(function(id){ return LS.json('memo_' + id, null); }).filter(Boolean);
+  if (!list.length){
+    box.innerHTML = '<p class="fine">아직 메모가 없어요. 여행 중 떠오르는 아이디어·맛집·사 올 것을 적어 두세요.</p>';
+    return;
+  }
+  box.innerHTML = list.slice().reverse().map(function(m){
+    if (editingMemo === m.id){
+      return '<div class="memo-row" data-id="' + esc(m.id) + '"><div class="memo-edit"><textarea id="memoEdit_' + esc(m.id) + '" rows="3" maxlength="600">' + esc(m.text) + '</textarea>' +
+        '<div class="memo-btns"><button type="button" class="btn primary sm" data-act="memo-edit-save">저장</button><button type="button" class="btn sm" data-act="memo-edit-cancel">취소</button></div></div></div>';
+    }
+    return '<div class="memo-row" data-id="' + esc(m.id) + '">' +
+      '<div class="memo-text">' + esc(m.text) + '</div>' +
+      '<div class="memo-meta"><span class="memo-date">' + esc(m.at || '') + '</span>' +
+      '<button type="button" class="row-del" data-act="memo-edit">수정</button>' +
+      '<button type="button" class="row-del" data-act="memo-del">삭제</button></div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ───────── D-day · 히어로 ───────── */
+var KST_MS = 9 * 3600 * 1000;
+function rel(ms){
+  if (ms <= 0) return '0분';
+  var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  if (d > 0) return d + '일 ' + h + '시간';
+  if (h > 0) return h + '시간 ' + mm + '분';
+  return mm + '분';
+}
+function updateHero(){
+  var now = Date.now();
+  var k = new Date(now + KST_MS);
+  var todayUtc = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  var tripDay0 = Date.UTC(2027, 0, 6);
+  var diff = Math.round((tripDay0 - todayUtc) / 86400000);
+  var main, cap, small = false;
+  if (diff > 0){ main = 'D-' + diff; cap = '2027.1.6(수) 06:35 청주 출발까지'; }
+  else if (diff === 0){ main = 'D-DAY'; cap = '2027.1.6(수) 06:35 청주 출발 · 여행 1일차'; }
+  else if (diff >= -3){ main = '여행 ' + (-diff + 1) + '일차'; cap = '2027.1.6(수) ~ 1.9(토) · 3박 4일'; small = true; }
+  else { main = 'D+' + (-diff); cap = '후쿠오카 여행 (2027.1.6 ~ 1.9) 완료'; }
+  var hd = $('#heroDDay'), hp = $('#topDDay');
+  if (hd){ hd.textContent = main; hd.classList.toggle('small', small); }
+  if (hp){ hp.textContent = main; hp.classList.toggle('small', small); }
+  var hc = $('#heroDDayCap'); if (hc) hc.textContent = cap;
+
+  var open = Date.parse('2027-01-05T06:35:00+09:00');
+  var close = Date.parse('2027-01-06T03:35:00+09:00');
+  var dep = Date.parse('2027-01-06T06:35:00+09:00');
+  var txt, hot = false;
+  if (now < open) txt = '무료 온라인 체크인(RF332) 1/5(화) 06:35 오픈 · ' + rel(open - now) + ' 남음';
+  else if (now < close){ txt = '지금 무료 온라인 체크인 가능! 1/6(수) 03:35 마감 · ' + rel(close - now) + ' 남음'; hot = true; }
+  else if (now < dep) txt = '온라인 체크인 마감 — 출국편 RF332는 공항 카운터에서 수속해요';
+  else txt = '출국 완료 — 귀국편 RF331(1/9 토 08:30)은 후쿠오카공항 카운터 수속';
+  var ct = $('#heroCheckinTxt'); if (ct) ct.textContent = txt;
+  var box = $('#heroCheckin'); if (box) box.classList.toggle('hot', hot);
+}
+
+/* ───────── 탭 ───────── */
+var PANES = ['home', 'check', 'plan', 'stay', 'note'];
+function setTab(t, noHash){
+  if (PANES.indexOf(t) < 0) t = 'home';
+  curTab = t;
+  $$('.pane').forEach(function(p){ p.hidden = p.dataset.pane !== t; });
+  $$('#tabbar button').forEach(function(b){
+    var on = b.dataset.tab === t;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  try { sessionStorage.setItem('fk_tab', t); } catch(e){}
+  if (!noHash) { try { history.replaceState(null, '', '#' + t); } catch(e){} }
+  window.scrollTo(0, 0);
+}
+
+/* ───────── 이벤트 ───────── */
+var saveTimers = {};
+function saveField(el){
+  LS.set(el.dataset.k, el.value);
+  if (el.dataset.k === 'hotel_name' || el.dataset.k === 'hotel_addr' || el.dataset.k === 'hotel_booking' || el.dataset.k === 'hotel_amount' || el.dataset.k === 'hotel_checkin' || el.dataset.k === 'hotel_checkout') { renderStay(); }
+  if (el.dataset.k === 'budget_total') renderExp();
+}
+document.addEventListener('input', function(e){
+  var el = e.target.closest ? e.target.closest('[data-k]') : null;
+  if (!el) return;
+  if (el.tagName === 'SELECT') { saveField(el); return; }
+  clearTimeout(saveTimers[el.dataset.k]);
+  saveTimers[el.dataset.k] = setTimeout(function(){ saveField(el); }, 220);
+});
+document.addEventListener('change', function(e){
+  var el = e.target.closest ? e.target.closest('[data-k]') : null;
+  if (!el) return;
+  clearTimeout(saveTimers[el.dataset.k]);
+  saveField(el);
+});
+
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (!t.closest) return;
+
+  var tabBtn = t.closest('#tabbar button[data-tab]');
+  if (tabBtn){ setTab(tabBtn.dataset.tab); return; }
+
+  var dayBtn = t.closest('#dayChips [data-day]');
+  if (dayBtn){ curDay = dayBtn.dataset.day; closeSchedForm(); renderPlan(); return; }
+
+  var gotoEl = t.closest('[data-goto]');
+  if (gotoEl){ setTab(gotoEl.dataset.goto); return; }
+
+  var actEl = t.closest('[data-act]');
+  if (!actEl) return;
+  var act = actEl.dataset.act;
+  var row = actEl.closest('[data-id]');
+  var id = row ? row.dataset.id : null;
+
+  switch (act){
+    case 'chk': if (id) toggleChk(id); break;
+    case 'delcustom': if (id) delCustomChk(id); break;
+    case 'addchk': addCustomChk(actEl.dataset.cat); break;
+    case 'sched-add': openSchedForm(null, curDay); break;
+    case 'sched-edit': if (id) openSchedForm(id); break;
+    case 'sched-done': if (id) toggleSched(id); break;
+    case 'sched-del': if (id){ pendingDelSched = id; renderPlan(); } break;
+    case 'sched-del-confirm': if (id) deleteSched(id); break;
+    case 'sched-del-cancel': pendingDelSched = null; renderPlan(); break;
+    case 'sched-save': saveSched(); break;
+    case 'sched-close': closeSchedForm(); break;
+    case 'hotel-pick': confirmHotel(actEl.dataset.hotel); break;
+    case 'hotel-unpick': unpickHotel(); break;
+    case 'toggle-paid': togglePaid(); break;
+    case 'exp-add': addExp(); break;
+    case 'exp-del': if (id) delExp(id); break;
+    case 'memo-add': addMemo(); break;
+    case 'memo-del': if (id) delMemo(id); break;
+    case 'memo-edit': if (id){ editingMemo = id; renderMemos(); } break;
+    case 'memo-edit-cancel': editingMemo = null; renderMemos(); break;
+    case 'memo-edit-save': if (id) saveMemoEdit(id); break;
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){
+    var t = e.target;
+    if (t && t.dataset && t.dataset.addchk){
+      e.preventDefault();
+      addCustomChk(t.dataset.addchk);
+    } else if (t && t.id === 'expAmt'){
+      e.preventDefault();
+      addExp();
+    }
+  }
+});
+
+/* ───────── 시작 ───────── */
+function init(){
+  hydrate(document);
+  renderCheck();
+  renderOverlap();
+  var now = Date.now();
+  var k = new Date(now + KST_MS);
+  var diff = Math.round((Date.UTC(2027, 0, 6) - Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate())) / 86400000);
+  if (diff <= 0 && diff >= -3) curDay = DAYS[-diff] ? DAYS[-diff].id : 'd1';
+  renderPlan();
+  renderStay();
+  renderExp();
+  renderMemos();
+  bindCalc();
+  updateHero();
+  updateProgress();
+  var startTab = 'home';
+  try { var h = (location.hash || '').replace('#', ''); if (PANES.indexOf(h) >= 0) startTab = h; else { var st = sessionStorage.getItem('fk_tab'); if (st && PANES.indexOf(st) >= 0) startTab = st; } } catch(e){}
+  setTab(startTab, true);
+  setInterval(updateHero, 30000);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
