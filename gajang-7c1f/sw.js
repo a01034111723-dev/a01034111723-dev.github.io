@@ -1,5 +1,5 @@
 /* 도담 가장 더퍼스트 배치도 — 오프라인에서도 열리게 하는 service worker */
-const BUILD = '20270102-1054';
+const BUILD = '20270102-1056';
 const CACHE = 'gj-layout-' + BUILD;
 const INDEX = new URL('index.html', self.location).href;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest',
